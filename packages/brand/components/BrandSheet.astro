@@ -1,6 +1,6 @@
 ---
 // The design-system sheet shown at /brand on both sites (stage-1 checkpoint).
-import { ACCENTS, SURFACES, TEXT, contrast } from '../tokens.js';
+import { ACCENTS, SURFACES, TEXT, PRIMARY, CRIMSON, contrast } from '../tokens.js';
 import Button from './Button.astro';
 import SectionHeading from './SectionHeading.astro';
 import Card from './Card.astro';
@@ -10,15 +10,19 @@ interface Props { brand: 'inferexaa' | 'qubirex' }
 const { brand } = Astro.props;
 const surfaces = SURFACES[brand];
 const texts = TEXT[brand];
+const accents = ACCENTS[brand];
+const [pBg, pFg] = PRIMARY[brand];
+const [cBg, cFg] = CRIMSON[brand];
 ---
 <section class="section"><div class="container">
-  <SectionHeading kicker="Design system" title={`${brand === 'qubirex' ? 'Qubirex' : 'Inferexaa'} · tokens and components`} lead="Neutral dark surfaces from each brand's existing tokens; one shared pair of accents, antique gold and wine-crimson, the exact values from the phoenix logo on inferexaa.com." />
+  <SectionHeading kicker="Design system" title={`${brand === 'qubirex' ? 'Qubirex' : 'Inferexaa'} · tokens and components`} lead={brand === 'qubirex' ? 'Cool dark ink from the Qubirex app, with the Qubirex logo colours as accents. Gold only on the Passport card.' : 'Warm near-black from inferexaa.com, with the phoenix logo colours as accents. Gold only on the one primary button.'} />
 
-  <h3 class="sheet-h">Accents (shared by both sites)</h3>
+  <h3 class="sheet-h">Accents (from the {brand === 'qubirex' ? 'Qubirex' : 'phoenix'} logo)</h3>
   <div class="swatches">
-    {ACCENTS.map(a => <div class="sw"><span class="chip" style={`background:${a.hex}`}></span><b>{a.name}</b><code>{a.hex}</code><small>{a.use}</small></div>)}
+    {accents.map(a => <div class="sw"><span class="chip" style={`background:${a.hex}`}></span><b>{a.name}</b><code>{a.hex}</code><small>{a.use}</small></div>)}
   </div>
 
+  <div class="logo-bar" aria-hidden="true" style="height:6px;border-radius:6px;background:var(--logo-gradient);margin-top:var(--space-4);max-width:360px"></div>
   <h3 class="sheet-h">Surfaces</h3>
   <div class="swatches">
     {surfaces.map(([n, h]) => <div class="sw"><span class="chip" style={`background:${h};border:1px solid rgba(255,255,255,.12)`}></span><b>{n}</b><code>{h}</code></div>)}
@@ -32,8 +36,8 @@ const texts = TEXT[brand];
         {surfaces.slice(0, 4).map(([, bg]) => { const c = contrast(h, bg); return <span role="cell" class="cc" style={`background:${bg};color:${h}`}>{c.toFixed(2)}:1 {c >= 4.5 ? '✓' : '✗'}</span>; })}
       </div>
     ))}
-    <div role="row" class="crow"><span role="cell"><b>On gold button</b> <code>#0f0d0c</code></span><span role="cell" class="cc" style="background:#c79a57;color:#0f0d0c">{contrast('#0f0d0c', '#c79a57').toFixed(2)}:1 ✓</span></div>
-    <div role="row" class="crow"><span role="cell"><b>On crimson fill</b> <code>#ece5dd</code></span><span role="cell" class="cc" style="background:#7a1b26;color:#ece5dd">{contrast('#ece5dd', '#7a1b26').toFixed(2)}:1 ✓</span></div>
+    <div role="row" class="crow"><span role="cell"><b>On primary button</b> <code>{pFg}</code></span><span role="cell" class="cc" style={`background:${pBg};color:${pFg}`}>{contrast(pFg, pBg).toFixed(2)}:1 ✓</span></div>
+    <div role="row" class="crow"><span role="cell"><b>On crimson fill</b> <code>{cFg}</code></span><span role="cell" class="cc" style={`background:${cBg};color:${cFg}`}>{contrast(cFg, cBg).toFixed(2)}:1 ✓</span></div>
   </div>
 
   <h3 class="sheet-h">Type</h3>
@@ -48,8 +52,8 @@ const texts = TEXT[brand];
 
   <h3 class="sheet-h">Buttons</h3>
   <div class="btn-row">
-    <Button href="#">Book a 20-minute call</Button>
-    <Button href="#" variant="secondary">See Qubirex</Button>
+    <Button href="#">{brand === 'qubirex' ? 'Book a college demo' : 'Book a 20-minute call'}</Button>
+    <Button href="#" variant="secondary">{brand === 'qubirex' ? "I'm a student" : 'See Qubirex'}</Button>
     <WhatsAppButton />
     <Button href="#" variant="ghost">Read more →</Button>
   </div>
