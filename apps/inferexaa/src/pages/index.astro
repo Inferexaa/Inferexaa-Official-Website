@@ -1,0 +1,11 @@
+---
+import Base from '@inferexaa/brand/layouts/Base.astro';
+import Header from '@inferexaa/brand/components/Header.astro';
+import Footer from '@inferexaa/brand/components/Footer.astro';
+import FlowHero from '../components/FlowHero.astro';
+---
+<Base brand="inferexaa" title="Inferexaa | AI automation for colleges and training institutes" description="AI that does the routine work for colleges and training institutes: WhatsApp enquiries, student and parent updates, and sales follow-up, in Telugu or English.">
+  <Header slot="header" brand="inferexaa" links={[{ href: '#what', label: 'What we automate' }, { href: '#how', label: 'How we work' }, { href: '/qubirex/', label: 'Qubirex' }, { href: '#contact', label: 'Contact' }]} />
+  <FlowHero />
+  <Footer slot="footer" brand="inferexaa" />
+</Base>
