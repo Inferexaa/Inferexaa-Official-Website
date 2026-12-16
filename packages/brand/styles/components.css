@@ -58,7 +58,7 @@
 
 /* ── Footer ────────────────────────────────────────────────────────────── */
 .site-footer { border-top: 1px solid var(--line); background: var(--ink); padding-block: var(--space-16) var(--space-8); color: var(--muted); font-size: var(--fs-small); }
-.site-footer .cols { display: grid; gap: var(--space-8); grid-template-columns: 1.4fr repeat(auto-fit, minmax(160px, 1fr)); }
+.site-footer .cols { display: grid; gap: var(--space-8); grid-template-columns: 1.6fr 1fr 1fr; }
 @media (max-width: 760px) { .site-footer .cols { grid-template-columns: 1fr; } }
 .site-footer h2 { font: 600 var(--fs-xs)/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--text); margin-bottom: var(--space-4); }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }

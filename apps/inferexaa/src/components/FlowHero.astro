@@ -6,23 +6,21 @@
 // The loop is ~12 s, pauses when the hero is off-screen or the tab is hidden,
 // and is replaced by the lit end-state for reduced motion or without JS.
 // The steps are real HTML text; the SVG only draws the lines.
-const STEPS = [
-  { t: 'Missed call', s: '9:42 PM · a parent calls after hours' },
-  { t: 'WhatsApp reply in Telugu', s: '“నమస్కారం! కోర్సు వివరాలు ఇక్కడ…”' },
-  { t: 'Demo booked', s: 'Saturday, 11 AM · added to the calendar' },
-  { t: "Owner's 9 PM summary", s: 'Today: who asked, who booked, who to call' }
-];
+import { COMPANY } from '@inferexaa/brand/company.js';
+interface Props { t: any }
+const { t } = Astro.props;
+const STEPS = t.steps;
 ---
 <section class="ihero" aria-labelledby="ihero-title" data-ihero>
   <span class="word" aria-hidden="true" lang="te">సహాయం</span>
   <div class="container">
     <div class="copy">
-      <p class="kicker">AI automation for education</p>
-      <h1 id="ihero-title">AI that does the routine work for colleges and training institutes.</h1>
-      <p class="lead">We set up assistants that answer enquiries, update students and parents, and follow up on leads, in Telugu or English, so your team can focus on teaching.</p>
+      <p class="kicker">{t.kicker}</p>
+      <h1 id="ihero-title">{t.title}</h1>
+      <p class="lead">{t.lead}</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="#contact">Book a 20-minute call</a>
-        <a class="btn btn-secondary" href="/qubirex/">See Qubirex</a>
+        <a class="btn btn-primary" href="#contact">{t.cta}</a>
+        <a class="btn btn-secondary" href={COMPANY.qubirexUrl}>{t.cta2}</a>
       </div>
     </div>
 
@@ -35,7 +33,7 @@ const STEPS = [
       </svg>
       <span class="bubble" aria-hidden="true" data-bubble><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
       <ol class="steps">
-        {STEPS.map((x, i) => (
+        {STEPS.map((x: any, i: number) => (
           <li class="node" data-node={i} style={`--i:${i}`}>
             <span class="dot" aria-hidden="true"></span>
             <b>{x.t}</b>
@@ -43,7 +41,7 @@ const STEPS = [
           </li>
         ))}
       </ol>
-      <figcaption>Example of one evening, as it would run for an institute.</figcaption>
+      <figcaption>{t.caption}</figcaption>
     </figure>
   </div>
 </section>

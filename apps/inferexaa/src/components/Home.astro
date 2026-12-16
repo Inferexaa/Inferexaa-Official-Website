@@ -1,0 +1,150 @@
+---
+// The whole Inferexaa home page for one language. index.astro (en) and, in
+// stage 5, te/ and hi/ render this with their own strings.
+import Base from '@inferexaa/brand/layouts/Base.astro';
+import Header from '@inferexaa/brand/components/Header.astro';
+import Footer from '@inferexaa/brand/components/Footer.astro';
+import SectionHeading from '@inferexaa/brand/components/SectionHeading.astro';
+import WhatsAppButton from '@inferexaa/brand/components/WhatsAppButton.astro';
+import ContactForm from '@inferexaa/brand/components/ContactForm.astro';
+import { COMPANY, FOUNDERS } from '@inferexaa/brand/company.js';
+import FlowHero from './FlowHero.astro';
+import WhatsAppDemo from './WhatsAppDemo.astro';
+interface Props { t: any; lang?: 'en' | 'te' | 'hi' }
+const { t, lang = 'en' } = Astro.props;
+const path = lang === 'en' ? '/' : `/${lang}/`;
+const ICONS = [
+  '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'
+];
+const orgSchema = { '@context': 'https://schema.org', '@type': 'Organization', name: COMPANY.legalName, alternateName: COMPANY.shortName, url: COMPANY.inferexaaUrl, logo: `${COMPANY.inferexaaUrl}/brand/inferexaa-mark.png`, email: COMPANY.email, foundingDate: '2026-08', founder: FOUNDERS.map(f => ({ '@type': 'Person', name: f.name })), address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressRegion: 'Telangana', addressCountry: 'IN' } };
+---
+<Base brand="inferexaa" lang={lang} title={t.meta.title} description={t.meta.description} canonical={`${COMPANY.inferexaaUrl}${path}`} ogImage={`${COMPANY.inferexaaUrl}/og-inferexaa.png`}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+  <Header slot="header" brand="inferexaa" lang={lang} home={path} links={[{ href: '#what', label: t.nav.what }, { href: '#how', label: t.nav.how }, { href: '#qubirex', label: t.nav.qubirex }, { href: '#contact', label: t.nav.contact }]} />
+
+  <FlowHero t={t.hero} />
+
+  <section class="section" id="what" aria-labelledby="what-h">
+    <div class="container">
+      <SectionHeading id="what-h" kicker={t.automate.kicker} title={t.automate.title} lead={t.automate.lead} />
+      <div class="grid-3">
+        {t.automate.cards.map((c: any, i: number) => (
+          <article class="card reveal">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[i]} /></span>
+            <h3>{c.title}</h3>
+            <dl>
+              <dt>{t.automate.labels.problem}</dt><dd>{c.problem}</dd>
+              <dt>{t.automate.labels.does}</dt><dd>{c.does}</dd>
+              <dt>{t.automate.labels.get}</dt><dd>{c.get}</dd>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="try" aria-labelledby="try-h">
+    <div class="container">
+      <SectionHeading id="try-h" kicker={t.demo.kicker} title={t.demo.title} lead={t.demo.lead} />
+      <WhatsAppDemo t={t.demo} />
+    </div>
+  </section>
+
+  <section class="section" id="qubirex" aria-labelledby="qbx-h">
+    <div class="container teaser">
+      <div class="reveal">
+        <SectionHeading id="qbx-h" kicker={t.qubirex.kicker} title={t.qubirex.title} lead={t.qubirex.lead} />
+        <a class="btn btn-secondary" href={COMPANY.qubirexUrl}>{t.qubirex.cta} →</a>
+      </div>
+      <div class="pcard" data-brand="qubirex" aria-hidden="true">
+        <div class="pc-top"><img src="/brand/qubirex-mark.png" alt="" width="36" height="36" loading="lazy" /><span><small>{t.qubirex.card.label}</small><b>{t.qubirex.card.name} <em>{t.qubirex.card.sample}</em></b></span></div>
+        <ul>{t.qubirex.card.skills.map((s: string) => <li>{s}<span class="stamp">✓</span></li>)}</ul>
+        <div class="pc-bottom"><span><small>{t.qubirex.card.eid}</small>QBX-7K2M9P4R8T1K</span><span class="ok"><i></i>{t.qubirex.card.status}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="how" aria-labelledby="how-h">
+    <div class="container">
+      <SectionHeading id="how-h" kicker={t.how.kicker} title={t.how.title} />
+      <ol class="steps">
+        {t.how.steps.map((s: any, i: number) => (
+          <li class="reveal"><span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.s}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="who" aria-labelledby="who-h">
+    <div class="container">
+      <SectionHeading id="who-h" kicker={t.who.kicker} title={t.who.title} />
+      <ul class="who">{t.who.items.map((x: string, i: number) => <li class:list={{ first: i < 3 }}>{x}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section band" id="about" aria-labelledby="about-h">
+    <div class="container about">
+      <SectionHeading id="about-h" kicker={t.about.kicker} title={t.about.title} lead={t.about.lead} />
+      <ul class="founders">
+        {FOUNDERS.map(f => (
+          <li class="todo-founder"><img src={f.photo} alt={f.name} width="72" height="72" loading="lazy" decoding="async" /><span><b>{f.name}</b><small>{f.role}</small></span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-h">
+    <div class="container contact">
+      <div>
+        <SectionHeading id="contact-h" kicker={t.contact.kicker} title={t.contact.title} lead={t.contact.lead} />
+        <p class="or">{t.contact.or}</p>
+        <div class="btn-row">
+          <WhatsAppButton label={t.contact.whatsapp} message="Hello Inferexaa, I would like to know more." />
+          <a class="btn btn-secondary" href={COMPANY.phoneHref}>{t.contact.call} {COMPANY.phone}</a>
+        </div>
+        <p class="mail"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
+      </div>
+      <ContactForm t={t.contact} site="inferexaa" />
+    </div>
+  </section>
+
+  <Footer slot="footer" brand="inferexaa" note={t.footer.note} cols={[{ title: t.footer.company, links: [{ href: '#what', label: t.nav.what }, { href: '#how', label: t.nav.how }, { href: COMPANY.qubirexUrl, label: 'Qubirex' }] }]} />
+</Base>
+
+<style>
+  .band { background: var(--s1); border-block: 1px solid var(--line); }
+  .band :global(.card) { background: var(--s2); }
+  .teaser { display: grid; gap: clamp(2rem, 1.5rem + 3vw, 4rem); grid-template-columns: 1.1fr .9fr; align-items: center; }
+  @media (max-width: 880px) { .teaser { grid-template-columns: 1fr; } }
+  .teaser :global(.section-heading) { margin-bottom: var(--space-6); }
+  .pcard { justify-self: center; width: min(100%, 400px); border-radius: 20px; padding: 1.3rem; display: grid; gap: 1rem; color: var(--text); background: radial-gradient(120% 90% at 0% 0%, #22303B 0%, #17222B 55%, #121A21 100%); border: 1.5px solid var(--gold); transform: perspective(1000px) rotateY(-12deg) rotateX(3deg); box-shadow: 0 30px 60px -25px rgba(0, 0, 0, .8); }
+  .pc-top { display: flex; gap: .7rem; align-items: center; }
+  .pc-top small, .pc-bottom small { display: block; font: 600 .66rem/1 var(--font-body); letter-spacing: .15em; text-transform: uppercase; color: var(--gold); }
+  .pc-top b { font: 600 1.1rem/1.3 var(--font-display); } .pc-top em { font: 400 .85rem var(--font-body); color: var(--muted); font-style: normal; }
+  .pcard ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+  .pcard li { display: flex; justify-content: space-between; align-items: center; padding-bottom: .45rem; border-bottom: 1px dashed rgba(255, 255, 255, .1); }
+  .stamp { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--crimson); color: #fff; font-size: .8rem; transform: rotate(-12deg); }
+  .pc-bottom { display: flex; justify-content: space-between; align-items: end; font: 500 .82rem/1.2 ui-monospace, Menlo, monospace; }
+  .pc-bottom small { color: var(--muted); margin-bottom: .2rem; }
+  .ok { display: inline-flex; gap: .4rem; align-items: center; color: var(--gold); font: 600 .85rem var(--font-body); }
+  .ok i { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); counter-reset: s; }
+  .steps li { display: grid; gap: .6rem; align-content: start; padding: 1.4rem; border-radius: var(--radius-lg); background: var(--s2); border: 1px solid var(--line); }
+  .steps .num { font: 600 .85rem/1 var(--font-display); color: var(--accent); letter-spacing: .08em; }
+  .steps h3 { font-size: var(--fs-h3); } .steps p { color: var(--muted); }
+  .who { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .who li { padding: .8rem 1.3rem; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); font: 500 1.05rem var(--font-body); }
+  .who li.first { border-color: rgba(var(--accent-rgb), .55); }
+  .about { display: grid; gap: var(--space-8); }
+  .about :global(.section-heading) { margin-bottom: 0; }
+  .founders { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-6); }
+  .founders li { display: flex; gap: .9rem; align-items: center; }
+  .founders img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-strong); }
+  .founders b { display: block; } .founders small { color: var(--muted); }
+  .contact { display: grid; gap: clamp(2rem, 1.5rem + 3vw, 4rem); grid-template-columns: .9fr 1.1fr; align-items: start; }
+  @media (max-width: 880px) { .contact { grid-template-columns: 1fr; } }
+  .or { color: var(--muted); margin-bottom: var(--space-4); }
+  .mail { margin-top: var(--space-4); }
+</style>

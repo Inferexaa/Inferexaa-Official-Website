@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "title": "Inferexaa | AI automation for colleges and training institutes",
+    "description": "AI that does the routine work for colleges and training institutes: WhatsApp enquiries, student and parent updates, and sales follow-up, in Telugu or English."
+  },
+  "nav": { "what": "What we automate", "how": "How we work", "qubirex": "Qubirex", "contact": "Contact" },
+  "hero": {
+    "kicker": "AI automation for education",
+    "title": "AI that does the routine work for colleges and training institutes.",
+    "lead": "We set up assistants that answer enquiries, update students and parents, and follow up on leads, in Telugu or English, so your team can focus on teaching.",
+    "cta": "Book a 20-minute call",
+    "cta2": "See Qubirex",
+    "steps": [
+      { "t": "Missed call", "s": "9:42 PM · a parent calls after hours" },
+      { "t": "WhatsApp reply in Telugu", "s": "“నమస్కారం! కోర్సు వివరాలు ఇక్కడ…”" },
+      { "t": "Demo booked", "s": "Saturday, 11 AM · added to the calendar" },
+      { "t": "Owner's 9 PM summary", "s": "Today: who asked, who booked, who to call" }
+    ],
+    "caption": "Example of one evening, as it would run for an institute."
+  },
+  "automate": {
+    "kicker": "What we automate",
+    "title": "Three jobs your team repeats every day",
+    "lead": "We start with the work that eats the most hours and loses the most enquiries.",
+    "labels": { "problem": "The problem", "does": "What the automation does", "get": "What you get" },
+    "cards": [
+      { "title": "WhatsApp admission enquiries", "problem": "Parents and students message at night and on Sundays, and wait hours for a reply.", "does": "Answers in seconds, in Telugu or English: fees, batches, timings, documents. Books a visit or a demo class.", "get": "No enquiry left waiting, and a list of who to call first." },
+      { "title": "Student and parent updates", "problem": "Fee reminders, attendance alerts and exam notices are sent by hand, late or not at all.", "does": "Sends the right message to the right parent on time, and answers their follow-up questions.", "get": "Fewer missed payments and fewer phone calls to the office." },
+      { "title": "Sales follow-up for B2B teams", "problem": "Leads go cold because nobody follows up on day 2, day 5 and day 10.", "does": "Follows up on schedule, qualifies the lead and hands warm ones to your team.", "get": "Every lead gets a follow-up, and your team sees who is ready." }
+    ]
+  },
+  "demo": {
+    "kicker": "Try it",
+    "title": "Try the WhatsApp reply",
+    "lead": "Tap a question and see how the assistant would answer a parent. Pick the language.",
+    "label": "Example",
+    "lang": { "te": "తెలుగు", "en": "English" },
+    "contact": "Institute assistant",
+    "online": "online",
+    "questions": { "fees": "Ask about fees", "demo": "Ask about a demo class" },
+    "script": {
+      "en": {
+        "fees": { "q": "What are the fees for the full-stack course?", "a": "Hello! The Full-stack course fee is shared on a call, with options to pay in instalments. Shall I book a 10-minute call with our counsellor today at 6 PM or tomorrow at 11 AM?" },
+        "demo": { "q": "Can my son attend a demo class?", "a": "Yes, gladly! The next free demo class is on Saturday at 11 AM. Please share your son's name and I will reserve a seat and send the location." }
+      },
+      "te": {
+        "fees": { "q": "ఫుల్-స్టాక్ కోర్సు ఫీజు ఎంత?", "a": "నమస్కారం! ఫుల్-స్టాక్ కోర్సు ఫీజు వివరాలు ఒక చిన్న కాల్‌లో చెబుతాం, వాయిదాలలో కట్టే అవకాశం ఉంది. ఈరోజు సాయంత్రం 6 గంటలకు లేదా రేపు ఉదయం 11 గంటలకు కౌన్సెలర్‌తో కాల్ బుక్ చేయమంటారా?" },
+        "demo": { "q": "మా అబ్బాయి డెమో క్లాస్‌కి రావచ్చా?", "a": "తప్పకుండా! తదుపరి ఉచిత డెమో క్లాస్ శనివారం ఉదయం 11 గంటలకు. మీ అబ్బాయి పేరు పంపండి, సీటు రిజర్వ్ చేసి లొకేషన్ పంపిస్తాను." }
+      }
+    },
+    "note": "Replies are scripted for this example. Each institute's assistant is set up with its own courses, fees and timings."
+  },
+  "qubirex": {
+    "kicker": "Our product",
+    "title": "Qubirex: learn in your language, prove your skills",
+    "lead": "Students learn in Telugu, Hindi or English. Qubirex checks what they can really do and gives them a signed Capability Passport. Colleges see who is ready; employers can check the record is real.",
+    "cta": "Visit the Qubirex site",
+    "card": { "label": "Capability Passport", "name": "Priya R.", "sample": "— sample", "skills": ["Python basics", "SQL joins", "Problem solving"], "eid": "Evidence ID", "status": "Verified · signed" }
+  },
+  "how": {
+    "kicker": "How we work",
+    "title": "From first call to live, in four steps",
+    "steps": [
+      { "t": "A 20-minute call", "s": "You tell us where your team loses time. We ask a few questions. No slides." },
+      { "t": "A free automation check", "s": "We look at your enquiries and messages and tell you what is worth automating first, and what is not." },
+      { "t": "Build and test in 2–3 weeks", "s": "Our target for a first automation. You test it with your own staff before any parent or student sees it." },
+      { "t": "Go live, with a weekly summary", "s": "Every week you get a short summary: what came in, what was answered, what needs a person." }
+    ]
+  },
+  "who": {
+    "kicker": "Who we serve",
+    "title": "Built for institutes first",
+    "items": ["Colleges", "Coaching centres", "Training institutes", "Clinics", "Sales teams"]
+  },
+  "about": {
+    "kicker": "About",
+    "title": "A small team in Hyderabad",
+    "lead": "Inferexaa Private Limited was incorporated in August 2026 in Hyderabad. We build AI automations for education businesses first, and Qubirex, our product for students, colleges and employers."
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Book a 20-minute call",
+    "lead": "Tell us a little about your institute. We reply within one working day.",
+    "name": "Your name",
+    "org": "Institute or company",
+    "phone": "Phone or WhatsApp",
+    "email": "Email",
+    "message": "What would you like to automate?",
+    "send": "Send",
+    "sending": "Sending…",
+    "ok": "Thank you. We have your message and will reply within one working day.",
+    "error": "Sorry, that did not go through. Please try again, or message us on WhatsApp.",
+    "or": "Or reach us directly",
+    "whatsapp": "WhatsApp us",
+    "call": "Call",
+    "privacy": "We use your details only to reply to you."
+  },
+  "footer": { "note": "AI that does the routine work for colleges and training institutes.", "company": "Company", "privacy": "Privacy", "terms": "Terms" }
+}
