@@ -1,0 +1,10 @@
+{
+  "name": "inferexaa-sites",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:inferexaa": "npm run dev -w apps/inferexaa",
+    "dev:qubirex": "npm run dev -w apps/qubirex",
+    "build": "npm run build -w apps/inferexaa && npm run build -w apps/qubirex"
+  }
+}

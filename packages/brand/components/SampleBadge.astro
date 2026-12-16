@@ -1,0 +1,6 @@
+---
+// Marks any product screenshot or mock as sample data.
+interface Props { label?: string }
+const { label = 'Sample data' } = Astro.props;
+---
+<span class="sample-badge">{label}</span>

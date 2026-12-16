@@ -1,0 +1,17 @@
+{
+  "name": "@sites/inferexaa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node ../../packages/brand/scripts/sync.mjs .",
+    "predev": "npm run sync",
+    "prebuild": "npm run sync",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.14",
+    "@inferexaa/brand": "*"
+  }
+}

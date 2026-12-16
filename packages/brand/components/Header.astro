@@ -1,0 +1,28 @@
+---
+// Site header: logo, page links, and the language switch తెలుగు / हिंदी / English.
+// Each language is its own static page (/, /te/, /hi/), so the switch works
+// without JavaScript and every language is visible to search engines.
+interface Link { href: string; label: string }
+interface Props { brand: 'inferexaa' | 'qubirex'; lang?: 'en' | 'te' | 'hi'; links?: Link[]; langHrefs?: Partial<Record<'en' | 'te' | 'hi', string>>; home?: string }
+const { brand, lang = 'en', links = [], langHrefs = {}, home = '/' } = Astro.props;
+const LANGS = [['te', 'తెలుగు'], ['hi', 'हिंदी'], ['en', 'English']] as const;
+const hrefFor = (code: string) => langHrefs[code as 'en'] ?? (code === 'en' ? '/' : `/${code}/`);
+---
+<header class="site-header">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="container bar">
+    <a class="brand" href={home} aria-label={brand === 'qubirex' ? 'Qubirex home' : 'Inferexaa home'}>
+      {brand === 'qubirex'
+        ? <img src="/brand/qubirex-logo-on-dark.png" alt="" width="160" height="30" style="height:26px" />
+        : <><img src="/brand/inferexaa-mark.png" alt="" width="32" height="32" /><span>Inferexaa</span></>}
+    </a>
+    {links.length > 0 && (
+      <nav aria-label="Main">
+        <ul>{links.map(l => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+    )}
+    <div class="lang-switch" role="group" aria-label="Language">
+      {LANGS.map(([code, label]) => <a href={hrefFor(code)} lang={code} hreflang={code} aria-current={code === lang ? 'true' : undefined}>{label}</a>)}
+    </div>
+  </div>
+</header>

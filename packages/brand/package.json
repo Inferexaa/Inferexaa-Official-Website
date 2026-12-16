@@ -1,0 +1,7 @@
+{
+  "name": "@inferexaa/brand",
+  "private": true,
+  "type": "module",
+  "exports": { "./styles/*": "./styles/*", "./components/*": "./components/*", "./i18n/*": "./i18n/*", "./fonts/*": "./fonts/*", "./assets/*": "./assets/*", "./company.js": "./company.js", "./layouts/*": "./layouts/*", "./tokens.js": "./tokens.js" },
+  "devDependencies": { "@fontsource/outfit": "5.3.1", "@fontsource/anek-latin": "5.3.1", "@fontsource/anek-telugu": "5.3.1", "@fontsource/anek-devanagari": "5.3.1" }
+}

@@ -1,0 +1,68 @@
+/* packages/brand/styles/components.css — shared components for both sites. */
+
+/* ── Header + language switch ───────────────────────────────────────────── */
+.site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--s0) 86%, transparent); backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--line); }
+.site-header .bar { display: flex; align-items: center; gap: var(--space-6); min-height: 64px; }
+.site-header .brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--text); font: 700 1.15rem/1 var(--font-display); }
+.site-header .brand img { height: 30px; width: auto; }
+.site-header nav { margin-left: auto; }
+.site-header nav ul { display: flex; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+.site-header nav a { color: var(--muted); text-decoration: none; font-size: var(--fs-small); font-weight: 500; }
+.site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--text); }
+.lang-switch { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); padding: 3px; gap: 2px; }
+.lang-switch a { display: inline-flex; align-items: center; min-height: 32px; min-width: 44px; justify-content: center; padding: 0 .7rem; border-radius: var(--radius-pill); color: var(--muted); text-decoration: none; font-size: var(--fs-small); font-weight: 500; }
+.lang-switch a[aria-current="true"] { background: var(--s3); color: var(--text); }
+.lang-switch a:hover { color: var(--text); }
+@media (max-width: 860px) { .site-header nav { display: none; } .lang-switch { margin-left: auto; } }
+
+/* ── Buttons: one primary (gold) per view; the rest are quiet ──────────── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 48px; padding: 0 1.35rem; border-radius: var(--radius-pill); font: 600 1rem/1 var(--font-body); text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--gold); color: var(--on-gold); }
+.btn-primary:hover { background: var(--gold-strong); color: var(--on-gold); }
+.btn-secondary { background: transparent; color: var(--text); border-color: var(--line-strong); }
+.btn-secondary:hover { border-color: var(--gold); color: var(--text); }
+.btn-ghost { background: transparent; color: var(--gold); padding-inline: .4rem; }
+.btn-ghost:hover { color: var(--gold-strong); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+/* ── Section heading ────────────────────────────────────────────────────── */
+.section-heading { display: grid; gap: var(--space-3); margin-bottom: var(--space-12); max-width: 720px; }
+.section-heading h2 { font-size: var(--fs-h2); }
+.section-heading .rule { width: 44px; height: 2px; background: var(--gold); border-radius: 2px; }
+.section-heading.center { margin-inline: auto; text-align: center; justify-items: center; }
+
+/* ── Card ───────────────────────────────────────────────────────────────── */
+.card { position: relative; background: var(--s1); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); display: grid; gap: var(--space-3); align-content: start; transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.card h3 { font-size: var(--fs-h3); }
+.card p { color: var(--muted); }
+.card:hover { border-color: var(--line-strong); }
+.card .icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(var(--gold-rgb), .1); color: var(--gold); }
+.card .icon svg { width: 22px; height: 22px; }
+.card dl { display: grid; gap: .6rem; margin: 0; }
+.card dt { font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.card dd { margin: 0; color: var(--text); }
+.grid-3 { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+
+/* ── WhatsApp button ───────────────────────────────────────────────────── */
+.btn-whatsapp { background: transparent; color: var(--text); border-color: var(--line-strong); }
+.btn-whatsapp svg { color: var(--gold); }
+.btn-whatsapp:hover { border-color: var(--gold); color: var(--text); }
+
+/* ── Sample-data badge for product screenshots ─────────────────────────── */
+.sample-badge { display: inline-flex; align-items: center; gap: .35rem; font: 600 .75rem/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--text); background: rgba(0, 0, 0, .55); border: 1px dashed var(--line-strong); padding: .4rem .6rem; border-radius: var(--radius-pill); }
+.sample-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.has-sample { position: relative; }
+.has-sample > .sample-badge { position: absolute; top: 12px; right: 12px; z-index: 2; }
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+.site-footer { border-top: 1px solid var(--line); background: var(--ink); padding-block: var(--space-16) var(--space-8); color: var(--muted); font-size: var(--fs-small); }
+.site-footer .cols { display: grid; gap: var(--space-8); grid-template-columns: 1.4fr repeat(auto-fit, minmax(160px, 1fr)); }
+@media (max-width: 760px) { .site-footer .cols { grid-template-columns: 1fr; } }
+.site-footer h2 { font: 600 var(--fs-xs)/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--text); margin-bottom: var(--space-4); }
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.site-footer a { color: var(--muted); text-decoration: none; }
+.site-footer a:hover { color: var(--text); }
+.site-footer .legal { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--line); display: grid; gap: .35rem; font-size: var(--fs-xs); }
+.todo { outline: 1px dashed rgba(var(--gold-rgb), .7); outline-offset: 2px; border-radius: 4px; }

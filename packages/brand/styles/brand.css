@@ -1,0 +1,97 @@
+/* packages/brand/styles/brand.css — the shared design system for inferexaa.com
+   and the Qubirex site. Two sites, one family:
+     - neutral dark surfaces (Inferexaa: warm near-black; Qubirex: cool ink),
+       both taken from each brand's existing token files;
+     - one pair of accents for both, antique gold and wine-crimson, the exact
+       values the current inferexaa.com takes from the phoenix logo. Accents
+       stay under ~10% of any screen: one primary button, key lines,
+       highlights and the signature object;
+     - Outfit for display, Anek for body and UI in Latin, Telugu and Devanagari.
+   Every text/background pair used here is at least 4.5:1 (see /brand). */
+
+/* ── Fonts (self-hosted woff2, only the weights used) ─────────────────────── */
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/outfit-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/outfit-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Anek'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/anek-latin-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Anek'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/anek-latin-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Anek'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/anek-latin-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Anek'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/anek-telugu-telugu-400-normal.woff2') format('woff2'); unicode-range: U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC; }
+@font-face { font-family: 'Anek'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/anek-telugu-telugu-500-normal.woff2') format('woff2'); unicode-range: U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC; }
+@font-face { font-family: 'Anek'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/anek-telugu-telugu-600-normal.woff2') format('woff2'); unicode-range: U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC; }
+@font-face { font-family: 'Anek'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/anek-devanagari-devanagari-400-normal.woff2') format('woff2'); unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF; }
+@font-face { font-family: 'Anek'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/anek-devanagari-devanagari-500-normal.woff2') format('woff2'); unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF; }
+@font-face { font-family: 'Anek'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/anek-devanagari-devanagari-600-normal.woff2') format('woff2'); unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF; }
+
+/* ── Tokens ─────────────────────────────────────────────────────────────── */
+:root {
+  /* Accents: exact values from the current inferexaa.com tokens (phoenix logo). */
+  --gold: #c79a57;          /* antique gold: 7.6:1 on --s0 (text-safe) */
+  --gold-strong: #d9b374;   /* hover only */
+  --crimson: #7a1b26;       /* wine-crimson: fills, lines, stamps; never text on dark (1.9:1) */
+  --crimson-ink: #9c4a2f;   /* terracotta mid-tone, stamp ink edge */
+  --gold-rgb: 199, 154, 87;
+  --crimson-rgb: 122, 27, 38;
+  --on-gold: #0f0d0c;       /* text on a gold button: 7.6:1 */
+  --on-crimson: #ece5dd;    /* text on a crimson fill: 8.4:1 */
+
+  /* Inferexaa surfaces (default): warm near-black scale from inferexaa.com. */
+  --s0: #0f0d0c; --s1: #161312; --s2: #1c1817; --s3: #242020; --ink: #0a0908;
+  --text: #ece5dd;          /* 15.5:1 on --s0, 12.9:1 on --s3 */
+  --muted: #9c9691;         /* 6.1:1 on --s0, 5.5:1 on --s3 */
+  --line: rgba(255, 255, 255, .08);
+  --line-strong: rgba(255, 255, 255, .15);
+
+  /* Type */
+  --font-display: 'Outfit', 'Anek', system-ui, sans-serif;
+  --font-body: 'Anek', system-ui, sans-serif;
+  --fs-hero: clamp(2.4rem, 1.4rem + 4.2vw, 4.4rem);
+  --fs-h2: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem);
+  --fs-h3: 1.25rem;
+  --fs-lead: clamp(1.1rem, 1rem + .35vw, 1.3rem);
+  --fs-body: 1.0625rem;
+  --fs-small: .9375rem;
+  --fs-xs: .8125rem;
+  --measure: 68ch;          /* ~70 characters per line */
+
+  /* Space, shape, motion */
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem; --space-16: 4rem; --space-24: 6rem;
+  --radius-sm: 8px; --radius: 14px; --radius-lg: 22px; --radius-pill: 999px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 200ms; --dur: 320ms; --dur-slow: 400ms;
+  --gutter: clamp(16px, 4vw, 40px);
+  --maxw: 1180px;
+}
+/* Qubirex surfaces: cool ink scale from the Qubirex app's dark tokens. */
+[data-brand="qubirex"] {
+  --s0: #121A21; --s1: #17222B; --s2: #1B252E; --s3: #22303B; --ink: #0d1318;
+  --text: #F5F1EC;          /* 15.6:1 on --s0, 12.0:1 on --s3 */
+  --muted: #A9B4BD;         /* 8.3:1 on --s0, 6.4:1 on --s3 */
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--s0); color: var(--text); font: 400 var(--fs-body)/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: var(--gold); text-underline-offset: .18em; }
+a:hover { color: var(--gold-strong); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+:lang(te) h1, :lang(te) h2, :lang(te) h3, :lang(hi) h1, :lang(hi) h2, :lang(hi) h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; line-height: 1.3; }
+:lang(te) body, :lang(hi) body { line-height: 1.75; }
+p { margin: 0; max-width: var(--measure); text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: var(--gutter); top: -60px; background: var(--gold); color: var(--on-gold); padding: .5rem .9rem; border-radius: var(--radius-sm); z-index: 100; }
+.skip:focus { top: 12px; }
+.container { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem); }
+.lead { font-size: var(--fs-lead); color: var(--muted); }
+.kicker { font: 600 var(--fs-xs)/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+
+/* ── Motion: subtle fades only; static end state for reduced motion ────── */
+.reveal { transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); }
+.js .reveal:not(.is-in) { opacity: 0; transform: translateY(12px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .js .reveal:not(.is-in) { opacity: 1; transform: none; }
+}
