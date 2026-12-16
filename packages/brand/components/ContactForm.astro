@@ -3,12 +3,13 @@
 // serverless function that emails hello@ and saves the enquiry), never a
 // mailto: link. A hidden honeypot field catches bots; the function also rate-
 // limits. Clear success and error messages, in the page language.
-interface Props { t: any; site: 'inferexaa' | 'qubirex'; topics?: string[] }
-const { t, site, topics } = Astro.props;
+import { ui } from '../i18n/ui.js';
+interface Props { t: any; site: 'inferexaa' | 'qubirex'; topics?: string[]; lang?: 'en' | 'te' | 'hi' }
+const { t, site, topics, lang = 'en' } = Astro.props;
 ---
 <form class="cform" method="post" action="/api/contact" data-cform novalidate>
   <input type="hidden" name="site" value={site} />
-  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="hp" aria-hidden="true"><label>{ui(lang).honeypot} <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
   <div class="row">
     <label class="field"><span>{t.name}</span><input name="name" required autocomplete="name" maxlength="100" /></label>
     <label class="field"><span>{t.org}</span><input name="org" autocomplete="organization" maxlength="140" /></label>

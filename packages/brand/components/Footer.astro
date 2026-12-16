@@ -1,8 +1,10 @@
 ---
 import { COMPANY } from '../company.js';
+import { ui } from '../i18n/ui.js';
 interface Col { title: string; links: { href: string; label: string }[] }
-interface Props { brand: 'inferexaa' | 'qubirex'; cols?: Col[]; note?: string }
-const { brand, cols = [], note } = Astro.props;
+interface Props { brand: 'inferexaa' | 'qubirex'; cols?: Col[]; note?: string; lang?: 'en' | 'te' | 'hi' }
+const { brand, cols = [], note, lang = 'en' } = Astro.props;
+const u = ui(lang);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -19,7 +21,7 @@ const year = new Date().getFullYear();
         </div>
       ))}
       <div>
-        <h2>Contact</h2>
+        <h2>{u.contact}</h2>
         <ul>
           <li><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
           <li><a href={COMPANY.phoneHref} class="todo" title="TODO(founder): confirm phone">{COMPANY.phone}</a></li>
@@ -28,7 +30,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="legal">
       <span>© {year} {COMPANY.legalName} · CIN {COMPANY.cin}{COMPANY.showAddress ? ` · ${COMPANY.address}` : ''}</span>
-      <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+      <span><a href="/privacy/">{u.privacy}</a> · <a href="/terms/">{u.terms}</a></span>
     </div>
   </div>
 </footer>

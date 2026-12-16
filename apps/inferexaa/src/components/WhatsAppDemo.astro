@@ -4,15 +4,15 @@
 // short typing pause. Every reply is labelled "Example". Without JavaScript
 // the first conversation is shown in full.
 import SampleBadge from '@inferexaa/brand/components/SampleBadge.astro';
-interface Props { t: any }
-const { t } = Astro.props;
-const first = t.script.en.fees;
+interface Props { t: any; start?: 'te' | 'en' }
+const { t, start = 'en' } = Astro.props;
+const first = t.script[start].fees;
 ---
-<div class="wa" data-wa data-script={JSON.stringify(t.script)}>
+<div class="wa" data-wa data-start={start} data-script={JSON.stringify(t.script)}>
   <div class="controls">
-    <div class="seg" role="group" aria-label="Language">
-      <button type="button" data-lang="te" lang="te" aria-pressed="false">{t.lang.te}</button>
-      <button type="button" data-lang="en" aria-pressed="true">{t.lang.en}</button>
+    <div class="seg" role="group" aria-label={t.langLabel ?? "Language"}>
+      <button type="button" data-lang="te" lang="te" aria-pressed={String(start === 'te')}>{t.lang.te}</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed={String(start === 'en')}>{t.lang.en}</button>
     </div>
     <div class="asks">
       <button type="button" class="btn btn-secondary" data-q="fees">{t.questions.fees}</button>
@@ -21,15 +21,15 @@ const first = t.script.en.fees;
     <p class="note">{t.note}</p>
   </div>
 
-  <div class="phone has-sample" aria-label="Example WhatsApp conversation">
+  <div class="phone has-sample" aria-label={t.convo ?? "Example WhatsApp conversation"}>
     <SampleBadge label={t.label} />
     <div class="ph-head">
       <span class="avatar" aria-hidden="true">IA</span>
       <span><b>{t.contact}</b><small>{t.online}</small></span>
     </div>
     <div class="chat" aria-live="polite" data-chat>
-      <p class="msg in" data-q-text>{first.q}</p>
-      <p class="msg out" data-a-text>{first.a}</p>
+      <p class="msg in" data-q-text lang={start}>{first.q}</p>
+      <p class="msg out" data-a-text lang={start}>{first.a}</p>
     </div>
   </div>
 </div>
@@ -67,7 +67,7 @@ const first = t.script.en.fees;
     const script = JSON.parse(root.dataset.script || '{}');
     const chat = root.querySelector<HTMLElement>('[data-chat]')!;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let lang = 'en'; let q = 'fees'; let timer = 0;
+    let lang = root.dataset.start || 'en'; let q = 'fees'; let timer = 0;
     const el = (cls: string, text: string, l: string) => { const p = document.createElement('p'); p.className = `msg ${cls} fade`; p.textContent = text; p.lang = l; return p; };
     const show = () => {
       clearTimeout(timer);

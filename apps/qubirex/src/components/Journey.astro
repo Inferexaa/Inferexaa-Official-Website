@@ -15,8 +15,8 @@ const P = t.panel;
       <div class="layer l2"><p lang="te" class="tel">{P.telugu}</p><pre><code>{P.code}</code></pre></div>
       <div class="layer l3"><span class="chk">{P.check}</span><p class="q">{P.checkQ}</p><span class="passed">{P.passed}</span></div>
       <div class="layer l4">
-        <div class="who"><small>{P.tpo}</small><span>Priya R. <em>— sample</em></span><b class="ready">{P.ready}</b></div>
-        <div class="who"><small>{P.employer} · {P.role}</small><span>Priya R. <em>— sample</em></span><b class="ready">{P.ready}</b></div>
+        <div class="who"><small>{P.tpo}</small><span>Priya R. <em>{P.sample ?? '— sample'}</em></span><b class="ready">{P.ready}</b></div>
+        <div class="who"><small>{P.employer} · {P.role}</small><span>Priya R. <em>{P.sample ?? '— sample'}</em></span><b class="ready">{P.ready}</b></div>
       </div>
     </div>
   </div>
@@ -30,7 +30,7 @@ const P = t.panel;
           {i === 0 && <p class="eng">{P.english}</p>}
           {i === 1 && <><p lang="te" class="tel">{P.telugu}</p><pre><code>{P.code}</code></pre></>}
           {i === 2 && <><span class="chk">{P.check}</span><p class="q">{P.checkQ}</p><span class="passed">{P.passed}</span></>}
-          {i === 3 && <div class="who"><small>{P.tpo} · {P.employer}</small><span>Priya R. <em>— sample</em></span><b class="ready">{P.ready}</b></div>}
+          {i === 3 && <div class="who"><small>{P.tpo} · {P.employer}</small><span>Priya R. <em>{P.sample ?? '— sample'}</em></span><b class="ready">{P.ready}</b></div>}
         </div>
       </li>
     ))}

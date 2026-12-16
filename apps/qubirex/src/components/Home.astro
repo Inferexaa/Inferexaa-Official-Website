@@ -21,7 +21,7 @@ const ICONS: Record<string, string> = {
   employers: '<path d="M4 8h16v12H4z"/><path d="M9 8V5h6v3"/><path d="M4 13h16"/>'
 };
 ---
-<Base brand="qubirex" lang={lang} title={t.meta.title} description={t.meta.description} canonical={`${COMPANY.qubirexUrl}${path}`} ogImage={`${COMPANY.qubirexUrl}/og-qubirex.png`}>
+<Base brand="qubirex" lang={lang} title={t.meta.title} description={t.meta.description} canonical={`${COMPANY.qubirexUrl}${path}`} alternates={{ en: `${COMPANY.qubirexUrl}/`, te: `${COMPANY.qubirexUrl}/te/`, hi: `${COMPANY.qubirexUrl}/hi/` }} ogImage={`${COMPANY.qubirexUrl}/og-qubirex.png`}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(productSchema)} />
   <Header slot="header" brand="qubirex" lang={lang} home={path} links={[{ href: '#journey', label: t.nav.journey }, { href: '#colleges', label: t.nav.colleges }, { href: '#verify', label: t.nav.verify }, { href: '#contact', label: t.nav.contact }]} />
 
@@ -96,11 +96,11 @@ const ICONS: Record<string, string> = {
         </div>
         <p class="mail"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
       </div>
-      <ContactForm t={t.contact} site="qubirex" topics={t.contact.topics} />
+      <ContactForm t={t.contact} site="qubirex" topics={t.contact.topics} lang={lang} />
     </div>
   </section>
 
-  <Footer slot="footer" brand="qubirex" note={t.footer.note} cols={[{ title: t.footer.product, links: [{ href: '#journey', label: t.nav.journey }, { href: '#colleges', label: t.nav.colleges }, { href: '#verify', label: t.nav.verify }] }, { title: t.footer.company, links: [{ href: COMPANY.inferexaaUrl, label: 'inferexaa.com' }] }]} />
+  <Footer slot="footer" brand="qubirex" lang={lang} note={t.footer.note} cols={[{ title: t.footer.product, links: [{ href: '#journey', label: t.nav.journey }, { href: '#colleges', label: t.nav.colleges }, { href: '#verify', label: t.nav.verify }] }, { title: t.footer.company, links: [{ href: COMPANY.inferexaaUrl, label: 'inferexaa.com' }] }]} />
 </Base>
 
 <style>

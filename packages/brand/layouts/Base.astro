@@ -4,8 +4,8 @@
 // JavaScript and only animates when JavaScript is running.
 import '../styles/brand.css';
 import '../styles/components.css';
-interface Props { brand: 'inferexaa' | 'qubirex'; title: string; description: string; lang?: 'en' | 'te' | 'hi'; canonical?: string; ogImage?: string; noindex?: boolean }
-const { brand, title, description, lang = 'en', canonical, ogImage, noindex = false } = Astro.props;
+interface Props { brand: 'inferexaa' | 'qubirex'; title: string; description: string; lang?: 'en' | 'te' | 'hi'; canonical?: string; ogImage?: string; noindex?: boolean; alternates?: Partial<Record<'en' | 'te' | 'hi', string>> }
+const { brand, title, description, lang = 'en', canonical, ogImage, noindex = false, alternates = {} } = Astro.props;
 const preload = lang === 'te' ? 'anek-telugu-telugu-400-normal.woff2' : lang === 'hi' ? 'anek-devanagari-devanagari-400-normal.woff2' : 'anek-latin-latin-400-normal.woff2';
 ---
 <!doctype html>
@@ -16,6 +16,8 @@ const preload = lang === 'te' ? 'anek-telugu-telugu-400-normal.woff2' : lang ===
   <title>{title}</title>
   <meta name="description" content={description} />
   {canonical && <link rel="canonical" href={canonical} />}
+  {Object.entries(alternates).map(([l, href]) => <link rel="alternate" hreflang={l} href={href} />)}
+  {alternates.en && <link rel="alternate" hreflang="x-default" href={alternates.en} />}
   {noindex && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content={brand === 'qubirex' ? '#121A21' : '#0f0d0c'} />
   <meta name="color-scheme" content="dark" />

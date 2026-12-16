@@ -20,7 +20,7 @@ const ICONS = [
 ];
 const orgSchema = { '@context': 'https://schema.org', '@type': 'Organization', name: COMPANY.legalName, alternateName: COMPANY.shortName, url: COMPANY.inferexaaUrl, logo: `${COMPANY.inferexaaUrl}/brand/inferexaa-mark.png`, email: COMPANY.email, foundingDate: '2026-08', founder: FOUNDERS.map(f => ({ '@type': 'Person', name: f.name })), address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressRegion: 'Telangana', addressCountry: 'IN' } };
 ---
-<Base brand="inferexaa" lang={lang} title={t.meta.title} description={t.meta.description} canonical={`${COMPANY.inferexaaUrl}${path}`} ogImage={`${COMPANY.inferexaaUrl}/og-inferexaa.png`}>
+<Base brand="inferexaa" lang={lang} title={t.meta.title} description={t.meta.description} canonical={`${COMPANY.inferexaaUrl}${path}`} alternates={{ en: `${COMPANY.inferexaaUrl}/`, te: `${COMPANY.inferexaaUrl}/te/`, hi: `${COMPANY.inferexaaUrl}/hi/` }} ogImage={`${COMPANY.inferexaaUrl}/og-inferexaa.png`}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
   <Header slot="header" brand="inferexaa" lang={lang} home={path} links={[{ href: '#what', label: t.nav.what }, { href: '#how', label: t.nav.how }, { href: '#qubirex', label: t.nav.qubirex }, { href: '#contact', label: t.nav.contact }]} />
 
@@ -48,7 +48,7 @@ const orgSchema = { '@context': 'https://schema.org', '@type': 'Organization', n
   <section class="section band" id="try" aria-labelledby="try-h">
     <div class="container">
       <SectionHeading id="try-h" kicker={t.demo.kicker} title={t.demo.title} lead={t.demo.lead} />
-      <WhatsAppDemo t={t.demo} />
+      <WhatsAppDemo t={t.demo} start={lang === 'te' ? 'te' : 'en'} />
     </div>
   </section>
 
@@ -106,11 +106,11 @@ const orgSchema = { '@context': 'https://schema.org', '@type': 'Organization', n
         </div>
         <p class="mail"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
       </div>
-      <ContactForm t={t.contact} site="inferexaa" />
+      <ContactForm t={t.contact} site="inferexaa" lang={lang} />
     </div>
   </section>
 
-  <Footer slot="footer" brand="inferexaa" note={t.footer.note} cols={[{ title: t.footer.company, links: [{ href: '#what', label: t.nav.what }, { href: '#how', label: t.nav.how }, { href: COMPANY.qubirexUrl, label: 'Qubirex' }] }]} />
+  <Footer slot="footer" brand="inferexaa" lang={lang} note={t.footer.note} cols={[{ title: t.footer.company, links: [{ href: '#what', label: t.nav.what }, { href: '#how', label: t.nav.how }, { href: COMPANY.qubirexUrl, label: 'Qubirex' }] }]} />
 </Base>
 
 <style>

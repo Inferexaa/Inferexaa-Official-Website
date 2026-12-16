@@ -117,3 +117,8 @@ p { margin: 0; max-width: var(--measure); text-wrap: pretty; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .js .reveal:not(.is-in) { opacity: 1; transform: none; }
 }
+
+/* Telugu and Devanagari letters join and stack; letter-spacing breaks them
+   apart, and capitals do not exist. Text marked lang="en" inside keeps its style. */
+:lang(te), :lang(hi) { letter-spacing: 0 !important; }
+:lang(te) .kicker, :lang(hi) .kicker { text-transform: none; font-size: var(--fs-small); }

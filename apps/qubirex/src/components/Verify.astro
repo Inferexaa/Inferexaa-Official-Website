@@ -8,7 +8,7 @@
 interface Props { t: any }
 const { t } = Astro.props;
 const LIVE = import.meta.env.PUBLIC_VERIFY_LIVE === 'true';
-const SAMPLE = { id: 'QBX-7K2M9P4R8T1K', holder: 'Priya R. (sample)', skills: ['Python basics', 'SQL joins', 'Problem solving'] };
+const SAMPLE = { id: 'QBX-7K2M9P4R8T1K', holder: `Priya R. (${t.sample ?? 'sample'})`, skills: ['Python basics', 'SQL joins', 'Problem solving'] };
 ---
 <div class="verify" data-verify data-live={LIVE ? '1' : '0'} data-msg={JSON.stringify({ malformed: t.malformed, notFound: t.notFound, error: t.error, soon: t.exampleNote })} data-app={import.meta.env.PUBLIC_APP_URL || 'https://mvp-v4.vercel.app'}>
   <form class="vform" data-vform>

@@ -67,7 +67,8 @@
       "tpo": "Placement officer",
       "employer": "Employer",
       "ready": "Ready",
-      "role": "Python developer (trainee)"
+      "role": "Python developer (trainee)",
+      "sample": "— sample"
     }
   },
   "professor": {
@@ -158,7 +159,8 @@
     "skills": "Skills",
     "malformed": "That is not a valid Evidence ID. Check for typos: it looks like QBX- followed by 12 letters and numbers.",
     "notFound": "No Passport has this Evidence ID.",
-    "error": "We could not check right now. Please try again."
+    "error": "We could not check right now. Please try again.",
+    "sample": "sample"
   },
   "faq": {
     "kicker": "Questions",
@@ -209,7 +211,8 @@
     "or": "Or reach us directly",
     "whatsapp": "WhatsApp us",
     "call": "Call",
-    "privacy": "We use your details only to reply to you."
+    "privacy": "We use your details only to reply to you.",
+    "need": "Please add your name, a message, and a phone number or email."
   },
   "students": {
     "title": "I'm a student",
