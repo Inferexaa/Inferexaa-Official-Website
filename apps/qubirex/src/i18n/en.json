@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "title": "Qubirex | Learn in your language. Prove your skills. Get seen.",
+    "description": "Qubirex helps students learn in Telugu, Hindi or English, proves their skills with a signed Capability Passport, and shows colleges and employers who is ready."
+  },
+  "nav": {
+    "journey": "How it works",
+    "colleges": "For colleges",
+    "verify": "Verify a Passport",
+    "contact": "Contact"
+  },
+  "hero": {
+    "kicker": "Qubirex · said “KYOO-bricks”",
+    "title": "Learn in your language. Prove your skills. Get seen.",
+    "lead": "Students learn in Telugu, Hindi or English. Qubirex checks what they can really do and gives them a signed Capability Passport that colleges and employers can trust.",
+    "cta": "Book a college demo",
+    "cta2": "I'm a student",
+    "card": {
+      "label": "Capability Passport",
+      "name": "Priya R.",
+      "sample": "— sample",
+      "skills": [
+        "Python basics",
+        "SQL joins",
+        "Problem solving"
+      ],
+      "eid": "Evidence ID",
+      "done": "Verified · signed",
+      "pending": "Checking…"
+    },
+    "explain": "Employers can check this record is real.",
+    "explainNote": "Sample learner and ID."
+  },
+  "journey": {
+    "kicker": "How it works",
+    "title": "Priya's journey",
+    "note": "An illustrative story. Priya is a sample learner, not a real person or a testimonial.",
+    "steps": [
+      {
+        "n": "1",
+        "t": "Stuck",
+        "s": "Priya reads an English-only lecture note on loops. She reads it twice. Nothing clicks."
+      },
+      {
+        "n": "2",
+        "t": "Learns in her language",
+        "s": "Qubirex explains the same idea in everyday Telugu. The code stays in English, exactly as she will write it at work."
+      },
+      {
+        "n": "3",
+        "t": "Proves it",
+        "s": "She takes a fresh check she has never seen before, explains it in her own words, and passes. It goes on her Passport."
+      },
+      {
+        "n": "4",
+        "t": "Gets seen",
+        "s": "Her college placement officer and an employer both see “Ready” next to her name, and can check the record is real."
+      }
+    ],
+    "panel": {
+      "english": "A loop is a control-flow construct that iterates over an iterable, executing the body once per element until the sequence is exhausted or a break statement terminates execution prematurely.",
+      "telugu": "Loop అంటే ఒకే పనిని ప్రతి అంశానికి మళ్ళీ మళ్ళీ చేయడం. ఉదాహరణకు, క్లాస్‌లోని ప్రతి విద్యార్థి మార్కులు ప్రింట్ చేయాలంటే:",
+      "code": "for mark in marks:\n    print(mark)",
+      "check": "New check · Explain in your own words",
+      "checkQ": "A shop has 40 orders. How would you print each order's total?",
+      "passed": "Passed",
+      "tpo": "Placement officer",
+      "employer": "Employer",
+      "ready": "Ready",
+      "role": "Python developer (trainee)"
+    }
+  },
+  "professor": {
+    "kicker": "Try it",
+    "title": "Ask Professor Qubirex",
+    "lead": "Type a doubt, or tap one of the samples, and pick a language. She answers the way she teaches in the app.",
+    "placeholder": "Type your doubt…",
+    "ask": "Ask",
+    "samples": "Sample doubts",
+    "lang": "Answer in",
+    "demo": "Demo mode: sample doubts are answered from prepared answers.",
+    "fallback": "In the full app, I answer this live. Book a demo to try it.",
+    "bookDemo": "Book a demo",
+    "name": "Professor Qubirex",
+    "you": "You",
+    "busy": "Thinking…",
+    "limit": "That is all for now. Please try again in an hour."
+  },
+  "audiences": {
+    "kicker": "Who it is for",
+    "title": "One record, three people who need it",
+    "items": [
+      {
+        "id": "students",
+        "t": "Students",
+        "points": [
+          "Learn by topic, in Telugu, Hindi or English",
+          "Practise with real code and get feedback",
+          "Earn a Capability Passport you can share"
+        ]
+      },
+      {
+        "id": "colleges",
+        "t": "Colleges",
+        "points": [
+          "See which students are ready, and for which roles",
+          "Spot who is stuck early, by skill",
+          "Reports for placement and for the board"
+        ]
+      },
+      {
+        "id": "employers",
+        "t": "Employers",
+        "points": [
+          "Search students by verified skills",
+          "Check any Passport is real in seconds",
+          "Ask for interviews, with the student's consent"
+        ]
+      }
+    ]
+  },
+  "pilot": {
+    "kicker": "For colleges",
+    "title": "How a college pilot works",
+    "steps": [
+      {
+        "t": "A 20-minute call",
+        "s": "We learn about your programmes, batches and placement goals."
+      },
+      {
+        "t": "A free baseline check",
+        "s": "For up to 100 students: where they stand today, skill by skill."
+      },
+      {
+        "t": "One semester",
+        "s": "Students learn and practise on Qubirex alongside your classes."
+      },
+      {
+        "t": "A results report",
+        "s": "Before and after, by skill and by student, ready for your placement team."
+      }
+    ],
+    "cta": "Book a college demo"
+  },
+  "verify": {
+    "kicker": "Verify a Passport",
+    "title": "Check that a Passport is real",
+    "lead": "Paste the Evidence ID printed on a Capability Passport.",
+    "label": "Evidence ID",
+    "placeholder": "QBX-XXXXXXXXXXXX",
+    "button": "Check",
+    "example": "Example",
+    "exampleNote": "Live checking opens here soon. This is what a result looks like.",
+    "valid": "Genuine and unchanged",
+    "holder": "Holder",
+    "issued": "Issued by",
+    "issuer": "Qubirex, Inferexaa Private Limited",
+    "skills": "Skills",
+    "malformed": "That is not a valid Evidence ID. Check for typos: it looks like QBX- followed by 12 letters and numbers.",
+    "notFound": "No Passport has this Evidence ID.",
+    "error": "We could not check right now. Please try again."
+  },
+  "faq": {
+    "kicker": "Questions",
+    "title": "Frequently asked",
+    "items": [
+      {
+        "q": "Which languages can students learn in?",
+        "a": "Telugu, Hindi and English, or a mix of Telugu or Hindi with English technical words, the way most students speak. Code always stays in English, as it is at work."
+      },
+      {
+        "q": "What happens to student data?",
+        "a": "Student records belong to the student. Colleges see their own students; employers see a student only after the student agrees to share. Details are in our privacy policy."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "Pricing is shared on the call, because it depends on the number of students and programmes. The baseline check for a pilot is free."
+      },
+      {
+        "q": "What devices does it work on?",
+        "a": "Any phone, tablet or computer with a modern browser. There is a low-bandwidth mode for slow connections."
+      },
+      {
+        "q": "Is a Capability Passport the same as a certificate?",
+        "a": "No. A certificate says a course was finished. A Passport shows which skills a student has shown, when, and how, and anyone can check it is real."
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Book a college demo",
+    "lead": "Tell us about your college or company. We reply within one working day.",
+    "name": "Your name",
+    "org": "College or company",
+    "phone": "Phone or WhatsApp",
+    "email": "Email",
+    "topic": "I am a",
+    "topics": [
+      "College or institute",
+      "Student",
+      "Employer",
+      "Other"
+    ],
+    "message": "How can we help?",
+    "send": "Send",
+    "sending": "Sending…",
+    "ok": "Thank you. We have your message and will reply within one working day.",
+    "error": "Sorry, that did not go through. Please try again, or message us on WhatsApp.",
+    "or": "Or reach us directly",
+    "whatsapp": "WhatsApp us",
+    "call": "Call",
+    "privacy": "We use your details only to reply to you."
+  },
+  "students": {
+    "title": "I'm a student",
+    "lead": "Qubirex is available through colleges taking part. Ask your college to book a demo, or leave your details and we will tell you when your college joins."
+  },
+  "footer": {
+    "note": "A product of Inferexaa Private Limited.",
+    "product": "Qubirex",
+    "company": "Inferexaa"
+  }
+}

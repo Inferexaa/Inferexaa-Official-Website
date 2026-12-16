@@ -7,7 +7,9 @@
 // - Without JavaScript, or with reduced motion, the card shows its finished
 //   state: all stamps, verified, a gentle fixed angle. All text is real HTML.
 // - No pinning here: the page's one pinned section is Priya's journey.
-const SKILLS = ['Python basics', 'SQL joins', 'Problem solving'];
+interface Props { t: any }
+const { t } = Astro.props;
+const SKILLS: string[] = t.card.skills;
 const EVIDENCE_ID = 'QBX-7K2M9P4R8T1K'; // sample, valid format (Crockford base32 + check character)
 ---
 <section class="qhero" aria-labelledby="qhero-title" data-qhero>
@@ -19,12 +21,12 @@ const EVIDENCE_ID = 'QBX-7K2M9P4R8T1K'; // sample, valid format (Crockford base3
   </div>
   <div class="container grid">
     <div class="copy">
-      <p class="kicker">Qubirex · said “KYOO-bricks”</p>
-      <h1 id="qhero-title">Learn in your language. Prove your skills. Get seen.</h1>
-      <p class="lead">Students learn in Telugu, Hindi or English. Qubirex checks what they can really do and gives them a signed Capability Passport that colleges and employers can trust.</p>
+      <p class="kicker">{t.kicker}</p>
+      <h1 id="qhero-title">{t.title}</h1>
+      <p class="lead">{t.lead}</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="#contact">Book a college demo</a>
-        <a class="btn btn-secondary" href="#students">I'm a student</a>
+        <a class="btn btn-primary" href="#contact">{t.cta}</a>
+        <a class="btn btn-secondary" href="#students">{t.cta2}</a>
       </div>
     </div>
 
@@ -35,8 +37,8 @@ const EVIDENCE_ID = 'QBX-7K2M9P4R8T1K'; // sample, valid format (Crockford base3
           <div class="top">
             <img src="/brand/qubirex-mark.png" alt="" width="40" height="40" />
             <div>
-              <span class="label">Capability Passport</span>
-              <span class="name">Priya R. <em>— sample</em></span>
+              <span class="label">{t.card.label}</span>
+              <span class="name">{t.card.name} <em>{t.card.sample}</em></span>
             </div>
           </div>
           <ul class="skills">
@@ -45,12 +47,12 @@ const EVIDENCE_ID = 'QBX-7K2M9P4R8T1K'; // sample, valid format (Crockford base3
             ))}
           </ul>
           <div class="bottom">
-            <span class="eid"><small>Evidence ID</small>{EVIDENCE_ID}</span>
-            <span class="status" data-status><span class="seal" aria-hidden="true"></span><span class="done">Verified · signed</span><span class="pending">Checking…</span></span>
+            <span class="eid"><small>{t.card.eid}</small>{EVIDENCE_ID}</span>
+            <span class="status" data-status><span class="seal" aria-hidden="true"></span><span class="done">{t.card.done}</span><span class="pending">{t.card.pending}</span></span>
           </div>
         </div>
       </div>
-      <p class="explain">Employers can check this record is real. <span class="muted">Sample learner and ID.</span></p>
+      <p class="explain">{t.explain} <span class="muted">{t.explainNote}</span></p>
     </div>
   </div>
 </section>

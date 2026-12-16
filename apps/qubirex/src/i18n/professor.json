@@ -1,0 +1,56 @@
+{
+  "_about": "Demo-mode answers for 'Ask Professor Qubirex' on the Qubirex site. Pre-written in the Professor Qubirex style (warm, patient, plain words; code in English). Telugu and Hindi need native-speaker review before launch.",
+  "needs_review": true,
+  "doubts": [
+    {
+      "id": "loop",
+      "q": { "en": "What is a for loop?", "te": "for loop అంటే ఏమిటి?", "hi": "for loop क्या होता है?" },
+      "a": {
+        "en": "A for loop does the same job once for each item in a list. Think of a teacher calling the attendance: for each name in the register, she says the name. In Python: for name in names: print(name). The loop stops by itself when the list ends.",
+        "te": "for loop అంటే ఒక list లోని ప్రతి అంశానికి ఒకే పనిని ఒక్కోసారి చేయడం. టీచర్ అటెండెన్స్ పిలిచినట్టు ఆలోచించండి: రిజిస్టర్‌లోని ప్రతి పేరుకు, ఆ పేరు చదువుతారు. Python లో: for name in names: print(name). List అయిపోగానే loop తనంతట తానే ఆగిపోతుంది.",
+        "hi": "for loop का मतलब है किसी list की हर चीज़ के लिए एक ही काम एक-एक बार करना। सोचिए टीचर हाज़िरी ले रही हैं: रजिस्टर के हर नाम के लिए, वह नाम पुकारती हैं। Python में: for name in names: print(name)। list ख़त्म होते ही loop अपने आप रुक जाता है।"
+      }
+    },
+    {
+      "id": "indent",
+      "q": { "en": "Why does Python say IndentationError?", "te": "Python లో IndentationError ఎందుకు వస్తుంది?", "hi": "Python में IndentationError क्यों आता है?" },
+      "a": {
+        "en": "Python uses the spaces at the start of a line to know which lines belong together. Lines inside an if, for or def must move in by the same amount, usually 4 spaces. Check that line: one space too many or too few is enough to cause it.",
+        "te": "ఏ లైన్లు కలిసి ఉంటాయో తెలుసుకోవడానికి Python లైన్ మొదట్లోని spaces ని చూస్తుంది. if, for లేదా def లోపల ఉన్న లైన్లు అన్నీ ఒకే దూరం లోపలికి ఉండాలి, సాధారణంగా 4 spaces. ఆ లైన్‌ని చూడండి: ఒక space ఎక్కువైనా తక్కువైనా ఈ error వస్తుంది.",
+        "hi": "Python लाइन की शुरुआत के spaces देखकर समझता है कि कौन-सी लाइनें साथ हैं। if, for या def के अंदर की सारी लाइनें बराबर अंदर होनी चाहिए, आमतौर पर 4 spaces। उस लाइन को देखिए: एक space ज़्यादा या कम होने से भी यह error आता है।"
+      }
+    },
+    {
+      "id": "equals",
+      "q": { "en": "What is the difference between = and ==?", "te": "= కి == కి తేడా ఏమిటి?", "hi": "= और == में क्या फ़र्क है?" },
+      "a": {
+        "en": "One equals sign stores a value: marks = 80 puts 80 into marks. Two equals signs ask a question: marks == 80 checks whether marks is 80 and gives True or False. A login screen uses both: it stores what you typed with =, then checks it against your password with ==.",
+        "te": "ఒక = విలువను నిల్వ చేస్తుంది: marks = 80 అంటే marks లో 80 పెడుతుంది. రెండు == ఒక ప్రశ్న అడుగుతాయి: marks == 80 అంటే marks 80 నా అని చూసి True లేదా False ఇస్తుంది. Login screen రెండూ వాడుతుంది: మీరు టైప్ చేసింది = తో నిల్వ చేసి, తర్వాత == తో password తో పోలుస్తుంది.",
+        "hi": "एक = कोई मान रखता है: marks = 80 मतलब marks में 80 रख दिया। दो == एक सवाल पूछते हैं: marks == 80 देखता है कि marks 80 है या नहीं, और True या False देता है। Login screen दोनों इस्तेमाल करती है: आपने जो टाइप किया उसे = से रखती है, फिर == से password से मिलाती है।"
+      }
+    },
+    {
+      "id": "function",
+      "q": { "en": "What is a function, in simple words?", "te": "function అంటే సులభంగా చెప్పండి?", "hi": "function को आसान शब्दों में समझाइए?" },
+      "a": {
+        "en": "A function is a small named recipe. You write the steps once, give them a name, and use the name whenever you need those steps. def total(a, b): return a + b. Now total(2, 3) gives 5, and you never write that addition again.",
+        "te": "function అంటే పేరు ఉన్న ఒక చిన్న వంటకం లాంటిది. పనులను ఒక్కసారి రాసి, వాటికి ఒక పేరు పెట్టి, అవసరమైనప్పుడల్లా ఆ పేరు వాడతారు. def total(a, b): return a + b. ఇప్పుడు total(2, 3) అంటే 5 వస్తుంది, ఆ కూడికను మళ్ళీ రాయాల్సిన అవసరం లేదు.",
+        "hi": "function एक छोटी-सी नाम वाली विधि है, जैसे खाना बनाने की रेसिपी। आप कदम एक बार लिखते हैं, उन्हें नाम देते हैं, और जब भी ज़रूरत हो वह नाम इस्तेमाल करते हैं। def total(a, b): return a + b. अब total(2, 3) से 5 मिलता है, और जोड़ दोबारा नहीं लिखना पड़ता।"
+      }
+    },
+    {
+      "id": "sql",
+      "q": { "en": "What is SQL used for?", "te": "SQL దేనికి వాడతారు?", "hi": "SQL किस काम आता है?" },
+      "a": {
+        "en": "SQL is how you ask a database questions. A college keeps every student's marks in a table; SQL lets you ask, for example, which students scored above 75 in Maths: SELECT name FROM marks WHERE subject = 'Maths' AND score > 75. Almost every company uses it.",
+        "te": "Database ని ప్రశ్నలు అడగడానికి SQL వాడతారు. కాలేజీ ప్రతి విద్యార్థి మార్కులను ఒక table లో ఉంచుతుంది; ఉదాహరణకు Maths లో 75 కంటే ఎక్కువ వచ్చినవారు ఎవరు అని SQL తో అడగొచ్చు: SELECT name FROM marks WHERE subject = 'Maths' AND score > 75. దాదాపు ప్రతి కంపెనీ దీన్ని వాడుతుంది.",
+        "hi": "SQL से database से सवाल पूछे जाते हैं। कॉलेज हर छात्र के marks एक table में रखता है; SQL से पूछ सकते हैं, जैसे Maths में 75 से ज़्यादा किसके आए: SELECT name FROM marks WHERE subject = 'Maths' AND score > 75. लगभग हर कंपनी इसे इस्तेमाल करती है।"
+      }
+    }
+  ],
+  "fallback": {
+    "en": "In the full app, I answer this live. Book a demo to try it.",
+    "te": "పూర్తి యాప్‌లో దీనికి నేను వెంటనే సమాధానం ఇస్తాను. ప్రయత్నించడానికి డెమో బుక్ చేయండి.",
+    "hi": "पूरे ऐप में मैं इसका जवाब तुरंत देती हूँ। आज़माने के लिए डेमो बुक कीजिए।"
+  }
+}

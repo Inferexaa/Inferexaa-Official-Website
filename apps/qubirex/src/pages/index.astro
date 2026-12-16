@@ -1,11 +1,5 @@
 ---
-import Base from '@inferexaa/brand/layouts/Base.astro';
-import Header from '@inferexaa/brand/components/Header.astro';
-import Footer from '@inferexaa/brand/components/Footer.astro';
-import PassportHero from '../components/PassportHero.astro';
+import Home from '../components/Home.astro';
+import t from '../i18n/en.json';
 ---
-<Base brand="qubirex" title="Qubirex | Learn in your language. Prove your skills. Get seen." description="Qubirex helps students learn in Telugu, Hindi or English, proves their skills with a signed Capability Passport, and shows colleges and employers who is ready.">
-  <Header slot="header" brand="qubirex" links={[{ href: '#journey', label: 'How it works' }, { href: '#colleges', label: 'For colleges' }, { href: '#verify', label: 'Verify a Passport' }, { href: '#contact', label: 'Contact' }]} />
-  <PassportHero />
-  <Footer slot="footer" brand="qubirex" />
-</Base>
+<Home t={t} lang="en" />

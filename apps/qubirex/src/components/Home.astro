@@ -1,0 +1,130 @@
+---
+// The whole Qubirex home page for one language (en now; te/ and hi/ in stage 5).
+import Base from '@inferexaa/brand/layouts/Base.astro';
+import Header from '@inferexaa/brand/components/Header.astro';
+import Footer from '@inferexaa/brand/components/Footer.astro';
+import SectionHeading from '@inferexaa/brand/components/SectionHeading.astro';
+import WhatsAppButton from '@inferexaa/brand/components/WhatsAppButton.astro';
+import ContactForm from '@inferexaa/brand/components/ContactForm.astro';
+import { COMPANY } from '@inferexaa/brand/company.js';
+import PassportHero from './PassportHero.astro';
+import Journey from './Journey.astro';
+import Professor from './Professor.astro';
+import Verify from './Verify.astro';
+interface Props { t: any; lang?: 'en' | 'te' | 'hi' }
+const { t, lang = 'en' } = Astro.props;
+const path = lang === 'en' ? '/' : `/${lang}/`;
+const productSchema = { '@context': 'https://schema.org', '@type': 'Product', name: 'Qubirex', description: t.meta.description, brand: { '@type': 'Brand', name: 'Qubirex' }, url: COMPANY.qubirexUrl, image: `${COMPANY.qubirexUrl}/og-qubirex.png`, manufacturer: { '@type': 'Organization', name: COMPANY.legalName, url: COMPANY.inferexaaUrl } };
+const ICONS: Record<string, string> = {
+  students: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  colleges: '<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/>',
+  employers: '<path d="M4 8h16v12H4z"/><path d="M9 8V5h6v3"/><path d="M4 13h16"/>'
+};
+---
+<Base brand="qubirex" lang={lang} title={t.meta.title} description={t.meta.description} canonical={`${COMPANY.qubirexUrl}${path}`} ogImage={`${COMPANY.qubirexUrl}/og-qubirex.png`}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(productSchema)} />
+  <Header slot="header" brand="qubirex" lang={lang} home={path} links={[{ href: '#journey', label: t.nav.journey }, { href: '#colleges', label: t.nav.colleges }, { href: '#verify', label: t.nav.verify }, { href: '#contact', label: t.nav.contact }]} />
+
+  <PassportHero t={t.hero} />
+
+  <section class="section band" id="journey" aria-labelledby="journey-h">
+    <div class="container">
+      <SectionHeading id="journey-h" kicker={t.journey.kicker} title={t.journey.title} />
+      <Journey t={t.journey} />
+    </div>
+  </section>
+
+  <section class="section" id="ask" aria-labelledby="ask-h" data-book={t.professor.bookDemo}>
+    <div class="container">
+      <SectionHeading id="ask-h" kicker={t.professor.kicker} title={t.professor.title} lead={t.professor.lead} />
+      <Professor t={t.professor} lang={lang} />
+    </div>
+  </section>
+
+  <section class="section band" id="audiences" aria-labelledby="aud-h">
+    <div class="container">
+      <SectionHeading id="aud-h" kicker={t.audiences.kicker} title={t.audiences.title} />
+      <div class="grid-3">
+        {t.audiences.items.map((a: any) => (
+          <article class="card reveal" id={a.id}>
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[a.id]} /></span>
+            <h3>{a.t}</h3>
+            <ul class="points">{a.points.map((p: string) => <li>{p}</li>)}</ul>
+            {a.id === 'students' && <p class="small">{t.students.lead}</p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="colleges" aria-labelledby="pilot-h">
+    <div class="container">
+      <SectionHeading id="pilot-h" kicker={t.pilot.kicker} title={t.pilot.title} />
+      <ol class="steps">
+        {t.pilot.steps.map((s: any, i: number) => (
+          <li class="reveal"><span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.s}</p></li>
+        ))}
+      </ol>
+      <a class="btn btn-primary pilot-cta" href="#contact">{t.pilot.cta}</a>
+    </div>
+  </section>
+
+  <section class="section band" id="verify" aria-labelledby="verify-h">
+    <div class="container">
+      <SectionHeading id="verify-h" kicker={t.verify.kicker} title={t.verify.title} lead={t.verify.lead} />
+      <Verify t={t.verify} />
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="container narrow">
+      <SectionHeading id="faq-h" kicker={t.faq.kicker} title={t.faq.title} />
+      <div class="faq">
+        {t.faq.items.map((f: any) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="contact" aria-labelledby="contact-h">
+    <div class="container contact">
+      <div>
+        <SectionHeading id="contact-h" kicker={t.contact.kicker} title={t.contact.title} lead={t.contact.lead} />
+        <p class="or">{t.contact.or}</p>
+        <div class="btn-row">
+          <WhatsAppButton label={t.contact.whatsapp} message="Hello, I would like a Qubirex demo." />
+          <a class="btn btn-secondary" href={COMPANY.phoneHref}>{t.contact.call} {COMPANY.phone}</a>
+        </div>
+        <p class="mail"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
+      </div>
+      <ContactForm t={t.contact} site="qubirex" topics={t.contact.topics} />
+    </div>
+  </section>
+
+  <Footer slot="footer" brand="qubirex" note={t.footer.note} cols={[{ title: t.footer.product, links: [{ href: '#journey', label: t.nav.journey }, { href: '#colleges', label: t.nav.colleges }, { href: '#verify', label: t.nav.verify }] }, { title: t.footer.company, links: [{ href: COMPANY.inferexaaUrl, label: 'inferexaa.com' }] }]} />
+</Base>
+
+<style>
+  .band { background: var(--s1); border-block: 1px solid var(--line); }
+  .band :global(.card) { background: var(--s2); }
+  .points { margin: 0; padding-left: 1.1rem; display: grid; gap: .4rem; color: var(--muted); }
+  .points li::marker { color: var(--accent); }
+  .small { font-size: var(--fs-small); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  .steps li { display: grid; gap: .6rem; align-content: start; padding: 1.4rem; border-radius: var(--radius-lg); background: var(--s1); border: 1px solid var(--line); }
+  .steps .num { font: 600 .85rem/1 var(--font-display); color: var(--accent); letter-spacing: .08em; }
+  .steps h3 { font-size: var(--fs-h3); } .steps p { color: var(--muted); }
+  .pilot-cta { margin-top: var(--space-8); }
+  .narrow { max-width: 860px; }
+  .faq { display: grid; gap: .6rem; }
+  details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--s1); }
+  summary { cursor: pointer; padding: 1.1rem 1.2rem; font: 600 1.05rem/1.4 var(--font-body); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  summary::after { content: '+'; color: var(--accent); font-size: 1.3rem; line-height: 1; }
+  details[open] summary::after { content: '–'; }
+  summary::-webkit-details-marker { display: none; }
+  details p { padding: 0 1.2rem 1.2rem; color: var(--muted); }
+  .contact { display: grid; gap: clamp(2rem, 1.5rem + 3vw, 4rem); grid-template-columns: .9fr 1.1fr; align-items: start; }
+  @media (max-width: 880px) { .contact { grid-template-columns: 1fr; } }
+  .contact :global(.cform) { background: var(--s2); }
+  .or { color: var(--muted); margin-bottom: var(--space-4); }
+  .mail { margin-top: var(--space-4); }
+</style>

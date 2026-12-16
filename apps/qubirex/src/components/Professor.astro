@@ -1,0 +1,115 @@
+---
+// "Ask Professor Qubirex" (design idea 4). Demo mode (LIVE_MENTOR off, the
+// default): the five sample doubts are answered from prepared answers in
+// i18n/professor.json, in English, Telugu or Hindi; any other question gets a
+// polite "book a demo" reply. When the founder turns LIVE_MENTOR on, the page
+// calls /api/mentor (a serverless function with the key in Vercel env, a rate
+// limit and no logging of personal data); the browser never calls an AI API.
+import P from '../i18n/professor.json';
+interface Props { t: any; lang?: 'en' | 'te' | 'hi' }
+const { t, lang = 'en' } = Astro.props;
+const LIVE = import.meta.env.PUBLIC_LIVE_MENTOR === 'true';
+const first = P.doubts[0];
+const LANGS = [['en', 'English'], ['te', 'తెలుగు'], ['hi', 'हिंदी']];
+---
+<div class="prof" data-prof data-live={LIVE ? '1' : '0'} data-answers={JSON.stringify(P)}>
+  <div class="ask">
+    <form class="box" data-ask>
+      <label class="visually-hidden" for="doubt">{t.placeholder}</label>
+      <input id="doubt" name="q" maxlength="300" placeholder={t.placeholder} autocomplete="off" />
+      <button class="btn btn-primary" type="submit">{t.ask}</button>
+    </form>
+    <div class="row">
+      <span class="lbl" id="prof-lang">{t.lang}</span>
+      <div class="seg" role="group" aria-labelledby="prof-lang">
+        {LANGS.map(([c, l]) => <button type="button" lang={c} data-plang={c} aria-pressed={String(c === lang)}>{l}</button>)}
+      </div>
+    </div>
+    <p class="lbl">{t.samples}</p>
+    <ul class="chips">
+      {P.doubts.map(d => <li><button type="button" class="chip" data-doubt={d.id}>{(d.q as any)[lang]}</button></li>)}
+    </ul>
+    {!LIVE && <p class="demo">{t.demo}</p>}
+  </div>
+
+  <div class="chat" aria-live="polite" data-chat>
+    <div class="m you"><small>{t.you}</small><p lang={lang}>{(first.q as any)[lang]}</p></div>
+    <div class="m her"><small>{t.name}</small><p lang={lang}>{(first.a as any)[lang]}</p></div>
+  </div>
+</div>
+
+<style>
+  .prof { display: grid; gap: clamp(2rem, 1.5rem + 3vw, 4rem); grid-template-columns: 1fr 1fr; align-items: start; }
+  @media (max-width: 900px) { .prof { grid-template-columns: 1fr; } }
+  .ask { display: grid; gap: var(--space-4); }
+  .box { display: flex; gap: .5rem; padding: .4rem; border-radius: var(--radius-pill); background: var(--s1); border: 1px solid var(--line-strong); }
+  .box input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: 400 1rem var(--font-body); padding: 0 .9rem; min-height: 44px; }
+  .box input:focus-visible { outline: none; }
+  .box:focus-within { border-color: var(--accent); }
+  .row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+  .lbl { color: var(--muted); font-size: var(--fs-small); }
+  .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); padding: 3px; }
+  .seg button { min-height: 38px; padding: 0 .9rem; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--muted); font: 500 var(--fs-small) var(--font-body); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--s3); color: var(--text); }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip { min-height: 40px; padding: .4rem .9rem; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: transparent; color: var(--text); font: 500 var(--fs-small) var(--font-body); cursor: pointer; text-align: left; }
+  .chip:hover, .chip[aria-pressed="true"] { border-color: var(--accent); }
+  .demo { font-size: var(--fs-xs); color: var(--muted); }
+  .chat { display: grid; gap: .9rem; padding: 1.3rem; border-radius: var(--radius-lg); background: var(--s1); border: 1px solid var(--line); min-height: 260px; align-content: start; }
+  .m { display: grid; gap: .3rem; max-width: 92%; }
+  .m small { color: var(--muted); font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; }
+  .m p { padding: .8rem 1rem; border-radius: 14px; line-height: 1.6; max-width: none; }
+  .you { justify-self: end; } .you p { background: var(--s3); }
+  .her p { background: var(--s2); border: 1px solid rgba(var(--accent-rgb), .3); }
+  .m .cta { margin-top: .4rem; justify-self: start; }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-prof]');
+  if (root) {
+    const P = JSON.parse(root.dataset.answers || '{}');
+    const live = root.dataset.live === '1';
+    const chat = root.querySelector<HTMLElement>('[data-chat]')!;
+    const names = { you: chat.querySelector('.you small')!.textContent!, her: chat.querySelector('.her small')!.textContent! };
+    const bookLabel = root.closest('section')?.dataset.book || 'Book a demo';
+    let lang = (root.querySelector<HTMLElement>('[data-plang][aria-pressed="true"]')?.dataset.plang) || 'en';
+    let lastDoubt: string | null = 'loop';
+    const bubble = (who: 'you' | 'her', text: string, withCta = false) => {
+      const d = document.createElement('div'); d.className = `m ${who} reveal is-in`;
+      const s = document.createElement('small'); s.textContent = names[who];
+      const p = document.createElement('p'); p.textContent = text; p.lang = lang;
+      d.append(s, p);
+      if (withCta) { const a = document.createElement('a'); a.className = 'btn btn-secondary cta'; a.href = '#contact'; a.textContent = bookLabel; d.append(a); }
+      return d;
+    };
+    const answerDoubt = (id: string) => {
+      const d = P.doubts.find((x: any) => x.id === id); if (!d) return;
+      lastDoubt = id;
+      chat.replaceChildren(bubble('you', d.q[lang]), bubble('her', d.a[lang]));
+      root.querySelectorAll<HTMLElement>('[data-doubt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.doubt === id)));
+    };
+    const askFree = async (q: string) => {
+      lastDoubt = null;
+      const match = P.doubts.find((x: any) => Object.values(x.q).some((v: any) => v.toLowerCase().replace(/[?？।]/g, '').trim() === q.toLowerCase().replace(/[?？।]/g, '').trim()));
+      if (match) return answerDoubt(match.id);
+      if (!live) { chat.replaceChildren(bubble('you', q), bubble('her', P.fallback[lang], true)); return; }
+      chat.replaceChildren(bubble('you', q), bubble('her', '…'));
+      try {
+        const r = await fetch('/api/mentor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, lang }) });
+        const data = await r.json();
+        chat.lastElementChild!.replaceWith(bubble('her', r.ok ? data.answer : P.fallback[lang], !r.ok));
+      } catch { chat.lastElementChild!.replaceWith(bubble('her', P.fallback[lang], true)); }
+    };
+    root.querySelectorAll<HTMLElement>('[data-doubt]').forEach(b => b.addEventListener('click', () => answerDoubt(b.dataset.doubt!)));
+    root.querySelectorAll<HTMLElement>('[data-plang]').forEach(b => b.addEventListener('click', () => {
+      lang = b.dataset.plang!;
+      root.querySelectorAll<HTMLElement>('[data-plang]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      root.querySelectorAll<HTMLElement>('[data-doubt]').forEach(c => { const d = P.doubts.find((x: any) => x.id === c.dataset.doubt); c.textContent = d.q[lang]; c.lang = lang; });
+      if (lastDoubt) answerDoubt(lastDoubt);
+    }));
+    root.querySelector<HTMLFormElement>('[data-ask]')!.addEventListener('submit', (e) => {
+      e.preventDefault(); const input = (e.target as HTMLFormElement).elements.namedItem('q') as HTMLInputElement;
+      const q = input.value.trim(); if (q) { askFree(q); input.value = ''; }
+    });
+  }
+</script>
