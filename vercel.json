@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm install --no-audit --no-fund",
+  "buildCommand": "npm run build -w apps/inferexaa",
+  "outputDirectory": "apps/inferexaa/dist",
+  "cleanUrls": true,
+  "trailingSlash": true
+}
