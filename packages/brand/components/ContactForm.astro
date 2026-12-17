@@ -1,0 +1,68 @@
+---
+// The contact form for both sites. It posts to /api/contact (a Vercel
+// serverless function that emails hello@ and saves the enquiry), never a
+// mailto: link. A hidden honeypot field catches bots; the function also rate-
+// limits. Clear success and error messages, in the page language.
+import { ui } from '../i18n/ui.js';
+interface Props { t: any; site: 'inferexaa' | 'qubirex'; topics?: string[]; lang?: 'en' | 'te' | 'hi' }
+const { t, site, topics, lang = 'en' } = Astro.props;
+---
+<form class="cform" method="post" action="/api/contact" data-cform novalidate>
+  <input type="hidden" name="site" value={site} />
+  <input type="hidden" name="lang" value={lang} />
+  <div class="hp" aria-hidden="true"><label>{ui(lang).honeypot} <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="row">
+    <label class="field"><span>{t.name}</span><input name="name" required autocomplete="name" maxlength="100" /></label>
+    <label class="field"><span>{t.org}</span><input name="org" autocomplete="organization" maxlength="140" /></label>
+  </div>
+  <div class="row">
+    <label class="field"><span>{t.phone}</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" /></label>
+    <label class="field"><span>{t.email}</span><input name="email" type="email" autocomplete="email" maxlength="160" /></label>
+  </div>
+  {topics && (
+    <label class="field"><span>{t.topic}</span><select name="topic">{topics.map(x => <option>{x}</option>)}</select></label>
+  )}
+  <label class="field"><span>{t.message}</span><textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+  <div class="actions">
+    <button class="btn btn-primary" type="submit" data-send>{t.send}</button>
+    <small>{t.privacy}</small>
+  </div>
+  <p class="status" role="status" aria-live="polite" data-status data-ok={t.ok} data-error={t.error} data-sending={t.sending} data-need={t.need ?? 'Please add your name, a message, and a phone number or email.'}></p>
+</form>
+
+<style>
+  .cform { display: grid; gap: var(--space-4); background: var(--s1); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); }
+  .row { display: grid; gap: var(--space-4); grid-template-columns: 1fr 1fr; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  .field { display: grid; gap: .4rem; font-size: var(--fs-small); color: var(--muted); }
+  .field input, .field textarea, .field select { font: 400 1rem/1.4 var(--font-body); color: var(--text); background: var(--s0); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: .75rem .85rem; min-height: 48px; width: 100%; }
+  .field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+  .actions small { color: var(--muted); }
+  .status { min-height: 1.5em; font-size: var(--fs-small); }
+  .status.ok { color: var(--text); } .status.err { color: var(--accent); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-cform]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const send = form.querySelector<HTMLButtonElement>('[data-send]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      if (!data.name?.trim() || !data.message?.trim() || !(data.phone?.trim() || data.email?.trim())) {
+        status.className = 'status err'; status.textContent = status.dataset.need!; return;
+      }
+      send.disabled = true; const label = send.textContent; send.textContent = status.dataset.sending!;
+      status.className = 'status'; status.textContent = '';
+      try {
+        const r = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        if (!r.ok) throw new Error(String(r.status));
+        status.className = 'status ok'; status.textContent = status.dataset.ok!; form.reset();
+      } catch {
+        status.className = 'status err'; status.textContent = status.dataset.error!;
+      } finally { send.disabled = false; send.textContent = label; }
+    });
+  });
+</script>

@@ -1,0 +1,10 @@
+---
+interface Props { kicker?: string; title: string; lead?: string; center?: boolean; id?: string }
+const { kicker, title, lead, center = false, id } = Astro.props;
+---
+<header class:list={['section-heading', { center }]}>
+  {kicker && <span class="kicker">{kicker}</span>}
+  <h2 id={id}>{title}</h2>
+  <span class="rule" aria-hidden="true"></span>
+  {lead && <p class="lead">{lead}</p>}
+</header>

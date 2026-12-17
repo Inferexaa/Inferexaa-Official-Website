@@ -1,0 +1,78 @@
+---
+// "Verify a Passport". The visitor pastes an Evidence ID. The format and the
+// check character are tested in the browser (same rules as the app:
+// "QBX-" + 11 Crockford base32 characters + a Luhn mod-32 check character),
+// so typos are caught at once. When VERIFY_LIVE is on, the page asks
+// /api/verify/:id (a serverless proxy to the app's public verify API).
+// Until then it shows a sample result, clearly labelled "Example".
+interface Props { t: any }
+const { t } = Astro.props;
+const LIVE = import.meta.env.PUBLIC_VERIFY_LIVE === 'true';
+const SAMPLE = { id: 'QBX-7K2M9P4R8T1K', holder: `Priya R. (${t.sample ?? 'sample'})`, skills: ['Python basics', 'SQL joins', 'Problem solving'] };
+---
+<div class="verify" data-verify data-live={LIVE ? '1' : '0'} data-msg={JSON.stringify({ malformed: t.malformed, notFound: t.notFound, error: t.error, soon: t.exampleNote })} data-app={import.meta.env.PUBLIC_APP_URL || 'https://mvp-v4.vercel.app'}>
+  <form class="vform" data-vform>
+    <label for="eid">{t.label}</label>
+    <div class="vrow">
+      <input id="eid" name="eid" placeholder={t.placeholder} autocomplete="off" spellcheck="false" maxlength="24" />
+      <button class="btn btn-secondary" type="submit">{t.button}</button>
+    </div>
+    <p class="vmsg" role="status" aria-live="polite" data-vmsg></p>
+  </form>
+
+  <div class="result has-sample" data-result>
+    <span class="sample-badge">{t.example}</span>
+    <p class="ok"><span class="seal" aria-hidden="true"></span>{t.valid}</p>
+    <dl>
+      <dt>{t.label}</dt><dd class="mono" data-rid>{SAMPLE.id}</dd>
+      <dt>{t.holder}</dt><dd>{SAMPLE.holder}</dd>
+      <dt>{t.issued}</dt><dd>{t.issuer}</dd>
+      <dt>{t.skills}</dt><dd>{SAMPLE.skills.join(' · ')}</dd>
+    </dl>
+    {!LIVE && <p class="note">{t.exampleNote}</p>}
+  </div>
+</div>
+
+<style>
+  .verify { display: grid; gap: clamp(2rem, 1.5rem + 3vw, 4rem); grid-template-columns: 1fr 1fr; align-items: start; }
+  @media (max-width: 900px) { .verify { grid-template-columns: 1fr; } }
+  .vform { display: grid; gap: .6rem; }
+  .vform label { color: var(--muted); font-size: var(--fs-small); }
+  .vrow { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .vrow input { flex: 1 1 220px; min-height: 48px; padding: 0 .9rem; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--s1); color: var(--text); font: 500 1rem ui-monospace, Menlo, monospace; letter-spacing: .04em; text-transform: uppercase; }
+  .vrow input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .vmsg { min-height: 1.5em; font-size: var(--fs-small); color: var(--accent); }
+  .result { position: relative; padding: 1.5rem; border-radius: var(--radius-lg); background: var(--s1); border: 1px solid rgba(var(--gold-rgb), .45); display: grid; gap: 1rem; }
+  .ok { display: inline-flex; align-items: center; gap: .55rem; font: 600 1.15rem var(--font-display); color: var(--text); }
+  .seal { width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(var(--gold-rgb), .2); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.2rem; margin: 0; }
+  dt { color: var(--muted); font-size: var(--fs-small); }
+  dd { margin: 0; }
+  .mono { font-family: ui-monospace, Menlo, monospace; }
+  .note { color: var(--muted); font-size: var(--fs-xs); }
+</style>
+
+<script>
+  const ALPHA = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const norm = (s: string) => { const u = s.trim().toUpperCase().replace(/\s+/g, ''); const body = u.startsWith('QBX-') ? u.slice(4) : u.replace(/^QBX/, ''); return 'QBX-' + body.replace(/-/g, '').replace(/O/g, '0').replace(/[IL]/g, '1'); };
+  const check = (body: string) => { let f = 2, sum = 0; for (let i = body.length - 1; i >= 0; i--) { let a = f * ALPHA.indexOf(body[i]); f = f === 2 ? 1 : 2; a = Math.floor(a / 32) + (a % 32); sum += a; } return ALPHA[(32 - (sum % 32)) % 32]; };
+  const valid = (id: string) => /^QBX-[0-9A-HJKMNP-TV-Z]{12}$/.test(id) && check(id.slice(4, 15)) === id[15];
+  const root = document.querySelector<HTMLElement>('[data-verify]');
+  if (root) {
+    const msg = JSON.parse(root.dataset.msg || '{}'); const live = root.dataset.live === '1';
+    const out = root.querySelector<HTMLElement>('[data-vmsg]')!;
+    root.querySelector<HTMLFormElement>('[data-vform]')!.addEventListener('submit', async (e) => {
+      e.preventDefault(); out.textContent = '';
+      const id = norm(((e.target as HTMLFormElement).elements.namedItem('eid') as HTMLInputElement).value);
+      if (!valid(id)) { out.textContent = msg.malformed; return; }
+      // Demo mode: never present the visitor's ID as checked; the sample stays a sample.
+      if (!live) { out.textContent = msg.soon; return; }
+      try {
+        const r = await fetch(`/api/verify/${encodeURIComponent(id)}`);
+        if (r.status === 404) { out.textContent = msg.notFound; return; }
+        if (!r.ok) throw new Error(String(r.status));
+        location.href = `${root.dataset.app}/verify/${id}`;
+      } catch { out.textContent = msg.error; }
+    });
+  }
+</script>

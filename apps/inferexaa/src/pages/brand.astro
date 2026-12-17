@@ -1,0 +1,11 @@
+---
+import Base from '@inferexaa/brand/layouts/Base.astro';
+import Header from '@inferexaa/brand/components/Header.astro';
+import Footer from '@inferexaa/brand/components/Footer.astro';
+import BrandSheet from '@inferexaa/brand/components/BrandSheet.astro';
+---
+<Base brand="inferexaa" title="Inferexaa · design system" description="Tokens and components of the Inferexaa site." noindex>
+  <Header slot="header" brand="inferexaa" links={[{ href: '/', label: 'Home' }, { href: '/brand/', label: 'Design system' }]} />
+  <BrandSheet brand="inferexaa" />
+  <Footer slot="footer" brand="inferexaa" />
+</Base>

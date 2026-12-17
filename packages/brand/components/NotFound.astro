@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+interface Props { brand: 'inferexaa' | 'qubirex' }
+const { brand } = Astro.props;
+---
+<Base brand={brand} title="Page not found" description="This page does not exist." noindex>
+  <Header slot="header" brand={brand} />
+  <section class="section"><div class="container" style="max-width:60ch">
+    <p class="kicker">404</p>
+    <h1 style="font-size:clamp(2rem,1.5rem + 2vw,2.8rem);margin:.4rem 0 1rem">This page does not exist.</h1>
+    <p lang="te">ఈ పేజీ లేదు.</p><p lang="hi">यह पेज मौजूद नहीं है।</p>
+    <p style="margin-top:1.5rem"><a class="btn btn-primary" href="/">Go to the home page</a></p>
+  </div></section>
+  <Footer slot="footer" brand={brand} />
+</Base>

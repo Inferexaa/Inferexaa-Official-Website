@@ -1,0 +1,88 @@
+---
+// "Priya's journey" (design idea 2): four steps that change as you scroll.
+// Desktop: the visual panel stays pinned (position: sticky, the page's only
+// pinned section) while the four steps scroll past; the step in view sets the
+// panel's state. Mobile, reduced motion, or no JavaScript: each step shows its
+// own small visual, stacked, all visible. Labelled as an illustrative story.
+interface Props { t: any }
+const { t } = Astro.props;
+const P = t.panel;
+---
+<div class="journey" data-journey>
+  <div class="panel-wrap" aria-hidden="true">
+    <div class="panel" data-state="1">
+      <div class="layer l1"><p class="eng">{P.english}</p></div>
+      <div class="layer l2"><p lang="te" class="tel">{P.telugu}</p><pre><code>{P.code}</code></pre></div>
+      <div class="layer l3"><span class="chk">{P.check}</span><p class="q">{P.checkQ}</p><span class="passed">{P.passed}</span></div>
+      <div class="layer l4">
+        <div class="who"><small>{P.tpo}</small><span>Priya R. <em>{P.sample ?? '— sample'}</em></span><b class="ready">{P.ready}</b></div>
+        <div class="who"><small>{P.employer} · {P.role}</small><span>Priya R. <em>{P.sample ?? '— sample'}</em></span><b class="ready">{P.ready}</b></div>
+      </div>
+    </div>
+  </div>
+  <ol class="steps">
+    {t.steps.map((s: any, i: number) => (
+      <li class="step" data-step={i + 1}>
+        <span class="n">{s.n}</span>
+        <h3>{s.t}</h3>
+        <p>{s.s}</p>
+        <div class="mini" aria-hidden="true">
+          {i === 0 && <p class="eng">{P.english}</p>}
+          {i === 1 && <><p lang="te" class="tel">{P.telugu}</p><pre><code>{P.code}</code></pre></>}
+          {i === 2 && <><span class="chk">{P.check}</span><p class="q">{P.checkQ}</p><span class="passed">{P.passed}</span></>}
+          {i === 3 && <div class="who"><small>{P.tpo} · {P.employer}</small><span>Priya R. <em>{P.sample ?? '— sample'}</em></span><b class="ready">{P.ready}</b></div>}
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+<p class="story-note">{t.note}</p>
+
+<style>
+  .journey { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; }
+  .panel-wrap { position: sticky; top: 15vh; height: 70vh; display: grid; align-items: center; }
+  .panel { position: relative; height: min(420px, 62vh); border-radius: var(--radius-lg); background: var(--s1); border: 1px solid var(--line); overflow: hidden; }
+  .layer { position: absolute; inset: 0; padding: 2rem; display: grid; align-content: center; gap: 1rem; opacity: 0; transform: translateY(10px); transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease), filter var(--dur-slow) var(--ease); }
+  .panel[data-state="1"] .l1, .panel[data-state="2"] .l2, .panel[data-state="3"] .l3, .panel[data-state="4"] .l4 { opacity: 1; transform: none; }
+  .eng { color: var(--muted); filter: blur(1.6px); font-size: 1.05rem; line-height: 1.7; }
+  .tel { color: var(--text); font-size: 1.15rem; }
+  pre { margin: 0; padding: .9rem 1rem; border-radius: var(--radius-sm); background: var(--s0); border: 1px solid rgba(var(--accent-rgb), .35); font: 500 .95rem/1.5 ui-monospace, Menlo, monospace; color: var(--accent); }
+  .l2 { background: radial-gradient(90% 70% at 20% 10%, rgba(var(--accent-rgb), .08), transparent); }
+  .chk { font: 600 var(--fs-xs)/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .q { font: 600 1.2rem/1.4 var(--font-display); }
+  .passed { justify-self: start; padding: .5rem 1rem; border: 2px solid var(--crimson); color: #fff; background: var(--crimson); border-radius: 10px; font: 700 1rem var(--font-display); transform: rotate(-6deg); letter-spacing: .04em; }
+  .who { display: grid; grid-template-columns: 1fr auto; gap: .3rem 1rem; align-items: center; padding: 1rem 1.1rem; border-radius: var(--radius); background: var(--s2); border: 1px solid var(--line); }
+  .who small { grid-column: 1 / -1; color: var(--muted); font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; }
+  .who em { color: var(--muted); font-style: normal; font-size: .9rem; }
+  .ready { color: var(--s0); background: var(--accent); padding: .3rem .7rem; border-radius: var(--radius-pill); font-size: .85rem; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 30vh; padding-block: 18vh 30vh; }
+  .step { display: grid; gap: .6rem; opacity: .35; transition: opacity var(--dur-slow) var(--ease); }
+  .step.is-active { opacity: 1; }
+  .step .n { font: 600 .85rem/1 var(--font-display); color: var(--accent); }
+  .step h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+  .step p { color: var(--muted); font-size: var(--fs-lead); }
+  .mini { display: none; }
+  .story-note { margin-top: var(--space-6); color: var(--muted); font-size: var(--fs-small); border-left: 2px solid var(--accent); padding-left: .8rem; }
+
+  /* Stacked: phones, reduced motion, or no JavaScript. */
+  @media (max-width: 900px) { .journey { grid-template-columns: 1fr; } .panel-wrap { display: none; } .steps { gap: var(--space-8); padding: 0; } .step { opacity: 1; } .mini { display: grid; gap: .8rem; margin-top: .6rem; padding: 1.2rem; border-radius: var(--radius); background: var(--s1); border: 1px solid var(--line); } }
+  :global(html:not(.js)) .journey { grid-template-columns: 1fr; }
+  :global(html:not(.js)) .panel-wrap { display: none; }
+  :global(html:not(.js)) .steps { gap: var(--space-8); padding: 0; }
+  :global(html:not(.js)) .step { opacity: 1; }
+  :global(html:not(.js)) .mini { display: grid; gap: .8rem; margin-top: .6rem; padding: 1.2rem; border-radius: var(--radius); background: var(--s1); border: 1px solid var(--line); }
+  @media (prefers-reduced-motion: reduce) { .journey { grid-template-columns: 1fr; } .panel-wrap { display: none; } .steps { gap: var(--space-8); padding: 0; } .step { opacity: 1; } .mini { display: grid; gap: .8rem; margin-top: .6rem; padding: 1.2rem; border-radius: var(--radius); background: var(--s1); border: 1px solid var(--line); } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-journey]');
+  const panel = root?.querySelector<HTMLElement>('.panel');
+  if (root && panel) {
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { steps.forEach(s => s.classList.toggle('is-active', s === e.target)); panel.dataset.state = (e.target as HTMLElement).dataset.step!; } });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(s => io.observe(s));
+    steps[0].classList.add('is-active');
+  }
+</script>

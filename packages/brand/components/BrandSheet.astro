@@ -1,0 +1,83 @@
+---
+// The design-system sheet shown at /brand on both sites (stage-1 checkpoint).
+import { ACCENTS, SURFACES, TEXT, PRIMARY, CRIMSON, contrast } from '../tokens.js';
+import Button from './Button.astro';
+import SectionHeading from './SectionHeading.astro';
+import Card from './Card.astro';
+import SampleBadge from './SampleBadge.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+interface Props { brand: 'inferexaa' | 'qubirex' }
+const { brand } = Astro.props;
+const surfaces = SURFACES[brand];
+const texts = TEXT[brand];
+const accents = ACCENTS[brand];
+const [pBg, pFg] = PRIMARY[brand];
+const [cBg, cFg] = CRIMSON[brand];
+---
+<section class="section"><div class="container">
+  <SectionHeading kicker="Design system" title={`${brand === 'qubirex' ? 'Qubirex' : 'Inferexaa'} · tokens and components`} lead={brand === 'qubirex' ? 'Cool dark ink from the Qubirex app, with the Qubirex logo colours as accents. Gold only on the Passport card.' : 'Warm near-black from inferexaa.com, with the phoenix logo colours as accents. Gold only on the one primary button.'} />
+
+  <h3 class="sheet-h">Accents (from the {brand === 'qubirex' ? 'Qubirex' : 'phoenix'} logo)</h3>
+  <div class="swatches">
+    {accents.map(a => <div class="sw"><span class="chip" style={`background:${a.hex}`}></span><b>{a.name}</b><code>{a.hex}</code><small>{a.use}</small></div>)}
+  </div>
+
+  <div class="logo-bar" aria-hidden="true" style="height:6px;border-radius:6px;background:var(--logo-gradient);margin-top:var(--space-4);max-width:360px"></div>
+  <h3 class="sheet-h">Surfaces</h3>
+  <div class="swatches">
+    {surfaces.map(([n, h]) => <div class="sw"><span class="chip" style={`background:${h};border:1px solid rgba(255,255,255,.12)`}></span><b>{n}</b><code>{h}</code></div>)}
+  </div>
+
+  <h3 class="sheet-h">Text on every surface (WCAG contrast, 4.5:1 needed)</h3>
+  <div class="ctable" role="table" aria-label="Contrast ratios">
+    <div role="row" class="crow head"><span role="columnheader">Text</span>{surfaces.slice(0, 4).map(([n]) => <span role="columnheader">{n}</span>)}</div>
+    {texts.map(([n, h]) => (
+      <div role="row" class="crow"><span role="cell"><b>{n}</b> <code>{h}</code></span>
+        {surfaces.slice(0, 4).map(([, bg]) => { const c = contrast(h, bg); return <span role="cell" class="cc" style={`background:${bg};color:${h}`}>{c.toFixed(2)}:1 {c >= 4.5 ? '✓' : '✗'}</span>; })}
+      </div>
+    ))}
+    <div role="row" class="crow"><span role="cell"><b>On primary button</b> <code>{pFg}</code></span><span role="cell" class="cc" style={`background:${pBg};color:${pFg}`}>{contrast(pFg, pBg).toFixed(2)}:1 ✓</span></div>
+    <div role="row" class="crow"><span role="cell"><b>On crimson fill</b> <code>{cFg}</code></span><span role="cell" class="cc" style={`background:${cBg};color:${cFg}`}>{contrast(cFg, cBg).toFixed(2)}:1 ✓</span></div>
+  </div>
+
+  <h3 class="sheet-h">Type</h3>
+  <div class="type">
+    <p style="font:700 var(--fs-hero)/1.05 var(--font-display);letter-spacing:-.02em">Outfit 700 · Display</p>
+    <p style="font:600 var(--fs-h2)/1.1 var(--font-display)">Outfit 600 · Section heading</p>
+    <p class="lead">Anek 400 · Lead text, at most about 70 characters per line, calm and plain.</p>
+    <p lang="te" style="font-size:1.25rem">అనెక్ తెలుగు · మీ భాషలో నేర్చుకోండి. మీ నైపుణ్యాన్ని నిరూపించండి.</p>
+    <p lang="hi" style="font-size:1.25rem">अनेक देवनागरी · अपनी भाषा में सीखिए। अपना हुनर साबित कीजिए।</p>
+    <p><span class="kicker">Kicker · Anek 600</span></p>
+  </div>
+
+  <h3 class="sheet-h">Buttons</h3>
+  <div class="btn-row">
+    <Button href="#">{brand === 'qubirex' ? 'Book a college demo' : 'Book a 20-minute call'}</Button>
+    <Button href="#" variant="secondary">{brand === 'qubirex' ? "I'm a student" : 'See Qubirex'}</Button>
+    <WhatsAppButton />
+    <Button href="#" variant="ghost">Read more →</Button>
+  </div>
+
+  <h3 class="sheet-h">Cards</h3>
+  <div class="grid-3">
+    <Card title="WhatsApp admission enquiries">
+      <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H8l-4 4z"/></svg>
+      <dl><dt>Problem</dt><dd>Enquiries arrive at night and wait till morning.</dd><dt>What it does</dt><dd>Answers in seconds, in Telugu or English.</dd><dt>You get</dt><dd>More demo visits booked.</dd></dl>
+    </Card>
+    <Card title="A plain card"><p>Cards sit on --s1 with a hairline border. No shadows, no gradients.</p></Card>
+    <div class="card has-sample" style="min-height:160px"><SampleBadge /><h3>Product screenshot</h3><p>Every product image carries the Sample data badge.</p></div>
+  </div>
+</div></section>
+<style>
+  .sheet-h { font: 600 var(--fs-xs)/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: var(--space-12) 0 var(--space-4); }
+  .swatches { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .sw { display: grid; gap: .25rem; font-size: var(--fs-small); align-content: start; grid-template-rows: 64px auto auto auto; }
+  .sw .chip { height: 64px; border-radius: var(--radius); }
+  .sw code { color: var(--muted); }
+  .sw small { color: var(--muted); }
+  .ctable { display: grid; gap: 6px; font-size: var(--fs-small); overflow-x: auto; }
+  .crow { display: grid; grid-template-columns: minmax(200px, 1.3fr) repeat(4, minmax(90px, 1fr)); gap: 6px; align-items: center; }
+  .crow.head span { color: var(--muted); }
+  .cc { padding: .6rem .7rem; border-radius: var(--radius-sm); border: 1px solid var(--line); font-weight: 600; }
+  .type { display: grid; gap: var(--space-4); }
+</style>

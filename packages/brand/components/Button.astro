@@ -1,0 +1,7 @@
+---
+// A button or link styled as one. variant: primary (gold, one per view) | secondary | ghost | whatsapp.
+interface Props { href?: string; variant?: 'primary' | 'secondary' | 'ghost' | 'whatsapp'; type?: 'button' | 'submit'; class?: string; [k: string]: any }
+const { href, variant = 'primary', type = 'button', class: cls = '', ...rest } = Astro.props;
+const className = `btn btn-${variant} ${cls}`.trim();
+---
+{href ? <a href={href} class={className} {...rest}><slot /></a> : <button type={type} class={className} {...rest}><slot /></button>}

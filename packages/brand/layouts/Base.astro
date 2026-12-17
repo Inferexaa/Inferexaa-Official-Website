@@ -1,0 +1,46 @@
+---
+// The shared page shell: meta, fonts, brand.css, header slot, main, footer slot.
+// The `js` class is added before paint, so content starts visible without
+// JavaScript and only animates when JavaScript is running.
+import '../styles/brand.css';
+import '../styles/components.css';
+interface Props { brand: 'inferexaa' | 'qubirex'; title: string; description: string; lang?: 'en' | 'te' | 'hi'; canonical?: string; ogImage?: string; noindex?: boolean; alternates?: Partial<Record<'en' | 'te' | 'hi', string>> }
+const { brand, title, description, lang = 'en', canonical, ogImage, noindex = false, alternates = {} } = Astro.props;
+const preload = lang === 'te' ? 'anek-telugu-telugu-400-normal.woff2' : lang === 'hi' ? 'anek-devanagari-devanagari-400-normal.woff2' : 'anek-latin-latin-400-normal.woff2';
+---
+<!doctype html>
+<html lang={lang} data-brand={brand}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {canonical && <link rel="canonical" href={canonical} />}
+  {Object.entries(alternates).map(([l, href]) => <link rel="alternate" hreflang={l} href={href} />)}
+  {alternates.en && <link rel="alternate" hreflang="x-default" href={alternates.en} />}
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content={brand === 'qubirex' ? '#121A21' : '#0f0d0c'} />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href={brand === 'qubirex' ? '/brand/qubirex-icon.png' : '/brand/inferexaa-icon.png'} type="image/png" />
+  <link rel="preload" href={`/fonts/${preload}`} as="font" type="font/woff2" crossorigin />
+  {lang !== 'en' && <link rel="preload" href={`/fonts/${preload.replace('-400-', '-600-')}`} as="font" type="font/woff2" crossorigin />}
+  <link rel="preload" href="/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script is:inline>document.documentElement.classList.add('js');</script>
+  <slot name="head" />
+</head>
+<body>
+  <slot name="header" />
+  <main id="main"><slot /></main>
+  <slot name="footer" />
+  <script>
+    // Gentle reveal: a 12px rise and fade as sections enter (skipped for reduced motion via CSS).
+    const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
