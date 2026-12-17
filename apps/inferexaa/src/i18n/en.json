@@ -238,18 +238,71 @@
   "who": {
     "kicker": "Who we serve",
     "title": "Built for institutes first",
-    "items": [
-      "Colleges",
-      "Coaching centres",
-      "Training institutes",
-      "Clinics",
-      "Sales teams"
+    "lead": "We start with the problem in front of you: enquiries, reminders and follow-ups.",
+    "cards": [
+      {
+        "t": "Colleges",
+        "s": "For principals and admissions teams.",
+        "bullets": [
+          "Answer admission enquiries, even after hours",
+          "Send updates to parents on time",
+          "Remind students about placement drives"
+        ]
+      },
+      {
+        "t": "Coaching centres and training institutes",
+        "s": "For owners and counsellors.",
+        "bullets": [
+          "Book demo classes from WhatsApp",
+          "Send fee reminders automatically",
+          "Share batch updates with students"
+        ]
+      },
+      {
+        "t": "Businesses",
+        "s": "For clinics and sales teams.",
+        "bullets": [
+          "Send appointment reminders",
+          "Follow up on every lead",
+          "See who is ready to talk"
+        ]
+      }
     ]
   },
   "about": {
-    "kicker": "About",
-    "title": "A small team in Hyderabad",
-    "lead": "Inferexaa Private Limited was incorporated in August 2026 in Hyderabad. We build AI automations for education businesses first, and Qubirex, our product for students, colleges and employers."
+    "kicker": "About Inferexaa",
+    "title": "Incorporated in Hyderabad. Built for Indian institutes.",
+    "lead": "Inferexaa Private Limited was incorporated in August 2026 in Hyderabad. We build AI automations for education businesses first, and Qubirex, our product for students, colleges and employers.",
+    "foundersLabel": "Founders",
+    "facts": {
+      "label": "// INFEREXAA PRIVATE LIMITED",
+      "title": "Company facts",
+      "rows": [
+        {
+          "k": "Company",
+          "v": "Inferexaa Private Limited"
+        },
+        {
+          "k": "Founded",
+          "v": "August 2026"
+        },
+        {
+          "k": "Based in",
+          "v": "Hyderabad, Telangana"
+        },
+        {
+          "k": "Languages",
+          "v": "",
+          "langs": true
+        },
+        {
+          "k": "Contact",
+          "v": "hello@inferexaa.com",
+          "mail": true
+        }
+      ],
+      "native": "native"
+    }
   },
   "contact": {
     "kicker": "Contact",
@@ -268,13 +321,36 @@
     "whatsapp": "WhatsApp us",
     "call": "Call",
     "privacy": "We use your details only to reply to you.",
-    "need": "Please add your name, a message, and a phone number or email."
+    "need": "Please add your name, a message, and a phone number or email.",
+    "facts": [
+      {
+        "k": "Company",
+        "v": "Inferexaa Private Limited"
+      },
+      {
+        "k": "Location",
+        "v": "Hyderabad, Telangana, India"
+      },
+      {
+        "k": "Email",
+        "v": "hello@inferexaa.com",
+        "href": "mailto:hello@inferexaa.com"
+      },
+      {
+        "k": "Phone",
+        "v": "+91 99639 99836",
+        "href": "tel:+919963999836"
+      }
+    ]
   },
   "footer": {
     "note": "AI that does the routine work for colleges and training institutes.",
+    "services": "What we automate",
     "company": "Company",
+    "legal": "Legal",
     "privacy": "Privacy",
-    "terms": "Terms"
+    "terms": "Terms",
+    "place": "Hyderabad, Telangana"
   },
   "inside": {
     "kicker": "How it works inside",
@@ -484,5 +560,38 @@
     ],
     "nowLabel": "Now",
     "moments": "Four moments: a fee question at 21:42, a demo-class question at 22:10, a question only a person should answer at 22:35, and the owner's summary the next evening."
+  },
+  "flywheel": {
+    "kicker": "It gets better every week",
+    "title": "The longer it runs, the better it fits your institute.",
+    "lead": "Every week it learns a little more about your courses, your parents and your busy hours. These are the stages we work towards with every institute. They are goals, not results.",
+    "caption": "How it improves over time",
+    "core": {
+      "small": "gets better",
+      "big": "every week"
+    },
+    "nodes": [
+      {
+        "tag": "Week 1",
+        "t": "Answers your common questions",
+        "s": "Fees, batches, timings and documents, in your own words."
+      },
+      {
+        "tag": "Month 1",
+        "t": "Learns your busy hours and common doubts",
+        "s": "It sees when enquiries come in and which questions repeat."
+      },
+      {
+        "tag": "Month 3",
+        "t": "Spots which enquiries turn into admissions",
+        "s": "It helps your team call the right people first."
+      }
+    ]
+  },
+  "cta": {
+    "titleA": "Ready to stop losing enquiries",
+    "titleB": "after 6 PM?",
+    "line": "Start with a free automation check. We'll show you what is worth automating first.",
+    "button": "Book a 20-minute call"
   }
 }

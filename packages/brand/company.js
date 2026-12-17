@@ -7,10 +7,10 @@ export const COMPANY = {
   incorporated: 'August 2026',
   city: 'Hyderabad',
   email: 'hello@inferexaa.com',
-  // TODO(founder): confirm. Taken from the current inferexaa.com.
+  // Confirmed by the founder (December 2026).
   phone: '+91 99639 99836',
   phoneHref: 'tel:+919963999836',
-  // TODO(founder): confirm the WhatsApp number (same as phone on the current site).
+  // Same number on WhatsApp.
   whatsapp: '919963999836',
   // TODO(founder): show the registered office? It is the founder's home. Off until approved.
   showAddress: false,
@@ -19,8 +19,8 @@ export const COMPANY = {
   // TODO(founder): the Qubirex domain. qubriex.com is attached in Vercel today (note the spelling).
   qubirexUrl: 'https://qubriex.com'
 };
-// TODO(founder): confirm names, one-line roles and photos (taken from the current site).
+// Names and titles confirmed by the founder (December 2026). `initials` show if a photo fails to load.
 export const FOUNDERS = [
-  { name: 'Kakani Mouli Nuthana Sasivadan', role: 'Founder & CEO', photo: '/brand/team-sasivadan.webp' },
-  { name: 'Osolla Garapathi', role: 'Co-founder', photo: '/brand/team-garapathi.webp' }
+  { name: 'Kakani Mouli Nuthana Sasivadan', role: 'Founder & CEO', photo: '/brand/team-sasivadan.webp', initials: 'KS' },
+  { name: 'Osolla Ganapathi', role: 'Co-founder & CTO', photo: '/brand/team-ganapathi.webp', initials: 'OG' }
 ];

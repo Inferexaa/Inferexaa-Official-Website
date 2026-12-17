@@ -1,0 +1,41 @@
+---
+// Inferexaa footer: four columns (brand, what we automate, company, legal) and
+// the legal line. The phone number is confirmed, so no TODO outline.
+import { COMPANY } from '@inferexaa/brand/company.js';
+import { ui } from '@inferexaa/brand/i18n/ui.js';
+interface Props { t: any; lang?: 'en' | 'te' | 'hi' }
+const { t, lang = 'en' } = Astro.props;
+const u = ui(lang);
+const year = new Date().getFullYear();
+---
+<footer class="ix-footer">
+  <div class="container">
+    <div class="cols">
+      <div class="brandcol">
+        <a class="fb" href={lang === 'en' ? '/' : `/${lang}/`}><span class="mark"><img src="/brand/inferexaa-mark.webp" alt="" width="28" height="22" loading="lazy" /></span>Inferexaa</a>
+        <p>{t.footer.note}</p>
+        <p class="contact"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><br /><a href={COMPANY.phoneHref}>{COMPANY.phone}</a></p>
+      </div>
+      <div><h2>{t.footer.services}</h2><ul>{t.automate.cards.map((c: any) => <li><a href="#what">{c.title}</a></li>)}</ul></div>
+      <div><h2>{t.footer.company}</h2><ul><li><a href="#inside">{t.nav.how}</a></li><li><a href="#evening">{t.nav.demo}</a></li><li><a href="#about">{t.nav.about}</a></li><li><a href="#contact">{t.nav.contact}</a></li></ul></div>
+      <div><h2>{t.footer.legal}</h2><ul><li><a href="/privacy/">{u.privacy}</a></li><li><a href="/terms/">{u.terms}</a></li></ul></div>
+    </div>
+    <p class="legal">© {year} {COMPANY.legalName} · CIN {COMPANY.cin} · {t.footer.place}</p>
+  </div>
+</footer>
+<style>
+  .ix-footer { background: var(--ink); border-top: 1px solid var(--line); padding: clamp(3rem, 2rem + 3vw, 4rem) 0 2rem; color: rgba(236, 229, 221, .55); font-size: .92rem; }
+  .cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2.4rem; }
+  .fb { display: inline-flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; font: 700 1.15rem/1 var(--font-display); }
+  .mark { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: #f2ece5; }
+  .mark img { width: 26px; height: auto; }
+  .brandcol p { margin-top: .9rem; max-width: 300px; line-height: 1.6; }
+  h2 { margin: 0 0 .9rem; font: 700 .72rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: rgba(236, 229, 221, .85); }
+  :lang(te) h2, :lang(hi) h2 { text-transform: none; font-size: .85rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  a { color: rgba(236, 229, 221, .6); text-decoration: none; transition: color 200ms var(--ease); }
+  a:hover { color: var(--primary); }
+  .legal { padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, .08); font-size: .82rem; color: rgba(236, 229, 221, .62); max-width: none; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } .brandcol { grid-column: 1 / -1; } }
+  @media (max-width: 480px) { .cols { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,73 @@
+---
+// About: two columns like the old site. Left: heading, company paragraph,
+// founders (photo over gold-ringed initials, so a failed photo shows the
+// initials, never broken alt text). Right: a glass "facts" panel.
+import IxHeading from './IxHeading.astro';
+import { FOUNDERS, COMPANY } from '@inferexaa/brand/company.js';
+interface Props { t: any }
+const { t } = Astro.props;
+const F = t.facts;
+---
+<section class="section surface ix-about" id="about" aria-labelledby="about-h">
+  <div class="container two">
+    <div>
+      <IxHeading id="about-h" kicker={t.kicker} title={t.title} lead={t.lead} />
+      <p class="flabel">{t.foundersLabel}</p>
+      <ul class="founders">
+        {FOUNDERS.map(f => (
+          <li class="founder reveal">
+            <span class="avatar"><span class="ini" aria-hidden="true">{f.initials}</span><img src={f.photo} alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.remove()" /></span>
+            <span><b>{f.name}</b><small>{f.role}</small></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="facts reveal">
+      <span class="mono">{F.label}</span>
+      <h3>{F.title}</h3>
+      <dl>
+        {F.rows.map((r: any) => (
+          <div class="row">
+            <dt>{r.k}</dt>
+            <dd>
+              {r.langs ? (
+                <span class="langs"><span lang="te">తెలుగు<em>{F.native}</em></span><span lang="hi">हिंदी<em>{F.native}</em></span><span>English<em>{F.native}</em></span></span>
+              ) : r.mail ? <a href={`mailto:${COMPANY.email}`}>{r.v}</a> : r.v}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+<style>
+  .surface { background: var(--s1); border-block: 1px solid var(--line); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 1rem + 4vw, 4rem); align-items: start; }
+  .flabel { font: 700 .72rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .9rem; }
+  :lang(te) .flabel, :lang(hi) .flabel { text-transform: none; font-size: .85rem; }
+  .founders { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .founder { display: flex; gap: .9rem; align-items: center; padding: 1rem; border-radius: 14px; border: 1px solid var(--line); background: var(--s2); }
+  .avatar { position: relative; flex: none; width: 64px; height: 64px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, var(--primary), var(--accent) 60%, var(--crimson)); }
+  .ini, .avatar img { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); border-radius: 50%; }
+  .ini { display: grid; place-items: center; background: var(--s1); color: var(--primary); font: 700 1.1rem/1 var(--font-display); }
+  .avatar img { object-fit: cover; }
+  .founder b { display: block; font-size: 1rem; line-height: 1.35; }
+  .founder small { display: block; color: var(--muted); font-size: .88rem; margin-top: .15rem; }
+
+  .facts { position: relative; overflow: hidden; display: grid; gap: .8rem; padding: clamp(1.4rem, 1rem + 1vw, 1.9rem); border-radius: 22px; border: 1px solid rgba(255, 255, 255, .08);
+    background: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, .06), transparent 30%), radial-gradient(circle at 90% 100%, rgba(var(--crimson-rgb), .28), transparent 45%), linear-gradient(155deg, var(--s3), var(--s1));
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 26px 70px rgba(0, 0, 0, .45); }
+  .mono { font: 500 .68rem/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; color: rgba(255, 255, 255, .5); }
+  .facts h3 { font-size: 1.35rem; }
+  dl { margin: .3rem 0 0; display: grid; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--line); }
+  dt { color: var(--muted); font-size: .9rem; }
+  dd { margin: 0; text-align: right; font-weight: 500; }
+  dd a { color: var(--primary); }
+  .langs { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem .8rem; }
+  .langs > span { display: inline-flex; align-items: center; gap: .4rem; }
+  .langs > span[lang] { font-family: 'Anek UI', var(--font-body); font-weight: 600; }
+  .langs em { font: 700 .6rem/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; font-style: normal; color: var(--text); background: rgba(255, 255, 255, .08); border: 1px solid var(--line-strong); border-radius: 999px; padding: .25rem .45rem; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .founders { grid-template-columns: 1fr; } .row { flex-direction: column; align-items: flex-start; gap: .3rem; } dd { text-align: left; } .langs { justify-content: flex-start; } }
+</style>

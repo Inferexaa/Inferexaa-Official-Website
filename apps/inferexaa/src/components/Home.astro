@@ -1,25 +1,26 @@
 ---
-// The whole Inferexaa home page for one language. index.astro (en) and, in
-// stage 5, te/ and hi/ render this with their own strings.
+// The whole Inferexaa home page for one language (/, /te/, /hi/).
+// Section order: hero, what we automate, how it works inside, watch one evening,
+// it gets better, how we work, who we serve, Qubirex teaser (unchanged), about,
+// call to action, contact, footer.
 import Base from '@inferexaa/brand/layouts/Base.astro';
 import IxHeader from './IxHeader.astro';
-import Footer from '@inferexaa/brand/components/Footer.astro';
 import SectionHeading from '@inferexaa/brand/components/SectionHeading.astro';
-import WhatsAppButton from '@inferexaa/brand/components/WhatsAppButton.astro';
-import ContactForm from '@inferexaa/brand/components/ContactForm.astro';
 import { COMPANY, FOUNDERS } from '@inferexaa/brand/company.js';
 import IxHero from './IxHero.astro';
 import IxAutomate from './IxAutomate.astro';
 import IxInside from './IxInside.astro';
 import IxEvening from './IxEvening.astro';
+import IxFlywheel from './IxFlywheel.astro';
+import IxHow from './IxHow.astro';
+import IxWho from './IxWho.astro';
+import IxAbout from './IxAbout.astro';
+import IxCta from './IxCta.astro';
+import IxContact from './IxContact.astro';
+import IxFooter from './IxFooter.astro';
 interface Props { t: any; lang?: 'en' | 'te' | 'hi' }
 const { t, lang = 'en' } = Astro.props;
 const path = lang === 'en' ? '/' : `/${lang}/`;
-const ICONS = [
-  '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
-  '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
-  '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'
-];
 const orgSchema = { '@context': 'https://schema.org', '@type': 'Organization', name: COMPANY.legalName, alternateName: COMPANY.shortName, url: COMPANY.inferexaaUrl, logo: `${COMPANY.inferexaaUrl}/brand/inferexaa-mark.png`, email: COMPANY.email, foundingDate: '2026-08', founder: FOUNDERS.map(f => ({ '@type': 'Person', name: f.name })), address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressRegion: 'Telangana', addressCountry: 'IN' } };
 ---
 <Base brand="inferexaa" lang={lang} title={t.meta.title} description={t.meta.description} canonical={`${COMPANY.inferexaaUrl}${path}`} alternates={{ en: `${COMPANY.inferexaaUrl}/`, te: `${COMPANY.inferexaaUrl}/te/`, hi: `${COMPANY.inferexaaUrl}/hi/` }} ogImage={`${COMPANY.inferexaaUrl}/og-inferexaa.png`}>
@@ -27,10 +28,12 @@ const orgSchema = { '@context': 'https://schema.org', '@type': 'Organization', n
   <IxHeader slot="header" t={t} lang={lang} home={path} />
 
   <IxHero t={t.hero} />
-
   <IxAutomate t={t.automate} />
   <IxInside t={t.inside} />
   <IxEvening t={t.evening} demo={t.demo} lang={lang} />
+  <IxFlywheel t={t.flywheel} />
+  <IxHow t={t.how} />
+  <IxWho t={t.who} />
 
   <section class="section" id="qubirex" aria-labelledby="qbx-h">
     <div class="container teaser">
@@ -46,56 +49,14 @@ const orgSchema = { '@context': 'https://schema.org', '@type': 'Organization', n
     </div>
   </section>
 
-  <section class="section band" id="how" aria-labelledby="how-h">
-    <div class="container">
-      <SectionHeading id="how-h" kicker={t.how.kicker} title={t.how.title} />
-      <ol class="steps">
-        {t.how.steps.map((s: any, i: number) => (
-          <li class="reveal"><span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.s}</p></li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  <IxAbout t={t.about} />
+  <IxCta t={t.cta} />
+  <IxContact t={t.contact} lang={lang} />
 
-  <section class="section" id="who" aria-labelledby="who-h">
-    <div class="container">
-      <SectionHeading id="who-h" kicker={t.who.kicker} title={t.who.title} />
-      <ul class="who">{t.who.items.map((x: string, i: number) => <li class:list={{ first: i < 3 }}>{x}</li>)}</ul>
-    </div>
-  </section>
-
-  <section class="section band" id="about" aria-labelledby="about-h">
-    <div class="container about">
-      <SectionHeading id="about-h" kicker={t.about.kicker} title={t.about.title} lead={t.about.lead} />
-      <ul class="founders">
-        {FOUNDERS.map(f => (
-          <li class="todo-founder"><img src={f.photo} alt={f.name} width="72" height="72" loading="lazy" decoding="async" /><span><b>{f.name}</b><small>{f.role}</small></span></li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="contact" aria-labelledby="contact-h">
-    <div class="container contact">
-      <div>
-        <SectionHeading id="contact-h" kicker={t.contact.kicker} title={t.contact.title} lead={t.contact.lead} />
-        <p class="or">{t.contact.or}</p>
-        <div class="btn-row">
-          <WhatsAppButton label={t.contact.whatsapp} message="Hello Inferexaa, I would like to know more." />
-          <a class="btn btn-secondary" href={COMPANY.phoneHref}>{t.contact.call} {COMPANY.phone}</a>
-        </div>
-        <p class="mail"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
-      </div>
-      <ContactForm t={t.contact} site="inferexaa" lang={lang} />
-    </div>
-  </section>
-
-  <Footer slot="footer" brand="inferexaa" lang={lang} note={t.footer.note} cols={[{ title: t.footer.company, links: [{ href: '#what', label: t.nav.what }, { href: '#how', label: t.nav.how }, { href: COMPANY.qubirexUrl, label: 'Qubirex' }] }]} />
+  <IxFooter slot="footer" t={t} lang={lang} />
 </Base>
 
 <style>
-  .band { background: var(--s1); border-block: 1px solid var(--line); }
-  .band :global(.card) { background: var(--s2); }
   .teaser { display: grid; gap: clamp(2rem, 1.5rem + 3vw, 4rem); grid-template-columns: 1.1fr .9fr; align-items: center; }
   @media (max-width: 880px) { .teaser { grid-template-columns: 1fr; } }
   .teaser :global(.section-heading) { margin-bottom: var(--space-6); }
@@ -110,21 +71,4 @@ const orgSchema = { '@context': 'https://schema.org', '@type': 'Organization', n
   .pc-bottom small { color: var(--muted); margin-bottom: .2rem; }
   .ok { display: inline-flex; gap: .4rem; align-items: center; color: var(--gold); font: 600 .85rem var(--font-body); }
   .ok i { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); counter-reset: s; }
-  .steps li { display: grid; gap: .6rem; align-content: start; padding: 1.4rem; border-radius: var(--radius-lg); background: var(--s2); border: 1px solid var(--line); }
-  .steps .num { font: 600 .85rem/1 var(--font-display); color: var(--accent); letter-spacing: .08em; }
-  .steps h3 { font-size: var(--fs-h3); } .steps p { color: var(--muted); }
-  .who { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .who li { padding: .8rem 1.3rem; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); font: 500 1.05rem var(--font-body); }
-  .who li.first { border-color: rgba(var(--accent-rgb), .55); }
-  .about { display: grid; gap: var(--space-8); }
-  .about :global(.section-heading) { margin-bottom: 0; }
-  .founders { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-6); }
-  .founders li { display: flex; gap: .9rem; align-items: center; }
-  .founders img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-strong); }
-  .founders b { display: block; } .founders small { color: var(--muted); }
-  .contact { display: grid; gap: clamp(2rem, 1.5rem + 3vw, 4rem); grid-template-columns: .9fr 1.1fr; align-items: start; }
-  @media (max-width: 880px) { .contact { grid-template-columns: 1fr; } }
-  .or { color: var(--muted); margin-bottom: var(--space-4); }
-  .mail { margin-top: var(--space-4); }
 </style>

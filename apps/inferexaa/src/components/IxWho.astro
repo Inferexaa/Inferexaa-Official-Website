@@ -1,0 +1,30 @@
+---
+// "Who we serve": the old .client-card design — three cards with a gradient
+// top line and three one-line bullets each.
+import IxHeading from './IxHeading.astro';
+interface Props { t: any }
+const { t } = Astro.props;
+---
+<section class="section surface ix-who" id="who" aria-labelledby="who-h">
+  <div class="container">
+    <IxHeading id="who-h" kicker={t.kicker} title={t.title} lead={t.lead} />
+    <ul class="cc-grid">
+      {t.cards.map((c: any) => (
+        <li class="cc reveal"><h3>{c.t}</h3><p class="for">{c.s}</p><ul class="bul">{c.bullets.map((b: string) => <li>{b}</li>)}</ul></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .surface { background: var(--s1); border-block: 1px solid var(--line); }
+  .cc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .cc { position: relative; padding: 1.75rem 1.6rem; border-radius: 16px; border: 1px solid var(--line); background: var(--s2); box-shadow: 0 8px 24px rgba(0, 0, 0, .32); transition: transform 300ms var(--ease), border-color 300ms var(--ease); }
+  .cc:hover { transform: translateY(-4px); border-color: rgba(var(--gold-rgb), .3); }
+  .cc::before { content: ""; position: absolute; top: 0; left: 1.6rem; right: 1.6rem; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(120deg, var(--primary), var(--accent) 55%, var(--crimson)); }
+  h3 { font-size: 1.2rem; }
+  .for { margin: .35rem 0 0; color: var(--muted); font-size: .92rem; }
+  .bul { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: .65rem; }
+  .bul li { position: relative; padding-left: 1.2rem; color: var(--text); opacity: .88; font-size: .93rem; line-height: 1.5; }
+  .bul li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
+  @media (max-width: 900px) { .cc-grid { grid-template-columns: 1fr; } }
+</style>
