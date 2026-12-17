@@ -6,6 +6,7 @@ marked `needs_review: true` until a native speaker approves it.
 Files (open in Excel or Google Sheets; UTF-8):
 
 - `inferexaa-strings.csv`: the Inferexaa site (inferexaa.com, /te/, /hi/)
+- `inferexaa-new-strings-redesign.csv`: only the strings that are new or changed in the December redesign
 - `qubirex-strings.csv`: the Qubirex site, including the five Ask Professor
   Qubirex demo answers (`professor-demo.*` rows)
 - `shared-ui-strings.csv`: header, footer and form words used on both sites
