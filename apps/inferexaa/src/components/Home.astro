@@ -9,7 +9,9 @@ import WhatsAppButton from '@inferexaa/brand/components/WhatsAppButton.astro';
 import ContactForm from '@inferexaa/brand/components/ContactForm.astro';
 import { COMPANY, FOUNDERS } from '@inferexaa/brand/company.js';
 import IxHero from './IxHero.astro';
-import WhatsAppDemo from './WhatsAppDemo.astro';
+import IxAutomate from './IxAutomate.astro';
+import IxInside from './IxInside.astro';
+import IxEvening from './IxEvening.astro';
 interface Props { t: any; lang?: 'en' | 'te' | 'hi' }
 const { t, lang = 'en' } = Astro.props;
 const path = lang === 'en' ? '/' : `/${lang}/`;
@@ -26,31 +28,9 @@ const orgSchema = { '@context': 'https://schema.org', '@type': 'Organization', n
 
   <IxHero t={t.hero} />
 
-  <section class="section" id="what" aria-labelledby="what-h">
-    <div class="container">
-      <SectionHeading id="what-h" kicker={t.automate.kicker} title={t.automate.title} lead={t.automate.lead} />
-      <div class="grid-3">
-        {t.automate.cards.map((c: any, i: number) => (
-          <article class="card reveal">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[i]} /></span>
-            <h3>{c.title}</h3>
-            <dl>
-              <dt>{t.automate.labels.problem}</dt><dd>{c.problem}</dd>
-              <dt>{t.automate.labels.does}</dt><dd>{c.does}</dd>
-              <dt>{t.automate.labels.get}</dt><dd>{c.get}</dd>
-            </dl>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section band" id="evening" aria-labelledby="try-h">
-    <div class="container">
-      <SectionHeading id="try-h" kicker={t.demo.kicker} title={t.demo.title} lead={t.demo.lead} />
-      <WhatsAppDemo t={t.demo} start={lang === 'te' ? 'te' : 'en'} />
-    </div>
-  </section>
+  <IxAutomate t={t.automate} />
+  <IxInside t={t.inside} />
+  <IxEvening t={t.evening} demo={t.demo} lang={lang} />
 
   <section class="section" id="qubirex" aria-labelledby="qbx-h">
     <div class="container teaser">

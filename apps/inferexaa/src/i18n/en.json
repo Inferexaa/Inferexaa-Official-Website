@@ -77,30 +77,81 @@
     "kicker": "What we automate",
     "title": "Three jobs your team repeats every day",
     "lead": "We start with the work that eats the most hours and loses the most enquiries.",
-    "labels": {
-      "problem": "The problem",
-      "does": "What the automation does",
-      "get": "What you get"
-    },
     "cards": [
       {
         "title": "WhatsApp admission enquiries",
-        "problem": "Parents and students message at night and on Sundays, and wait hours for a reply.",
-        "does": "Answers in seconds, in Telugu or English: fees, batches, timings, documents. Books a visit or a demo class.",
-        "get": "No enquiry left waiting, and a list of who to call first."
+        "line": "Every enquiry answered, even at night and on Sundays.",
+        "bullets": [
+          "Parents wait hours for a reply",
+          "Answers fees, batches and timings in seconds",
+          "A list of who to call first"
+        ],
+        "preview": {
+          "head": "Parent · 21:42",
+          "msgs": [
+            {
+              "dir": "in",
+              "text": "Is the B.Tech CSE batch still open?"
+            },
+            {
+              "dir": "out",
+              "text": "Yes! Seats are open for the 2026 batch. Shall I book a campus visit this Saturday?"
+            }
+          ]
+        }
       },
       {
         "title": "Student and parent updates",
-        "problem": "Fee reminders, attendance alerts and exam notices are sent by hand, late or not at all.",
-        "does": "Sends the right message to the right parent on time, and answers their follow-up questions.",
-        "get": "Fewer missed payments and fewer phone calls to the office."
+        "line": "The right reminder reaches the right parent, on time.",
+        "bullets": [
+          "Reminders go out late or not at all",
+          "Sends fee, attendance and exam messages on time",
+          "Fewer missed payments and office calls"
+        ],
+        "preview": {
+          "head": "Fee reminder · to parent",
+          "msgs": [
+            {
+              "dir": "out",
+              "text": "Hello! A gentle reminder: the second-term fee for Ravi is due on 10 Jan. Reply PAY for the payment link."
+            },
+            {
+              "dir": "in",
+              "text": "Thank you, will pay tomorrow."
+            }
+          ]
+        }
       },
       {
         "title": "Sales follow-up for B2B teams",
-        "problem": "Leads go cold because nobody follows up on day 2, day 5 and day 10.",
-        "does": "Follows up on schedule, qualifies the lead and hands warm ones to your team.",
-        "get": "Every lead gets a follow-up, and your team sees who is ready."
+        "line": "Every lead followed up on day 2, day 5 and day 10.",
+        "bullets": [
+          "Leads go cold without follow-up",
+          "Follows up on schedule and qualifies the lead",
+          "Your team sees who is ready to talk"
+        ],
+        "preview": {
+          "head": "Lead follow-up · day 5",
+          "msgs": [
+            {
+              "dir": "out",
+              "text": "Hi Anjali, following up on the staff training plan. Would a 15-minute call on Thursday work?"
+            },
+            {
+              "dir": "in",
+              "text": "Thursday 4 PM is good."
+            }
+          ]
+        }
       }
+    ],
+    "example": "Example",
+    "show": "See an example",
+    "hide": "Hide example",
+    "tags": [
+      "Problem",
+      "What it does",
+      "What you get"
     ]
   },
   "demo": {
@@ -224,5 +275,214 @@
     "company": "Company",
     "privacy": "Privacy",
     "terms": "Terms"
+  },
+  "inside": {
+    "kicker": "How it works inside",
+    "title": "Six parts work together on every message.",
+    "lead": "Each message goes through the same six steps. You see the result as one clear reply to the parent and one clear summary for you.",
+    "talks": "Works with",
+    "tiles": [
+      {
+        "label": "BRAIN 01 · UNDERSTANDS",
+        "t": "Understands",
+        "s": "Works out what the parent or student is asking.",
+        "links": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "label": "BRAIN 02 · REPLIES",
+        "t": "Replies",
+        "s": "Writes the answer in Telugu, Hindi or English.",
+        "links": [
+          0,
+          3,
+          4
+        ]
+      },
+      {
+        "label": "BRAIN 03 · REMEMBERS",
+        "t": "Remembers",
+        "s": "Keeps track of earlier messages from the same person.",
+        "links": [
+          0,
+          1,
+          5
+        ]
+      },
+      {
+        "label": "BRAIN 04 · KNOWS YOUR INSTITUTE",
+        "t": "Knows your institute",
+        "s": "Uses your own courses, fees and timings.",
+        "links": [
+          0,
+          1,
+          4
+        ]
+      },
+      {
+        "label": "BRAIN 05 · CHECKS",
+        "t": "Checks",
+        "s": "Stops wrong or risky answers and hands them to a person.",
+        "links": [
+          1,
+          5
+        ]
+      },
+      {
+        "label": "BRAIN 06 · REPORTS",
+        "t": "Reports",
+        "s": "Builds the owner's daily and weekly summary.",
+        "links": [
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  "evening": {
+    "kicker": "Watch one evening",
+    "title": "Watch one evening at an institute",
+    "lead": "Press run and follow four moments from one evening. Each part lights up as it does its job. This is a scripted example, not live data.",
+    "run": "Run one evening",
+    "reset": "Reset",
+    "again": "Run again",
+    "sim": "Simulation",
+    "trace": "// TRACE · ONE EVENING",
+    "hint": "Press \"Run one evening\" to start.",
+    "done": "End of the example evening.",
+    "tabs": {
+      "trace": "Trace view",
+      "chat": "Chat view"
+    },
+    "langLabel": "Reply language",
+    "lang": {
+      "te": "తెలుగు",
+      "en": "English"
+    },
+    "pills": [
+      "Understands",
+      "Replies",
+      "Remembers",
+      "Knows your institute",
+      "Checks",
+      "Reports"
+    ],
+    "events": [
+      {
+        "time": "21:42",
+        "who": "parent",
+        "q": {
+          "en": "What are the fees for B.Tech CSE?",
+          "te": "B.Tech CSE ఫీజు ఎంత?"
+        },
+        "steps": [
+          {
+            "p": 0,
+            "text": "fee question · B.Tech CSE"
+          },
+          {
+            "p": 3,
+            "text": "uses your fee list · instalments allowed"
+          },
+          {
+            "p": 1,
+            "text": {
+              "en": "\"Hello! I can share the full fee details on a short call. Instalments are possible. Shall I book a call at 6 PM today?\"",
+              "te": "\"నమస్కారం! పూర్తి ఫీజు వివరాలు చిన్న కాల్‌లో చెబుతాం. వాయిదాలలో కట్టవచ్చు. ఈరోజు సాయంత్రం 6 గంటలకు కాల్ బుక్ చేయమంటారా?\""
+            }
+          },
+          {
+            "p": 4,
+            "text": "ok · no discount promised"
+          },
+          {
+            "p": 2,
+            "text": "parent saved · interested in CSE"
+          }
+        ]
+      },
+      {
+        "time": "22:10",
+        "who": "student",
+        "q": {
+          "en": "Is there a demo class this week?",
+          "te": "ఈ వారం డెమో క్లాస్ ఉందా?"
+        },
+        "steps": [
+          {
+            "p": 0,
+            "text": "demo class question"
+          },
+          {
+            "p": 3,
+            "text": "next demo: Sat 11:00"
+          },
+          {
+            "p": 1,
+            "text": {
+              "en": "\"Yes! Saturday at 11 AM. Shall I book a seat for you?\"",
+              "te": "\"ఉంది! శనివారం ఉదయం 11 గంటలకు. మీకు సీటు బుక్ చేయమంటారా?\""
+            }
+          },
+          {
+            "p": 2,
+            "text": "seat booked · Sat 11:00"
+          }
+        ]
+      },
+      {
+        "time": "22:35",
+        "who": "parent",
+        "q": {
+          "en": "Do you guarantee a job after the course?",
+          "te": "కోర్సు తర్వాత ఉద్యోగం గ్యారంటీ ఇస్తారా?"
+        },
+        "steps": [
+          {
+            "p": 0,
+            "text": "placement promise question"
+          },
+          {
+            "p": 4,
+            "text": "needs a person · only staff answer placement questions",
+            "flag": true
+          },
+          {
+            "p": 1,
+            "text": {
+              "en": "\"Good question. Our counsellor will call you tomorrow morning to explain placements.\"",
+              "te": "\"మంచి ప్రశ్న. ప్లేస్‌మెంట్ల గురించి మా కౌన్సెలర్ రేపు ఉదయం మీకు కాల్ చేసి వివరిస్తారు.\""
+            }
+          },
+          {
+            "p": 2,
+            "text": "call-back added for 10:00"
+          }
+        ]
+      },
+      {
+        "time": "next day 21:00",
+        "who": "owner",
+        "q": {
+          "en": "Owner's summary",
+          "te": "యజమాని సారాంశం"
+        },
+        "steps": [
+          {
+            "p": 5,
+            "text": "3 enquiries · 1 demo booked · 1 call-back needed"
+          },
+          {
+            "p": 5,
+            "text": "sent to owner on WhatsApp"
+          }
+        ]
+      }
+    ],
+    "nowLabel": "Now",
+    "moments": "Four moments: a fee question at 21:42, a demo-class question at 22:10, a question only a person should answer at 22:35, and the owner's summary the next evening."
   }
 }

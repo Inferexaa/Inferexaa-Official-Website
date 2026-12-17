@@ -1,0 +1,67 @@
+---
+// "How it works inside": the old six-brains grid (.arch-card), in plain words.
+// Each tile says which parts it works with; hovering or focusing a tile lights
+// up those tiles and the links to them. Without JS the text still says it.
+import IxHeading from './IxHeading.astro';
+interface Props { t: any }
+const { t } = Astro.props;
+const tiles = t.tiles;
+---
+<section class="section surface ix-inside" id="inside" aria-labelledby="inside-h">
+  <div class="container">
+    <IxHeading id="inside-h" kicker={t.kicker} title={t.title} lead={t.lead} />
+    <ol class="arch" data-arch>
+      {tiles.map((x: any, i: number) => (
+        <li class="arch-card reveal" tabindex="0" data-tile={i} data-links={x.links.join(',')}>
+          <b class="lbl">{x.label}</b>
+          <h3>{x.t}</h3>
+          <p>{x.s}</p>
+          <p class="with"><span>{t.talks}:</span> {x.links.map((j: number) => tiles[j].t).join(' · ')}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .surface { background: var(--s1); border-block: 1px solid var(--line); }
+  .arch { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .09); border-radius: 18px; overflow: hidden; }
+  .arch-card { position: relative; display: grid; align-content: start; gap: .55rem; min-height: 210px; padding: 1.6rem; background: var(--s2); outline: none; transition: background 300ms var(--ease); }
+  .arch-card::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--primary), transparent); opacity: 0; transition: opacity 300ms var(--ease); }
+  .arch-card:hover, .arch-card:focus-visible { background: var(--s3); }
+  .arch-card:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+  .lbl { display: inline-flex; align-items: center; gap: .5rem; color: var(--primary); font: 600 .7rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .07em; }
+  .lbl::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); transition: box-shadow 300ms var(--ease); }
+  h3 { font-size: 1.2rem; }
+  p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+  .with { margin-top: auto; padding-top: .7rem; border-top: 1px dashed rgba(255, 255, 255, .1); font-size: .82rem; color: rgba(236, 229, 221, .6); }
+  .with span { color: var(--text); font-weight: 600; }
+
+  /* The hovered tile, and the tiles it works with. */
+  .arch.has-hot .arch-card { background: var(--s2); }
+  .arch .arch-card.hot { background: var(--s3); }
+  .arch .arch-card.hot::after, .arch .arch-card.linked::after { opacity: 1; }
+  .arch .arch-card.linked { background: rgba(var(--gold-rgb), .06); }
+  .arch .arch-card.hot .lbl::before, .arch .arch-card.linked .lbl::before { box-shadow: 0 0 0 4px rgba(var(--gold-rgb), .2), 0 0 12px rgba(var(--gold-rgb), .8); }
+  .arch.has-hot .arch-card:not(.hot):not(.linked) { opacity: .55; }
+  .arch-card { transition: background 300ms var(--ease), opacity 300ms var(--ease); }
+
+  @media (max-width: 980px) { .arch { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .arch { grid-template-columns: 1fr; } .arch-card { min-height: 0; } }
+</style>
+
+<script>
+  const arch = document.querySelector<HTMLElement>('[data-arch]');
+  if (arch) {
+    const tiles = [...arch.querySelectorAll<HTMLElement>('[data-tile]')];
+    const light = (el: HTMLElement | null) => {
+      const links = el ? el.dataset.links!.split(',').map(Number) : [];
+      arch.classList.toggle('has-hot', !!el);
+      tiles.forEach((x, i) => { x.classList.toggle('hot', x === el); x.classList.toggle('linked', links.includes(i)); });
+    };
+    tiles.forEach(x => {
+      x.addEventListener('mouseenter', () => light(x)); x.addEventListener('focus', () => light(x));
+      x.addEventListener('mouseleave', () => light(null)); x.addEventListener('blur', () => light(null));
+    });
+  }
+</script>
