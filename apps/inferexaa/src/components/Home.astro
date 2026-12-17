@@ -2,13 +2,13 @@
 // The whole Inferexaa home page for one language. index.astro (en) and, in
 // stage 5, te/ and hi/ render this with their own strings.
 import Base from '@inferexaa/brand/layouts/Base.astro';
-import Header from '@inferexaa/brand/components/Header.astro';
+import IxHeader from './IxHeader.astro';
 import Footer from '@inferexaa/brand/components/Footer.astro';
 import SectionHeading from '@inferexaa/brand/components/SectionHeading.astro';
 import WhatsAppButton from '@inferexaa/brand/components/WhatsAppButton.astro';
 import ContactForm from '@inferexaa/brand/components/ContactForm.astro';
 import { COMPANY, FOUNDERS } from '@inferexaa/brand/company.js';
-import FlowHero from './FlowHero.astro';
+import IxHero from './IxHero.astro';
 import WhatsAppDemo from './WhatsAppDemo.astro';
 interface Props { t: any; lang?: 'en' | 'te' | 'hi' }
 const { t, lang = 'en' } = Astro.props;
@@ -22,9 +22,9 @@ const orgSchema = { '@context': 'https://schema.org', '@type': 'Organization', n
 ---
 <Base brand="inferexaa" lang={lang} title={t.meta.title} description={t.meta.description} canonical={`${COMPANY.inferexaaUrl}${path}`} alternates={{ en: `${COMPANY.inferexaaUrl}/`, te: `${COMPANY.inferexaaUrl}/te/`, hi: `${COMPANY.inferexaaUrl}/hi/` }} ogImage={`${COMPANY.inferexaaUrl}/og-inferexaa.png`}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
-  <Header slot="header" brand="inferexaa" lang={lang} home={path} links={[{ href: '#what', label: t.nav.what }, { href: '#how', label: t.nav.how }, { href: '#qubirex', label: t.nav.qubirex }, { href: '#contact', label: t.nav.contact }]} />
+  <IxHeader slot="header" t={t} lang={lang} home={path} />
 
-  <FlowHero t={t.hero} />
+  <IxHero t={t.hero} />
 
   <section class="section" id="what" aria-labelledby="what-h">
     <div class="container">
@@ -45,7 +45,7 @@ const orgSchema = { '@context': 'https://schema.org', '@type': 'Organization', n
     </div>
   </section>
 
-  <section class="section band" id="try" aria-labelledby="try-h">
+  <section class="section band" id="evening" aria-labelledby="try-h">
     <div class="container">
       <SectionHeading id="try-h" kicker={t.demo.kicker} title={t.demo.title} lead={t.demo.lead} />
       <WhatsAppDemo t={t.demo} start={lang === 'te' ? 'te' : 'en'} />

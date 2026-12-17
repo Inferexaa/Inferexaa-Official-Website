@@ -5,16 +5,20 @@
   },
   "nav": {
     "what": "What we automate",
-    "how": "How we work",
+    "how": "How it works",
+    "demo": "Demo",
+    "about": "About",
+    "contact": "Contact",
     "qubirex": "Qubirex",
-    "contact": "Contact"
+    "book": "Book a call",
+    "menu": "Menu"
   },
   "hero": {
     "kicker": "AI automation for education",
     "title": "AI that does the routine work for colleges and training institutes.",
     "lead": "We set up assistants that answer enquiries, update students and parents, and follow up on leads, in Telugu or English, so your team can focus on teaching.",
     "cta": "Book a 20-minute call",
-    "cta2": "See Qubirex",
+    "cta2": "Watch one evening",
     "steps": [
       {
         "t": "Missed call",
@@ -33,7 +37,41 @@
         "s": "Today: who asked, who booked, who to call"
       }
     ],
-    "caption": "Example of one evening, as it would run for an institute."
+    "caption": "Example of one evening, as it would run for an institute.",
+    "badge": "AI automation · Hyderabad",
+    "titleA": "AI that does the routine work for",
+    "titleB": "colleges and institutes.",
+    "chips": [
+      "Replies in Telugu or English",
+      "Works on WhatsApp",
+      "Weekly summary for the owner"
+    ],
+    "panel": {
+      "label": "// INFEREXAA · ONE EVENING AT AN INSTITUTE",
+      "example": "Example",
+      "aria": "Example: one evening at an institute, step by step",
+      "steps": [
+        {
+          "t": "Listen",
+          "s": "Catches calls and messages"
+        },
+        {
+          "t": "Reply",
+          "s": "Answers in the parent's language"
+        },
+        {
+          "t": "Report",
+          "s": "Tells the owner what happened"
+        }
+      ],
+      "log": [
+        "21:42 missed call · parent · B.Tech CSE enquiry",
+        "21:42 whatsapp reply sent · telugu",
+        "21:44 demo booked · Sat 11:00",
+        "21:00 owner summary queued"
+      ]
+    },
+    "titleC": ""
   },
   "automate": {
     "kicker": "What we automate",
