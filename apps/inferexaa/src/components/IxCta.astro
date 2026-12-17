@@ -6,7 +6,7 @@ const { t } = Astro.props;
 ---
 <section class="cta" aria-labelledby="cta-h">
   <div class="container inner">
-    <h2 id="cta-h">{t.titleA} <em>{t.titleB}</em></h2>
+    <h2 id="cta-h">{t.titleA && `${t.titleA} `}<em>{t.titleB}</em>{t.titleC}</h2>
     <p>{t.line}</p>
     <a class="btn btn-primary big" href="#contact">{t.button}</a>
   </div>
