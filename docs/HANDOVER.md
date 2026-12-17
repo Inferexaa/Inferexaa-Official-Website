@@ -5,7 +5,7 @@ Two static sites in one repository (Astro, npm workspaces):
 | Site | Folder | Domain | Vercel project |
 |---|---|---|---|
 | Inferexaa (company) | `apps/inferexaa` | inferexaa.com | `inferexaa-official-website` (root of repo, see `vercel.json`) |
-| Qubirex (product) | `apps/qubirex` | qubriex.com (note spelling) | separate project, root directory `apps/qubirex` |
+| Qubirex (product) | `apps/qubirex` | qubriex.com (note spelling) | `qubirex-website` (root directory `apps/qubirex`) |
 
 Shared design system, components, legal pages and server code live in `packages/brand`.
 Each site has English (`/`), Telugu (`/te/`) and Hindi (`/hi/`) home pages, plus
@@ -95,3 +95,19 @@ decorative words, size-matched Arial fallbacks; sizes `--fs-hero` clamp(2.4–4.
 (`--space-1` … `--space-24`); radius 8 / 14 / 22 / pill; motion 200–400 ms,
 `cubic-bezier(.2,.7,.2,1)`; every animation has a reduced-motion end state.
 All text pairs meet WCAG AA (lowest 5.5:1).
+
+## Lighthouse (mobile, local build served with compression), 17 December 2026
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| Inferexaa `/` | 98 | 100 | 100 | 100 | 2.0 s | 0.03 |
+| Inferexaa `/te/` | 98 | 100 | 100 | 100 | 2.3 s | 0.01 |
+| Inferexaa `/hi/` | 90 | 100 | 100 | 100 | 3.0 s | 0.12* |
+| Qubirex `/` | 97 | 100 | 100 | 100 | 2.2 s | 0.00 |
+| Qubirex `/te/` | 97 | 100 | 100 | 100 | 2.6 s | 0.00 |
+| Qubirex `/hi/` | 92 | 100 | 100 | 100 | 3.2 s | 0.00 |
+
+\* The test machine has no Indian system fonts, so its Hindi fallback is much wider
+than a phone's; the shift happens when Anek replaces it. To re-check on a real
+Android phone (Noto Sans Devanagari) before launch. Hindi pages are the
+heaviest (two ~90 KB Devanagari font files).
