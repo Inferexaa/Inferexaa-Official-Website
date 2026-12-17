@@ -1,6 +1,7 @@
 {
   "name": "inferexaa-sites",
   "private": true,
+  "type": "module",
   "workspaces": [
     "apps/*",
     "packages/*"
