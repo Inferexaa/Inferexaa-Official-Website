@@ -5,16 +5,20 @@
   },
   "nav": {
     "what": "What we automate",
-    "how": "How we work",
+    "how": "How it works",
+    "demo": "Demo",
+    "about": "About",
+    "contact": "Contact",
     "qubirex": "Qubirex",
-    "contact": "Contact"
+    "book": "Book a call",
+    "menu": "Menu"
   },
   "hero": {
     "kicker": "AI automation for education",
     "title": "AI that does the routine work for colleges and training institutes.",
     "lead": "We set up assistants that answer enquiries, update students and parents, and follow up on leads, in Telugu or English, so your team can focus on teaching.",
     "cta": "Book a 20-minute call",
-    "cta2": "See Qubirex",
+    "cta2": "Watch one evening",
     "steps": [
       {
         "t": "Missed call",
@@ -33,36 +37,121 @@
         "s": "Today: who asked, who booked, who to call"
       }
     ],
-    "caption": "Example of one evening, as it would run for an institute."
+    "caption": "Example of one evening, as it would run for an institute.",
+    "badge": "AI automation · Hyderabad",
+    "titleA": "AI that does the routine work for",
+    "titleB": "colleges and institutes.",
+    "chips": [
+      "Replies in Telugu or English",
+      "Works on WhatsApp",
+      "Weekly summary for the owner"
+    ],
+    "panel": {
+      "label": "// INFEREXAA · ONE EVENING AT AN INSTITUTE",
+      "example": "Example",
+      "aria": "Example: one evening at an institute, step by step",
+      "steps": [
+        {
+          "t": "Listen",
+          "s": "Catches calls and messages"
+        },
+        {
+          "t": "Reply",
+          "s": "Answers in the parent's language"
+        },
+        {
+          "t": "Report",
+          "s": "Tells the owner what happened"
+        }
+      ],
+      "log": [
+        "21:42 missed call · parent · B.Tech CSE enquiry",
+        "21:42 whatsapp reply sent · telugu",
+        "21:44 demo booked · Sat 11:00",
+        "21:00 owner summary queued"
+      ]
+    },
+    "titleC": ""
   },
   "automate": {
     "kicker": "What we automate",
     "title": "Three jobs your team repeats every day",
     "lead": "We start with the work that eats the most hours and loses the most enquiries.",
-    "labels": {
-      "problem": "The problem",
-      "does": "What the automation does",
-      "get": "What you get"
-    },
     "cards": [
       {
         "title": "WhatsApp admission enquiries",
-        "problem": "Parents and students message at night and on Sundays, and wait hours for a reply.",
-        "does": "Answers in seconds, in Telugu or English: fees, batches, timings, documents. Books a visit or a demo class.",
-        "get": "No enquiry left waiting, and a list of who to call first."
+        "line": "Every enquiry answered, even at night and on Sundays.",
+        "bullets": [
+          "Parents wait hours for a reply",
+          "Answers fees, batches and timings in seconds",
+          "A list of who to call first"
+        ],
+        "preview": {
+          "head": "Parent · 21:42",
+          "msgs": [
+            {
+              "dir": "in",
+              "text": "Is the B.Tech CSE batch still open?"
+            },
+            {
+              "dir": "out",
+              "text": "Yes! Seats are open for the 2026 batch. Shall I book a campus visit this Saturday?"
+            }
+          ]
+        }
       },
       {
         "title": "Student and parent updates",
-        "problem": "Fee reminders, attendance alerts and exam notices are sent by hand, late or not at all.",
-        "does": "Sends the right message to the right parent on time, and answers their follow-up questions.",
-        "get": "Fewer missed payments and fewer phone calls to the office."
+        "line": "The right reminder reaches the right parent, on time.",
+        "bullets": [
+          "Reminders go out late or not at all",
+          "Sends fee, attendance and exam messages on time",
+          "Fewer missed payments and office calls"
+        ],
+        "preview": {
+          "head": "Fee reminder · to parent",
+          "msgs": [
+            {
+              "dir": "out",
+              "text": "Hello! A gentle reminder: the second-term fee for Ravi is due on 10 Jan. Reply PAY for the payment link."
+            },
+            {
+              "dir": "in",
+              "text": "Thank you, will pay tomorrow."
+            }
+          ]
+        }
       },
       {
         "title": "Sales follow-up for B2B teams",
-        "problem": "Leads go cold because nobody follows up on day 2, day 5 and day 10.",
-        "does": "Follows up on schedule, qualifies the lead and hands warm ones to your team.",
-        "get": "Every lead gets a follow-up, and your team sees who is ready."
+        "line": "Every lead followed up on day 2, day 5 and day 10.",
+        "bullets": [
+          "Leads go cold without follow-up",
+          "Follows up on schedule and qualifies the lead",
+          "Your team sees who is ready to talk"
+        ],
+        "preview": {
+          "head": "Lead follow-up · day 5",
+          "msgs": [
+            {
+              "dir": "out",
+              "text": "Hi Anjali, following up on the staff training plan. Would a 15-minute call on Thursday work?"
+            },
+            {
+              "dir": "in",
+              "text": "Thursday 4 PM is good."
+            }
+          ]
+        }
       }
+    ],
+    "example": "Example",
+    "show": "See an example",
+    "hide": "Hide example",
+    "tags": [
+      "Problem",
+      "What it does",
+      "What you get"
     ]
   },
   "demo": {
@@ -149,18 +238,71 @@
   "who": {
     "kicker": "Who we serve",
     "title": "Built for institutes first",
-    "items": [
-      "Colleges",
-      "Coaching centres",
-      "Training institutes",
-      "Clinics",
-      "Sales teams"
+    "lead": "We start with the problem in front of you: enquiries, reminders and follow-ups.",
+    "cards": [
+      {
+        "t": "Colleges",
+        "s": "For principals and admissions teams.",
+        "bullets": [
+          "Answer admission enquiries, even after hours",
+          "Send updates to parents on time",
+          "Remind students about placement drives"
+        ]
+      },
+      {
+        "t": "Coaching centres and training institutes",
+        "s": "For owners and counsellors.",
+        "bullets": [
+          "Book demo classes from WhatsApp",
+          "Send fee reminders automatically",
+          "Share batch updates with students"
+        ]
+      },
+      {
+        "t": "Businesses",
+        "s": "For clinics and sales teams.",
+        "bullets": [
+          "Send appointment reminders",
+          "Follow up on every lead",
+          "See who is ready to talk"
+        ]
+      }
     ]
   },
   "about": {
-    "kicker": "About",
-    "title": "A small team in Hyderabad",
-    "lead": "Inferexaa Private Limited was incorporated in August 2026 in Hyderabad. We build AI automations for education businesses first, and Qubirex, our product for students, colleges and employers."
+    "kicker": "About Inferexaa",
+    "title": "Incorporated in Hyderabad. Built for Indian institutes.",
+    "lead": "Inferexaa Private Limited was incorporated in August 2026 in Hyderabad. We build AI automations for education businesses first, and Qubirex, our product for students, colleges and employers.",
+    "foundersLabel": "Founders",
+    "facts": {
+      "label": "// INFEREXAA PRIVATE LIMITED",
+      "title": "Company facts",
+      "rows": [
+        {
+          "k": "Company",
+          "v": "Inferexaa Private Limited"
+        },
+        {
+          "k": "Founded",
+          "v": "August 2026"
+        },
+        {
+          "k": "Based in",
+          "v": "Hyderabad, Telangana"
+        },
+        {
+          "k": "Languages",
+          "v": "",
+          "langs": true
+        },
+        {
+          "k": "Contact",
+          "v": "hello@inferexaa.com",
+          "mail": true
+        }
+      ],
+      "native": "native"
+    }
   },
   "contact": {
     "kicker": "Contact",
@@ -179,12 +321,278 @@
     "whatsapp": "WhatsApp us",
     "call": "Call",
     "privacy": "We use your details only to reply to you.",
-    "need": "Please add your name, a message, and a phone number or email."
+    "need": "Please add your name, a message, and a phone number or email.",
+    "facts": [
+      {
+        "k": "Company",
+        "v": "Inferexaa Private Limited"
+      },
+      {
+        "k": "Location",
+        "v": "Hyderabad, Telangana, India"
+      },
+      {
+        "k": "Email",
+        "v": "hello@inferexaa.com",
+        "href": "mailto:hello@inferexaa.com"
+      },
+      {
+        "k": "Phone",
+        "v": "+91 99639 99836",
+        "href": "tel:+919963999836"
+      }
+    ]
   },
   "footer": {
     "note": "AI that does the routine work for colleges and training institutes.",
+    "services": "What we automate",
     "company": "Company",
+    "legal": "Legal",
     "privacy": "Privacy",
-    "terms": "Terms"
+    "terms": "Terms",
+    "place": "Hyderabad, Telangana"
+  },
+  "inside": {
+    "kicker": "How it works inside",
+    "title": "Six parts work together on every message.",
+    "lead": "Each message goes through the same six steps. You see the result as one clear reply to the parent and one clear summary for you.",
+    "talks": "Works with",
+    "tiles": [
+      {
+        "label": "BRAIN 01 · UNDERSTANDS",
+        "t": "Understands",
+        "s": "Works out what the parent or student is asking.",
+        "links": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "label": "BRAIN 02 · REPLIES",
+        "t": "Replies",
+        "s": "Writes the answer in Telugu, Hindi or English.",
+        "links": [
+          0,
+          3,
+          4
+        ]
+      },
+      {
+        "label": "BRAIN 03 · REMEMBERS",
+        "t": "Remembers",
+        "s": "Keeps track of earlier messages from the same person.",
+        "links": [
+          0,
+          1,
+          5
+        ]
+      },
+      {
+        "label": "BRAIN 04 · KNOWS YOUR INSTITUTE",
+        "t": "Knows your institute",
+        "s": "Uses your own courses, fees and timings.",
+        "links": [
+          0,
+          1,
+          4
+        ]
+      },
+      {
+        "label": "BRAIN 05 · CHECKS",
+        "t": "Checks",
+        "s": "Stops wrong or risky answers and hands them to a person.",
+        "links": [
+          1,
+          5
+        ]
+      },
+      {
+        "label": "BRAIN 06 · REPORTS",
+        "t": "Reports",
+        "s": "Builds the owner's daily and weekly summary.",
+        "links": [
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  "evening": {
+    "kicker": "Watch one evening",
+    "title": "Watch one evening at an institute",
+    "lead": "Press run and follow four moments from one evening. Each part lights up as it does its job. This is a scripted example, not live data.",
+    "run": "Run one evening",
+    "reset": "Reset",
+    "again": "Run again",
+    "sim": "Simulation",
+    "trace": "// TRACE · ONE EVENING",
+    "hint": "Press \"Run one evening\" to start.",
+    "done": "End of the example evening.",
+    "tabs": {
+      "trace": "Trace view",
+      "chat": "Chat view"
+    },
+    "langLabel": "Reply language",
+    "lang": {
+      "te": "తెలుగు",
+      "en": "English"
+    },
+    "pills": [
+      "Understands",
+      "Replies",
+      "Remembers",
+      "Knows your institute",
+      "Checks",
+      "Reports"
+    ],
+    "events": [
+      {
+        "time": "21:42",
+        "who": "parent",
+        "q": {
+          "en": "What are the fees for B.Tech CSE?",
+          "te": "B.Tech CSE ఫీజు ఎంత?"
+        },
+        "steps": [
+          {
+            "p": 0,
+            "text": "fee question · B.Tech CSE"
+          },
+          {
+            "p": 3,
+            "text": "uses your fee list · instalments allowed"
+          },
+          {
+            "p": 1,
+            "text": {
+              "en": "\"Hello! I can share the full fee details on a short call. Instalments are possible. Shall I book a call at 6 PM today?\"",
+              "te": "\"నమస్కారం! పూర్తి ఫీజు వివరాలు చిన్న కాల్‌లో చెబుతాం. వాయిదాలలో కట్టవచ్చు. ఈరోజు సాయంత్రం 6 గంటలకు కాల్ బుక్ చేయమంటారా?\""
+            }
+          },
+          {
+            "p": 4,
+            "text": "ok · no discount promised"
+          },
+          {
+            "p": 2,
+            "text": "parent saved · interested in CSE"
+          }
+        ]
+      },
+      {
+        "time": "22:10",
+        "who": "student",
+        "q": {
+          "en": "Is there a demo class this week?",
+          "te": "ఈ వారం డెమో క్లాస్ ఉందా?"
+        },
+        "steps": [
+          {
+            "p": 0,
+            "text": "demo class question"
+          },
+          {
+            "p": 3,
+            "text": "next demo: Sat 11:00"
+          },
+          {
+            "p": 1,
+            "text": {
+              "en": "\"Yes! Saturday at 11 AM. Shall I book a seat for you?\"",
+              "te": "\"ఉంది! శనివారం ఉదయం 11 గంటలకు. మీకు సీటు బుక్ చేయమంటారా?\""
+            }
+          },
+          {
+            "p": 2,
+            "text": "seat booked · Sat 11:00"
+          }
+        ]
+      },
+      {
+        "time": "22:35",
+        "who": "parent",
+        "q": {
+          "en": "Do you guarantee a job after the course?",
+          "te": "కోర్సు తర్వాత ఉద్యోగం గ్యారంటీ ఇస్తారా?"
+        },
+        "steps": [
+          {
+            "p": 0,
+            "text": "placement promise question"
+          },
+          {
+            "p": 4,
+            "text": "needs a person · only staff answer placement questions",
+            "flag": true
+          },
+          {
+            "p": 1,
+            "text": {
+              "en": "\"Good question. Our counsellor will call you tomorrow morning to explain placements.\"",
+              "te": "\"మంచి ప్రశ్న. ప్లేస్‌మెంట్ల గురించి మా కౌన్సెలర్ రేపు ఉదయం మీకు కాల్ చేసి వివరిస్తారు.\""
+            }
+          },
+          {
+            "p": 2,
+            "text": "call-back added for 10:00"
+          }
+        ]
+      },
+      {
+        "time": "next day 21:00",
+        "who": "owner",
+        "q": {
+          "en": "Owner's summary",
+          "te": "యజమాని సారాంశం"
+        },
+        "steps": [
+          {
+            "p": 5,
+            "text": "3 enquiries · 1 demo booked · 1 call-back needed"
+          },
+          {
+            "p": 5,
+            "text": "sent to owner on WhatsApp"
+          }
+        ]
+      }
+    ],
+    "nowLabel": "Now",
+    "moments": "Four moments: a fee question at 21:42, a demo-class question at 22:10, a question only a person should answer at 22:35, and the owner's summary the next evening."
+  },
+  "flywheel": {
+    "kicker": "It gets better every week",
+    "title": "The longer it runs, the better it fits your institute.",
+    "lead": "Every week it learns a little more about your courses, your parents and your busy hours. These are the stages we work towards with every institute. They are goals, not results.",
+    "caption": "How it improves over time",
+    "core": {
+      "small": "gets better",
+      "big": "every week"
+    },
+    "nodes": [
+      {
+        "tag": "Week 1",
+        "t": "Answers your common questions",
+        "s": "Fees, batches, timings and documents, in your own words."
+      },
+      {
+        "tag": "Month 1",
+        "t": "Learns your busy hours and common doubts",
+        "s": "It sees when enquiries come in and which questions repeat."
+      },
+      {
+        "tag": "Month 3",
+        "t": "Spots which enquiries turn into admissions",
+        "s": "It helps your team call the right people first."
+      }
+    ]
+  },
+  "cta": {
+    "titleA": "Ready to stop losing enquiries",
+    "titleB": "after 6 PM?",
+    "line": "Start with a free automation check. We'll show you what is worth automating first.",
+    "button": "Book a 20-minute call",
+    "titleC": ""
   }
 }

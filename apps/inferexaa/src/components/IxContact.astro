@@ -1,0 +1,45 @@
+---
+// Contact: the old two-column layout. Left: heading, facts list, WhatsApp and
+// call. Right: the working form (shared component) inside a glass card.
+import IxHeading from './IxHeading.astro';
+import WhatsAppButton from '@inferexaa/brand/components/WhatsAppButton.astro';
+import ContactForm from '@inferexaa/brand/components/ContactForm.astro';
+import { COMPANY } from '@inferexaa/brand/company.js';
+interface Props { t: any; lang: 'en' | 'te' | 'hi' }
+const { t, lang } = Astro.props;
+---
+<section class="section ix-contact" id="contact" aria-labelledby="contact-h">
+  <div class="container two">
+    <div>
+      <IxHeading id="contact-h" kicker={t.kicker} title={t.title} lead={t.lead} />
+      <dl class="facts">
+        {t.facts.map((f: any) => <div><dt>{f.k}</dt><dd>{f.href ? <a href={f.href}>{f.v}</a> : f.v}</dd></div>)}
+      </dl>
+      <div class="btn-row">
+        <WhatsAppButton label={t.whatsapp} message="Hello Inferexaa, I would like to know more." />
+        <a class="btn btn-secondary" href={COMPANY.phoneHref}>{t.call} {COMPANY.phone}</a>
+      </div>
+    </div>
+    <div class="glass">
+      <ContactForm t={t} site="inferexaa" lang={lang} />
+    </div>
+  </div>
+</section>
+<style>
+  .two { display: grid; grid-template-columns: 1fr .95fr; gap: clamp(2rem, 1rem + 4vw, 3.5rem); align-items: start; }
+  .facts { margin: 0 0 1.6rem; display: grid; border-top: 1px solid var(--line); }
+  .facts div { display: flex; justify-content: space-between; gap: 1rem; padding: .95rem 0; border-bottom: 1px solid var(--line); }
+  dt { color: var(--text); font-weight: 600; font-size: .92rem; }
+  dd { margin: 0; color: var(--muted); font-size: .92rem; text-align: right; }
+  dd a { color: var(--primary); }
+  .glass { position: relative; border-radius: 20px; padding: 2px; background: linear-gradient(160deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02)); box-shadow: 0 26px 70px rgba(0, 0, 0, .45); }
+  .glass :global(.cform) { border-radius: 18px; border: 0; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    background: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, .06), transparent 32%), linear-gradient(160deg, rgba(36, 32, 32, .92), rgba(22, 19, 18, .92)); }
+  .glass :global(.field > span) { font-weight: 700; font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; color: var(--text); }
+  :lang(te) .glass :global(.field > span), :lang(hi) .glass :global(.field > span) { text-transform: none; font-size: .88rem; }
+  .glass :global(.field input), .glass :global(.field textarea) { background: var(--s0); }
+  .glass :global(.field input:focus-visible), .glass :global(.field textarea:focus-visible) { outline: 0; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(var(--gold-rgb), .16); }
+  .glass :global(.actions .btn) { min-height: 50px; padding: 0 1.6rem; border-radius: 9px; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .facts div { flex-direction: column; gap: .2rem; } dd { text-align: left; } }
+</style>

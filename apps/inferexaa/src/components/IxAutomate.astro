@@ -1,0 +1,92 @@
+---
+// "What we automate": three glass cards (icon tile, coloured top line, title,
+// one line, three one-line bullets). Hovering, focusing or tapping "See an
+// example" slides a small chat preview over the lower part of the card; the
+// card keeps its height, so nothing moves. Previews are labelled "Example".
+import IxHeading from './IxHeading.astro';
+interface Props { t: any }
+const { t } = Astro.props;
+const ICONS = [
+  '<path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.1A8 8 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/>',
+  '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'
+];
+---
+<section class="section ix-what" id="what" aria-labelledby="what-h">
+  <div class="container">
+    <IxHeading id="what-h" kicker={t.kicker} title={t.title} lead={t.lead} />
+    <ul class="cards">
+      {t.cards.map((c: any, i: number) => (
+        <li class="acard reveal" data-acard>
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[i]} /></span>
+          <h3>{c.title}</h3>
+          <p class="line">{c.line}</p>
+          <ul class="bul">
+            {c.bullets.map((b: string, j: number) => <li><small>{t.tags[j]}</small>{b}</li>)}
+          </ul>
+          <button type="button" class="peek" aria-expanded="false" aria-controls={`pv-${i}`} data-peek data-show={t.show} data-hide={t.hide}>{t.show}</button>
+          <div class="pv" id={`pv-${i}`} role="group" aria-label={`${t.example}: ${c.title}`}>
+            <div class="pv-head"><span>{c.preview.head}</span><span class="ex">{t.example}</span></div>
+            {c.preview.msgs.map((m: any) => <p class:list={['msg', m.dir]}>{m.text}</p>)}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .acard { position: relative; overflow: hidden; display: grid; align-content: start; gap: .7rem; padding: 1.75rem 1.6rem 1.4rem; min-height: 360px; border-radius: 18px;
+    background: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, .06), transparent 34%), linear-gradient(160deg, rgba(36, 32, 32, .9), rgba(22, 19, 18, .9));
+    border: 1px solid rgba(255, 255, 255, .08); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+    transition: transform 300ms var(--ease), box-shadow 300ms var(--ease), border-color 300ms var(--ease); }
+  .acard::before { content: ""; position: absolute; top: 0; left: 1.6rem; right: 1.6rem; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(120deg, var(--primary), var(--accent) 55%, var(--crimson)); }
+  .acard:hover, .acard:focus-within { transform: translateY(-4px); border-color: rgba(var(--gold-rgb), .3); box-shadow: 0 20px 46px rgba(0, 0, 0, .4); }
+  .icon { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; background: rgba(var(--crimson-rgb), .3); color: var(--primary); }
+  .icon svg { width: 21px; height: 21px; }
+  h3 { font-size: 1.25rem; margin-top: .35rem; }
+  .line { color: var(--text); opacity: .86; }
+  .bul { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; gap: .6rem; }
+  .bul li { position: relative; padding-left: 1.2rem; color: var(--muted); font-size: .93rem; line-height: 1.45; }
+  .bul li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
+  .bul small { display: block; font: 700 .68rem/1.4 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+  :lang(te) .bul small, :lang(hi) .bul small { text-transform: none; font-size: .75rem; }
+  .peek { justify-self: start; margin-top: .4rem; min-height: 40px; padding: 0 .9rem; border-radius: 8px; border: 1px solid var(--line-strong); background: transparent; color: var(--text); font: 600 .85rem var(--font-body); cursor: pointer; }
+  .peek:hover { border-color: var(--accent); }
+
+  .pv { position: absolute; left: .75rem; right: .75rem; bottom: .75rem; display: grid; gap: .5rem; padding: .9rem; border-radius: 14px; background: rgba(15, 13, 12, .96); border: 1px solid rgba(var(--gold-rgb), .35); box-shadow: 0 -12px 40px rgba(0, 0, 0, .55);
+    opacity: 0; transform: translateY(16px); visibility: hidden; transition: opacity 300ms var(--ease), transform 300ms var(--ease), visibility 0s linear 300ms; }
+  .acard:hover .pv, .acard:focus-within .pv, .acard.open .pv { opacity: 1; transform: none; visibility: visible; transition: opacity 300ms var(--ease), transform 300ms var(--ease), visibility 0s; }
+  .acard:hover .peek, .acard.open .peek { visibility: hidden; }
+  .bul { transition: opacity 300ms var(--ease); }
+  .acard:hover .bul, .acard:focus-within .bul, .acard.open .bul { opacity: .12; }
+  .pv-head { display: flex; justify-content: space-between; gap: .5rem; font: 600 .72rem/1.3 ui-monospace, Menlo, monospace; color: var(--muted); }
+  .ex { color: var(--primary); }
+  .ex::before { content: "● "; }
+  .msg { margin: 0; max-width: 88%; padding: .55rem .75rem; border-radius: 12px; font-size: .86rem; line-height: 1.45; }
+  .msg.in { justify-self: start; background: #242020; color: var(--text); border-bottom-left-radius: 4px; }
+  .msg.out { justify-self: end; background: #1f4d3a; color: #eef7f1; border-bottom-right-radius: 4px; }
+
+  @media (max-width: 980px) { .cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 680px) { .cards { grid-template-columns: 1fr; } .acard { min-height: 0; } }
+  /* Phones: the example opens below the bullets instead of over them. */
+  @media (max-width: 680px) {
+    .pv { position: static; margin-top: .3rem; display: none; opacity: 1; transform: none; visibility: visible; }
+    .acard.open .pv { display: grid; }
+    .acard:hover .pv { display: none; } .acard.open:hover .pv { display: grid; }
+    .acard:focus-within .pv { display: none; } .acard.open:focus-within .pv { display: grid; }
+    .acard:hover .peek, .acard.open .peek { visibility: visible; }
+    .acard:hover .bul, .acard:focus-within .bul, .acard.open .bul { opacity: 1; }
+    :global(html:not(.js)) .pv { display: grid; }
+    :global(html:not(.js)) .peek { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pv { transition: none; } .acard { transition: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-acard]').forEach(card => {
+    const b = card.querySelector<HTMLButtonElement>('[data-peek]')!;
+    b.addEventListener('click', () => { const open = card.classList.toggle('open'); b.setAttribute('aria-expanded', String(open)); b.textContent = open ? b.dataset.hide! : b.dataset.show!; });
+  });
+</script>

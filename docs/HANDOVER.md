@@ -48,13 +48,13 @@ salted hash in memory for an hour). The verify proxy passes back only
 ## TODO(founder)
 
 1. **Email delivery:** create a Resend account, verify the `inferexaa.com` domain (DNS records), add `RESEND_API_KEY`, `CONTACT_FROM` (and optionally `CONTACT_WEBHOOK_URL`) to both Vercel projects. Until then the contact form cannot deliver.
-2. **Phone and WhatsApp:** confirm +91 99639 99836 for both (`packages/brand/company.js`). The footer number has a dashed TODO outline until confirmed.
-3. **Founders:** confirm names, roles and photos (`company.js`, about section).
+2. **Phone and WhatsApp:** done. +91 99639 99836 confirmed for both.
+3. **Founders:** done. Kakani Mouli Nuthana Sasivadan (Founder & CEO) and Osolla Ganapathi (Co-founder & CTO). Photos fall back to initials if they fail to load.
 4. **Address:** hidden (as decided). If the lawyer needs the registered office on the privacy page, set `showAddress: true`.
 5. **Legal:** privacy policy and terms are drafts marked "for legal review". Lawyer to approve, then remove the banner in `packages/brand/components/LegalPage.astro`.
 6. **Translations:** Telugu and Hindi need a native speaker's approval (`docs/translation-review/`). Then set `needs_review` to false.
 7. **Qubirex domain:** the domain is spelled `qubriex.com`. Confirm that is intended (the brand is "Qubirex"), and add the DNS records shown in Vercel.
-8. **inferexaa.com:** when happy with the preview, point the domain's production deployment at this branch's merge (the old single-page site is still live). The old `index.html`, `privacy.html`, `terms.html` and `assets/` at the repo root can then be deleted.
+8. **inferexaa.com:** the domain is **not attached** to the `inferexaa-official-website` Vercel project (its only domain is `inferexaa-official-website.vercel.app`). Add `inferexaa.com` (and `www`) under Project → Settings → Domains and update DNS at the registrar as Vercel shows. Nothing in the site blocks indexing. The old `index.html`, `privacy.html`, `terms.html` and `assets/` at the repo root can then be deleted.
 9. **AI mentor:** only after approving Gemini billing: set `GEMINI_API_KEY`, `LIVE_MENTOR=true`, `PUBLIC_LIVE_MENTOR=true` on the Qubirex project and redeploy. Update the privacy page sentence about the mentor at the same time (it already describes this case).
 10. **Verify:** when the app's Passport verification is live for real students, set `VERIFY_LIVE=true` and `PUBLIC_VERIFY_LIVE=true`.
 11. **Analytics:** none installed. If wanted, Vercel Web Analytics (cookie-free) can be turned on; update the privacy page first.
@@ -100,14 +100,23 @@ All text pairs meet WCAG AA (lowest 5.5:1).
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
 |---|---|---|---|---|---|---|
-| Inferexaa `/` | 98 | 100 | 100 | 100 | 2.0 s | 0.03 |
-| Inferexaa `/te/` | 98 | 100 | 100 | 100 | 2.3 s | 0.01 |
-| Inferexaa `/hi/` | 90 | 100 | 100 | 100 | 3.0 s | 0.12* |
+| Inferexaa `/` (redesign) | 97 | 100 | 100 | 100 | 2.3 s | 0.00 |
+| Inferexaa `/te/` (redesign) | 97 | 100 | 100 | 100 | 2.4 s | 0.00 |
+| Inferexaa `/hi/` (redesign) | 92 | 100 | 100 | 100 | 3.2 s | 0.00 |
 | Qubirex `/` | 97 | 100 | 100 | 100 | 2.2 s | 0.00 |
 | Qubirex `/te/` | 97 | 100 | 100 | 100 | 2.6 s | 0.00 |
 | Qubirex `/hi/` | 92 | 100 | 100 | 100 | 3.2 s | 0.00 |
 
-\* The test machine has no Indian system fonts, so its Hindi fallback is much wider
-than a phone's; the shift happens when Anek replaces it. To re-check on a real
-Android phone (Noto Sans Devanagari) before launch. Hindi pages are the
-heaviest (two ~90 KB Devanagari font files).
+Inferexaa rows re-measured after the redesign. Hindi pages stay the slowest to
+paint (LCP 3.2 s) because of the two ~90 KB Devanagari font files.
+
+## Inferexaa redesign (December 2026)
+
+The Inferexaa site keeps the new words and rules and brings back the old site's
+look: own header with "Book a call", two-column hero with the glass "one evening"
+panel, glass service cards with chat examples, the six-part grid, the "Watch one
+evening" simulator (Trace view / Chat view), the radar, the timeline, client
+cards, About with a facts panel, the CTA band, a two-column contact and a
+four-column footer. All Inferexaa-only components live in
+`apps/inferexaa/src/components/Ix*.astro`; the Qubirex site is unchanged.
+New Telugu/Hindi strings for review: `docs/translation-review/inferexaa-new-strings-redesign.csv`.

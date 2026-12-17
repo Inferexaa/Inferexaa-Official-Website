@@ -1,0 +1,21 @@
+---
+// Inferexaa section heading: small uppercase kicker with a short gold line in
+// front (— WHAT WE AUTOMATE), the old site's heading style.
+interface Props { kicker?: string; title: string; lead?: string; id?: string; center?: boolean }
+const { kicker, title, lead, id, center = false } = Astro.props;
+---
+<header class:list={['ixh', { center }]}>
+  {kicker && <p class="tag">{kicker}</p>}
+  <h2 id={id}>{title}</h2>
+  {lead && <p class="lead">{lead}</p>}
+</header>
+<style>
+  .ixh { max-width: 720px; margin-bottom: clamp(2rem, 1.5rem + 2vw, 2.75rem); display: grid; gap: .9rem; }
+  .ixh.center { margin-inline: auto; text-align: center; justify-items: center; }
+  .tag { display: inline-flex; align-items: center; gap: .6rem; color: var(--primary); font: 700 .75rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; }
+  .tag::before { content: ""; width: 18px; height: 1.5px; background: var(--accent); }
+  .tag:lang(te), .tag:lang(hi), :lang(te) .tag, :lang(hi) .tag { text-transform: none; font-size: var(--fs-small); }
+  h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.9rem); line-height: 1.06; letter-spacing: -.025em; }
+  h2:lang(te), h2:lang(hi), :lang(te) h2, :lang(hi) h2 { line-height: 1.3; letter-spacing: 0; }
+  .lead { color: var(--muted); }
+</style>

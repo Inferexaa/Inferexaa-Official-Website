@@ -2,7 +2,10 @@
 import Home from '../../components/Home.astro';
 import en from '../../i18n/en.json';
 import tr from '../../i18n/te.json';
-// The WhatsApp demo has its own Telugu/English toggle, so it reuses the English script.
-const t = { ...tr, demo: { ...tr.demo, script: en.demo.script } };
+import { withFallback } from '../../i18n/merge.js';
+// Untranslated keys fall back to English. The WhatsApp demo has its own
+// Telugu/English toggle, so it reuses the English script.
+const m = withFallback(en, tr);
+const t = { ...m, demo: { ...m.demo, script: en.demo.script } };
 ---
 <Home t={t} lang="te" />
