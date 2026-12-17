@@ -1,0 +1,94 @@
+---
+// Privacy policy and terms of use for both sites, in English only for now.
+// Draft for lawyer review: the banner stays until the founder's lawyer signs off.
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { COMPANY, FOUNDERS } from '../company.js';
+interface Props { brand: 'inferexaa' | 'qubirex'; kind: 'privacy' | 'terms' }
+const { brand, kind } = Astro.props;
+const site = brand === 'qubirex' ? 'qubriex.com' : 'inferexaa.com';
+const name = brand === 'qubirex' ? 'Qubirex' : 'Inferexaa';
+const base = brand === 'qubirex' ? COMPANY.qubirexUrl : COMPANY.inferexaaUrl;
+const title = kind === 'privacy' ? 'Privacy policy' : 'Terms of use';
+const UPDATED = '17 December 2026';
+const office = COMPANY.showAddress ? `, ${COMPANY.address}` : '';
+---
+<Base brand={brand} title={`${title} | ${name}`} description={`${title} for ${site}, run by ${COMPANY.legalName}.`} canonical={`${base}/${kind}/`}>
+  <Header slot="header" brand={brand} />
+  <article class="section legal-page">
+    <div class="container prose">
+      <p class="kicker">{name}</p>
+      <h1>{title}</h1>
+      <p class="muted">Last updated: {UPDATED}</p>
+      <p class="draft" role="note">Draft for legal review. This text will be checked by our lawyer before it is final.</p>
+
+      {kind === 'privacy' ? (
+        <>
+          <p>This policy explains what personal data {COMPANY.legalName} ("Inferexaa", "we") collects through {site}, why we collect it, and the choices you have. We follow the Digital Personal Data Protection Act, 2023 and other applicable Indian law.</p>
+          <h2>What we collect</h2>
+          <p>When you use the contact form, call us or message us on WhatsApp, we collect what you choose to share: your name, email, phone number, the name of your college, institute or company, and your message. The form also records which site and language you used.</p>
+          <p>We do not use advertising cookies or tracking cookies on this website, and we do not run analytics. If we add privacy-friendly analytics in the future, we will update this policy first.</p>
+          <p>To stop spam, our server briefly counts requests from each visitor using a scrambled (hashed) form of the network address. It is kept in memory only, for at most an hour, and is never stored or linked to your enquiry.</p>
+          {brand === 'qubirex' && (
+            <>
+              <h2>Ask Professor Qubirex and Verify a Passport</h2>
+              <p>The "Ask Professor Qubirex" box on this site runs in demo mode: the answers are prepared in advance and what you type stays in your browser. If we switch on the live AI mentor, your question (not your name or contact details) is sent to our AI provider, Google (Gemini API), to write the answer. We do not store or log the questions. We will update this page before switching it on.</p>
+              <p>When you check a Capability Passport, the Evidence ID you enter is sent to the Qubirex app to look it up. Only the result (genuine or not found) comes back to this site.</p>
+            </>
+          )}
+          <h2>Why we use it</h2>
+          <ul>
+            <li>To reply to your enquiry and arrange a call or demo.</li>
+            <li>To discuss a pilot or a service you have asked about.</li>
+            <li>To keep a record of our conversation with you.</li>
+          </ul>
+          <p>We do not sell your data, and we do not use it for unrelated marketing without your consent.</p>
+          <h2>Who we share it with</h2>
+          <p>Only with service providers that help us run this website and deliver your enquiry to our team: website hosting (Vercel), email delivery (Resend) and, if we use one, a spreadsheet or customer-records tool. They may process data outside India, under agreements that require them to protect it. We may also share data if the law requires it.</p>
+          <h2>How long we keep it</h2>
+          <p>We keep enquiry details for up to 24 months after our last contact with you, unless you ask us to delete them sooner or the law requires us to keep them longer.</p>
+          <h2>Your rights</h2>
+          <p>You can ask us to show you, correct, or delete the personal data we hold about you, or withdraw your consent. Write to <a href={`mailto:${COMPANY.email}?subject=Data%20request`}>{COMPANY.email}</a> with the subject "Data request" and we will respond within 30 days.</p>
+          <h2>Student data in Qubirex</h2>
+          <p>Data processed inside the Qubirex app for a college or institute is covered by a separate agreement with that institution and by the app's own privacy notice, not by this website policy.</p>
+          <h2>Contact and grievances</h2>
+          <p>Grievance officer: {FOUNDERS[0].name}, Director, {COMPANY.legalName}{office}. Email <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>, phone <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>.</p>
+        </>
+      ) : (
+        <>
+          <p>These terms apply to your use of {site}, run by {COMPANY.legalName} (CIN {COMPANY.cin}). By using this website you agree to them.</p>
+          <h2>About this website</h2>
+          <p>This website describes {brand === 'qubirex' ? 'Qubirex, a product of Inferexaa' : 'our services and our product, Qubirex'}. It is for information only. Any service or pilot we provide is covered by a separate written agreement.</p>
+          <h2>Sample data, demos and illustrations</h2>
+          <p>Screens and cards marked "Sample data", "Example" or "sample", the demo conversations, {brand === 'qubirex' ? 'Priya\'s story, the Professor demo answers, ' : ''}and diagrams show how our products work. They do not show real students, institutions or results.</p>
+          {brand === 'qubirex' && <p>Answers from Ask Professor Qubirex are for learning only. Check important information with your teacher or official sources.</p>}
+          <h2>Your use of the site</h2>
+          <p>Please do not misuse the website: do not try to break its security, overload it, or send spam through its forms or demos.</p>
+          <h2>Intellectual property</h2>
+          <p>The Inferexaa and Qubirex names, logos, text and design on this website belong to {COMPANY.legalName}. Please ask us before reusing them.</p>
+          <h2>Liability</h2>
+          <p>We work to keep this website accurate, but we do not guarantee that it is complete or always available. To the extent the law allows, we are not liable for losses caused by using it.</p>
+          <h2>Governing law</h2>
+          <p>These terms are governed by the laws of India. Courts in Hyderabad, Telangana have jurisdiction.</p>
+          <h2>Contact</h2>
+          <p>Questions about these terms: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> or <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>.</p>
+        </>
+      )}
+      <p><a href="/">← Back to {name}</a></p>
+    </div>
+  </article>
+  <Footer slot="footer" brand={brand} />
+</Base>
+
+<style>
+  .prose { max-width: 70ch; }
+  .prose h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.8rem); margin: .4rem 0 .6rem; }
+  .prose h2 { font-size: 1.3rem; margin: 2.2rem 0 .6rem; }
+  .prose p, .prose li { color: var(--text); line-height: 1.7; }
+  .prose p, .prose ul { margin: 0 0 1rem; }
+  .prose ul { padding-left: 1.2rem; }
+  .prose a { color: var(--accent); }
+  .muted { color: var(--muted) !important; }
+  .draft { border: 1px solid var(--accent); border-radius: var(--radius-sm); padding: .8rem 1rem; margin: 1.2rem 0 1.6rem; }
+</style>

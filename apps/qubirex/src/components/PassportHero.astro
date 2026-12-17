@@ -14,10 +14,10 @@ const EVIDENCE_ID = 'QBX-7K2M9P4R8T1K'; // sample, valid format (Crockford base3
 ---
 <section class="qhero" aria-labelledby="qhero-title" data-qhero>
   <div class="letters" aria-hidden="true">
-    <span lang="te" class="l1">నేర్చుకో</span>
-    <span lang="hi" class="l2">सीखो</span>
-    <span lang="te" class="l3">నిరూపించు</span>
-    <span lang="hi" class="l4">साबित करो</span>
+    <span lang="te" class="l1" data-w="నేర్చుకో"></span>
+    <span lang="hi" class="l2" data-w="सीखो"></span>
+    <span lang="te" class="l3" data-w="నిరూపించు"></span>
+    <span lang="hi" class="l4" data-w="साबित करो"></span>
   </div>
   <div class="container grid">
     <div class="copy">
@@ -35,7 +35,7 @@ const EVIDENCE_ID = 'QBX-7K2M9P4R8T1K'; // sample, valid format (Crockford base3
         <div class="face">
           <div class="sheen" aria-hidden="true"></div>
           <div class="top">
-            <img src="/brand/qubirex-mark.png" alt="" width="40" height="40" />
+            <img src="/brand/qubirex-mark.webp" alt="" width="40" height="40" />
             <div>
               <span class="label">{t.card.label}</span>
               <span class="name">{t.card.name} <em>{t.card.sample}</em></span>
@@ -67,7 +67,8 @@ const EVIDENCE_ID = 'QBX-7K2M9P4R8T1K'; // sample, valid format (Crockford base3
   .copy .lead { max-width: 46ch; }
 
   /* Idea 3: script as design. Decoration only, very low opacity, cropped. */
-  .letters { position: absolute; inset: 0; z-index: -1; pointer-events: none; font-family: var(--font-body); font-weight: 600; color: var(--text); opacity: .05; user-select: none; }
+  .letters { position: absolute; inset: 0; z-index: -1; pointer-events: none; font-family: 'Anek UI', var(--font-body); font-weight: 600; color: var(--text); opacity: .05; user-select: none; }
+  .letters span::before { content: attr(data-w); }
   .letters span { position: absolute; white-space: nowrap; line-height: 1; transform: translate3d(0, calc(var(--p, 1) * var(--drift, -40px)), 0); }
   .l1 { font-size: clamp(7rem, 4rem + 14vw, 18rem); top: -4%; left: -6%; --drift: -30px; }
   .l2 { font-size: clamp(6rem, 3rem + 11vw, 14rem); bottom: -8%; right: -4%; --drift: -55px; }

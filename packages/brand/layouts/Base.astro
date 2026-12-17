@@ -26,8 +26,9 @@ const preload = lang === 'te' ? 'anek-telugu-telugu-400-normal.woff2' : lang ===
   <meta property="og:type" content="website" />
   {ogImage && <meta property="og:image" content={ogImage} />}
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href={brand === 'qubirex' ? '/brand/qubirex-mark.png' : '/brand/inferexaa-mark.png'} />
+  <link rel="icon" href={brand === 'qubirex' ? '/brand/qubirex-icon.png' : '/brand/inferexaa-icon.png'} type="image/png" />
   <link rel="preload" href={`/fonts/${preload}`} as="font" type="font/woff2" crossorigin />
+  {lang !== 'en' && <link rel="preload" href={`/fonts/${preload.replace('-400-', '-600-')}`} as="font" type="font/woff2" crossorigin />}
   <link rel="preload" href="/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <script is:inline>document.documentElement.classList.add('js');</script>
   <slot name="head" />

@@ -12,7 +12,7 @@ const LIVE = import.meta.env.PUBLIC_LIVE_MENTOR === 'true';
 const first = P.doubts[0];
 const LANGS = [['en', 'English'], ['te', 'తెలుగు'], ['hi', 'हिंदी']];
 ---
-<div class="prof" data-prof data-live={LIVE ? '1' : '0'} data-answers={JSON.stringify(P)}>
+<div class="prof" data-prof data-live={LIVE ? '1' : '0'} data-limit={t.limit} data-answers={JSON.stringify(P)}>
   <div class="ask">
     <form class="box" data-ask>
       <label class="visually-hidden" for="doubt">{t.placeholder}</label>
@@ -96,8 +96,8 @@ const LANGS = [['en', 'English'], ['te', 'తెలుగు'], ['hi', 'हि�
       chat.replaceChildren(bubble('you', q), bubble('her', '…'));
       try {
         const r = await fetch('/api/mentor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, lang }) });
-        const data = await r.json();
-        chat.lastElementChild!.replaceWith(bubble('her', r.ok ? data.answer : P.fallback[lang], !r.ok));
+        const data = await r.json().catch(() => ({}));
+        chat.lastElementChild!.replaceWith(bubble('her', r.ok ? data.answer : r.status === 429 ? root.dataset.limit! : P.fallback[lang], !r.ok));
       } catch { chat.lastElementChild!.replaceWith(bubble('her', P.fallback[lang], true)); }
     };
     root.querySelectorAll<HTMLElement>('[data-doubt]').forEach(b => b.addEventListener('click', () => answerDoubt(b.dataset.doubt!)));
