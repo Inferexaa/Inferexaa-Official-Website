@@ -3,7 +3,7 @@
 // to a sheet or CRM by webhook. Needs at least one of them configured in
 // Vercel environment variables (never in the repo):
 //   RESEND_API_KEY        Resend API key (email delivery)
-//   CONTACT_TO            where enquiries go (default hello@inferexaa.com)
+//   CONTACT_TO            where enquiries go (default inferexaa@gmail.com)
 //   CONTACT_FROM          verified sender, e.g. "Inferexaa website <website@inferexaa.com>"
 //   CONTACT_WEBHOOK_URL   optional: a Google Apps Script / Zapier / CRM URL that saves the row
 // Honeypot field "website" and a 5-per-hour-per-visitor limit stop bots.
@@ -51,7 +51,7 @@ export async function handleContact(request, env = process.env, fetchImpl = fetc
     jobs.push(fetchImpl('https://api.resend.com/emails', {
       method: 'POST', headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({
-        from: env.CONTACT_FROM || 'Inferexaa website <onboarding@resend.dev>', to: [env.CONTACT_TO || 'hello@inferexaa.com'],
+        from: env.CONTACT_FROM || 'Inferexaa website <onboarding@resend.dev>', to: [env.CONTACT_TO || 'inferexaa@gmail.com'],
         ...(data.email ? { reply_to: data.email } : {}),
         subject: `Website enquiry: ${data.name}${data.org ? `, ${data.org}` : ''} (${data.site})`, text: text(data)
       })

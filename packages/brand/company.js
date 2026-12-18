@@ -6,12 +6,12 @@ export const COMPANY = {
   cin: 'U62099TS2026PTC221078',
   incorporated: 'August 2026',
   city: 'Hyderabad',
-  email: 'hello@inferexaa.com',
+  email: 'inferexaa@gmail.com',
   // Confirmed by the founder (December 2026).
-  phone: '+91 99639 99836',
-  phoneHref: 'tel:+919963999836',
+  phone: '+91 99639 99173',
+  phoneHref: 'tel:+919963999173',
   // Same number on WhatsApp.
-  whatsapp: '919963999836',
+  whatsapp: '919963999173',
   // TODO(founder): show the registered office? It is the founder's home. Off until approved.
   showAddress: false,
   address: 'Chandanagar, Hyderabad, Telangana 500050, India',

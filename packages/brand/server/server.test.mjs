@@ -21,7 +21,7 @@ test('contact: sends email and webhook, never without config', async () => {
   let r = await handleContact(req(good), {}, f); assert.equal(r.status, 503); assert.equal(calls.length, 0);
   r = await handleContact(req(good), { RESEND_API_KEY: 'k', CONTACT_WEBHOOK_URL: 'https://hook.test/x' }, f);
   assert.equal(r.status, 200); assert.equal(calls.length, 2);
-  const mail = calls.find(c => c.url.includes('resend')); assert.equal(mail.body.to[0], 'hello@inferexaa.com'); assert.equal(mail.body.reply_to, 'test@example.com');
+  const mail = calls.find(c => c.url.includes('resend')); assert.equal(mail.body.to[0], 'inferexaa@gmail.com'); assert.equal(mail.body.reply_to, 'test@example.com');
   assert.match(mail.body.text, /Test College/); assert.match(mail.body.subject, /qubirex/);
 });
 
