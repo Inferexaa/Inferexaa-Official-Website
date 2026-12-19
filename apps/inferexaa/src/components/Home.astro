@@ -1,6 +1,6 @@
 ---
 // The whole Inferexaa home page for one language (/, /te/, /hi/).
-// Section order: hero, what we automate, how it works inside, watch one evening,
+// Section order: hero, showcase, what we automate, how it works inside, watch one evening,
 // it gets better, how we work, who we serve, Qubirex teaser (unchanged), about,
 // call to action, contact, footer.
 import Base from '@inferexaa/brand/layouts/Base.astro';
@@ -8,6 +8,7 @@ import IxHeader from './IxHeader.astro';
 import SectionHeading from '@inferexaa/brand/components/SectionHeading.astro';
 import { COMPANY, FOUNDERS } from '@inferexaa/brand/company.js';
 import IxHero from './IxHero.astro';
+import IxShowcase from './IxShowcase.astro';
 import IxAutomate from './IxAutomate.astro';
 import IxInside from './IxInside.astro';
 import IxEvening from './IxEvening.astro';
@@ -28,6 +29,7 @@ const orgSchema = { '@context': 'https://schema.org', '@type': 'Organization', n
   <IxHeader slot="header" t={t} lang={lang} home={path} />
 
   <IxHero t={t.hero} />
+  <IxShowcase t={t.showcase} />
   <IxAutomate t={t.automate} />
   <IxInside t={t.inside} />
   <IxEvening t={t.evening} demo={t.demo} lang={lang} />

@@ -20,7 +20,14 @@ const year = new Date().getFullYear();
       <div><h2>{t.footer.company}</h2><ul><li><a href="#inside">{t.nav.how}</a></li><li><a href="#evening">{t.nav.demo}</a></li><li><a href="#about">{t.nav.about}</a></li><li><a href="#contact">{t.nav.contact}</a></li></ul></div>
       <div><h2>{t.footer.legal}</h2><ul><li><a href="/privacy/">{u.privacy}</a></li><li><a href="/terms/">{u.terms}</a></li></ul></div>
     </div>
-    <p class="legal">© {year} {COMPANY.legalName} · CIN {COMPANY.cin} · {t.footer.place}</p>
+    <div class="bottom">
+      <p class="legal">© {year} {COMPANY.legalName} · CIN {COMPANY.cin} · {t.footer.place}</p>
+      <nav class="langs" aria-label={u.language}>
+        {[['te', 'తెలుగు', '/te/'], ['hi', 'हिंदी', '/hi/'], ['en', 'English', '/']].map(([code, label, href]) => (
+          <a href={href} lang={code} hreflang={code} aria-current={code === lang ? 'true' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </div>
   </div>
 </footer>
 <style>
@@ -35,7 +42,11 @@ const year = new Date().getFullYear();
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
   a { color: rgba(236, 229, 221, .6); text-decoration: none; transition: color 200ms var(--ease); }
   a:hover { color: var(--primary); }
-  .legal { padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, .08); font-size: .82rem; color: rgba(236, 229, 221, .62); max-width: none; }
+  .bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, .08); }
+  .legal { font-size: .82rem; color: rgba(236, 229, 221, .62); max-width: none; }
+  .langs { display: flex; gap: .3rem; }
+  .langs a { padding: .35rem .7rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .1); font-size: .85rem; font-family: 'Anek UI', var(--font-body); font-weight: 600; }
+  .langs a[aria-current="true"] { color: var(--text); border-color: rgba(var(--gold-rgb), .5); }
   @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } .brandcol { grid-column: 1 / -1; } }
   @media (max-width: 480px) { .cols { grid-template-columns: 1fr; } }
 </style>

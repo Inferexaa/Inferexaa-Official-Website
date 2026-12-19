@@ -1,0 +1,315 @@
+---
+// "Put Inferexaa's assistants to work": a cinematic showcase stage, inspired by
+// the founder's reference video. Four scenes cycle on one dark stage, each
+// fading in from a soft blur while the caption (bottom-left) and buttons
+// (bottom-right) stay put:
+//   1. Automations: rows with a trigger and app tiles; the active row glows.
+//   2. Chat: a parent's two messages, the assistant typing, then its reply.
+//   3. Summary: the owner's channel with the daily summary card.
+//   4. Call list: tonight's enquiries; a highlight moves down the rows.
+// Labelled "Example"; scenes with names or numbers carry "Sample data".
+// Pauses off-screen and in hidden tabs. Without JS, or with reduced motion,
+// the scenes are shown still (no-JS: all four in a grid; reduced motion: one at
+// a time, chosen with the scene buttons).
+interface Props { t: any }
+const { t } = Astro.props;
+const ROW_ICON: Record<string, string> = {
+  chat: '<path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.1A8 8 0 1 1 20 12z"/>',
+  bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
+};
+// Generic app tiles (not brand logos): chat on WhatsApp, a sheet, a calendar.
+const APP: Record<string, { bg: string; svg: string; label: string }> = {
+  wa: { bg: '#1f7a55', label: 'WhatsApp', svg: '<path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path fill="#1f7a55" d="M9.2 7.8c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.8 1.8c.1.2 0 .3 0 .4l-.6.7c.6 1.2 1.6 2.2 2.9 2.8l.7-.7c.1-.1.3-.2.5-.1l1.8.8c.3.1.3.3.3.5 0 .9-.7 1.8-1.7 1.8-2.9 0-6.7-3.2-6.7-6.5 0-.6.2-1.1.4-1.5Z"/>' },
+  sheet: { bg: '#2f6b3f', label: 'Sheet', svg: '<rect x="5" y="4" width="14" height="16" rx="2" fill="#e8f3ea"/><path d="M5 9h14M5 14h14M11 4v16" stroke="#2f6b3f" stroke-width="1.5"/>' },
+  cal: { bg: '#8a5a12', label: 'Calendar', svg: '<rect x="4" y="5" width="16" height="15" rx="2" fill="#fff3dc"/><path d="M4 9h16" stroke="#8a5a12" stroke-width="1.6"/><text x="12" y="17.5" text-anchor="middle" font-size="7" font-weight="700" fill="#8a5a12" font-family="sans-serif">11</text>' }
+};
+---
+<section class="section ix-show" id="showcase" aria-labelledby="show-h">
+  <div class="container">
+    <div class="stage" data-stage role="region" aria-label={t.aria}>
+      <div class="top">
+        <span class="ex">{t.example}</span>
+        <div class="ctrl">
+          <div class="dots" role="group" aria-label={t.scenesLabel}>
+            {t.scenes.map((s: string, i: number) => <button type="button" data-go={i} aria-pressed={String(i === 0)}><span>{s}</span></button>)}
+          </div>
+          <button type="button" class="pp" data-pp data-pause={t.pause} data-play={t.play} aria-label={t.pause}>
+            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="scenes">
+        <!-- 1. Automations -->
+        <div class="scene s-auto on" data-scene="0">
+          <ul class="rows">
+            {t.auto.map((r: any, i: number) => (
+              <li class="row" data-row={i}>
+                <span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={ROW_ICON[r.icon]} /></span>
+                <span class="rt"><b>{r.t}</b><small>{r.s}</small></span>
+                <span class="apps">{r.apps.map((a: string) => <span class="app" style={`background:${APP[a].bg}`} title={APP[a].label}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={APP[a].svg} /></span>)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- 2. Chat -->
+        <div class="scene s-chat" data-scene="1">
+          <div class="chat">
+            <div class="msg m1"><span class="av">RK</span><div><p class="who"><b>{t.chat.who}</b><time>{t.chat.time}</time></p><p class="q">{t.chat.q}</p><p class="q q2">{t.chat.q2}</p></div></div>
+            <div class="msg m2"><span class="av bot"><img src="/brand/inferexaa-mark.webp" alt="" width="26" height="20" loading="lazy" /></span><div><p class="who"><b>{t.chat.bot}</b><em>{t.chat.tag}</em><time>{t.chat.time}</time></p><p class="typing" aria-hidden="true"><i></i><i></i><i></i></p><p class="a">{t.chat.a}</p></div></div>
+          </div>
+        </div>
+
+        <!-- 3. Owner's summary -->
+        <div class="scene s-sum" data-scene="2">
+          <div class="panel">
+            <div class="ph"><b># {t.summary.channel}</b><span>{t.summary.desc}</span><span class="sd">{t.sample}</span></div>
+            <div class="tabs" aria-hidden="true">{t.summary.tabs.map((x: string, i: number) => <span class:list={{ on: i === 0 }}>{x}</span>)}</div>
+            <div class="post">
+              <span class="av bot"><img src="/brand/inferexaa-mark.webp" alt="" width="22" height="17" loading="lazy" /></span>
+              <div>
+                <p class="who"><b>{t.summary.bot}</b><em>{t.summary.tag}</em><time>{t.summary.time}</time></p>
+                <p class="line">{t.summary.line}</p>
+                <div class="card">
+                  <p class="ct"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><b>{t.summary.card}</b></p>
+                  <p class="cs">{t.summary.sub}</p>
+                  <dl>{t.summary.stats.map(([k, v]: string[]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Call list -->
+        <div class="scene s-list" data-scene="3">
+          <div class="table">
+            <div class="th"><div><b>{t.list.title}</b><span>{t.list.sub}</span></div><span class="sd">{t.sample}</span></div>
+            <div class="tr head" aria-hidden="true">{t.list.cols.map((c: string) => <span>{c}</span>)}</div>
+            {t.list.rows.map((r: string[], i: number) => (
+              <div class="tr" data-lr={i}><span class="nm">{r[0]}</span><span>{r[1]}</span><span class:list={['st', { hot: i < 2 }]}>{r[2]}</span></div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="cap">
+        <h2 id="show-h">{t.title}</h2>
+        <p>{t.lead}</p>
+      </div>
+      <div class="acts">
+        <a class="b1" href="#contact">{t.more}</a>
+        <a class="b2" href="#evening">{t.watch}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ix-show { padding-top: clamp(1rem, .5rem + 2vw, 2rem); }
+  .stage { position: relative; height: 720px; border-radius: 28px; overflow: hidden; isolation: isolate; color: var(--text);
+    background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(var(--crimson-rgb), .16), transparent 70%), radial-gradient(circle at 85% 0%, rgba(var(--gold-rgb), .08), transparent 40%), #070605;
+    border: 1px solid rgba(255, 255, 255, .07); box-shadow: 0 40px 90px rgba(0, 0, 0, .55); }
+  /* Fade the lower part of the scenes into the caption area. */
+  .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 52%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(7, 6, 5, .85) 45%, #070605 75%); }
+
+  .top { position: absolute; z-index: 3; top: 18px; left: 22px; right: 18px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .ex { display: inline-flex; align-items: center; gap: .45rem; font-size: .75rem; font-weight: 700; color: var(--primary); }
+  .ex::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px rgba(var(--gold-rgb), .15); }
+  .ctrl { display: flex; align-items: center; gap: .5rem; }
+  .dots { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); }
+  .dots button { min-height: 32px; padding: 0 .75rem; border: 0; border-radius: 999px; background: transparent; color: rgba(236, 229, 221, .62); font: 600 .78rem var(--font-body); cursor: pointer; }
+  .dots button[aria-pressed="true"] { background: rgba(255, 255, 255, .1); color: var(--text); }
+  .pp { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); color: var(--text); display: grid; place-items: center; cursor: pointer; }
+  .pp svg { width: 14px; height: 14px; } .pp .i-play { display: none; }
+  .stage.paused .pp .i-play { display: block; } .stage.paused .pp .i-pause { display: none; }
+
+  .scenes { position: absolute; inset: 72px 0 205px 0; }
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 1.5rem; opacity: 0; filter: blur(14px); transform: scale(1.05); pointer-events: none;
+    transition: opacity 900ms var(--ease), filter 900ms var(--ease), transform 1400ms var(--ease); }
+  .scene.on { opacity: 1; filter: none; transform: none; pointer-events: auto; }
+  .scene.out { opacity: 0; filter: blur(10px); transform: scale(.96); }
+
+  /* 1. Automations */
+  .rows { list-style: none; margin: 0; padding: 0; width: min(680px, 100%); display: grid; gap: 14px; }
+  .row { display: flex; align-items: center; gap: 1.1rem; padding: 1rem 1.1rem; border-radius: 18px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .07); opacity: .45; transition: opacity 500ms var(--ease), border-color 500ms var(--ease), box-shadow 500ms var(--ease), background 500ms var(--ease); }
+  .row.hl { opacity: 1; background: rgba(255, 255, 255, .055); border-color: rgba(var(--gold-rgb), .7); box-shadow: 0 0 0 1px rgba(var(--gold-rgb), .25), 0 0 40px -8px rgba(var(--gold-rgb), .45); }
+  .ri { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: rgba(255, 255, 255, .06); color: rgba(236, 229, 221, .8); }
+  .ri svg { width: 22px; height: 22px; }
+  .rt { flex: 1; display: grid; gap: .15rem; min-width: 0; }
+  .rt b { font: 500 1.35rem/1.2 var(--font-body); }
+  .rt small { font-size: 1.05rem; color: rgba(236, 229, 221, .55); }
+  .apps { display: flex; gap: 8px; flex: none; }
+  .app { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
+  .app svg { width: 26px; height: 26px; }
+
+  /* 2. Chat */
+  .chat { width: min(720px, 100%); display: grid; gap: 1.6rem; }
+  .msg { display: grid; grid-template-columns: 54px 1fr; gap: 1rem; align-items: start; }
+  .av { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #3a2f2a, #1d1816); color: var(--text); font: 700 1rem var(--font-display); border: 1px solid rgba(255, 255, 255, .08); }
+  .av.bot { background: #f2ece5; } .av.bot img { width: 30px; height: auto; }
+  .who { margin: 0 0 .3rem; display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+  .who b { font: 600 1.25rem var(--font-body); }
+  .who em { font: 700 .65rem/1 var(--font-body); letter-spacing: .08em; font-style: normal; padding: .3rem .45rem; border-radius: 5px; background: rgba(255, 255, 255, .08); color: rgba(236, 229, 221, .7); }
+  .who time { color: rgba(236, 229, 221, .45); font-size: .95rem; }
+  .q, .a { margin: 0; font-size: 1.35rem; line-height: 1.4; }
+  .q2 { margin-top: .5rem; }
+  .q2 { color: var(--text); }
+  .a { color: rgba(236, 229, 221, .9); }
+  .msg > div { position: relative; }
+  .typing { position: absolute; left: 0; top: 2.6rem; display: inline-flex; gap: 5px; margin: 0; }
+  .typing i { width: 8px; height: 8px; border-radius: 50%; background: rgba(236, 229, 221, .55); animation: dot 1s infinite ease-in-out; }
+  .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+  /* Timed reveal while the scene is on */
+  .s-chat.on .m1, .s-chat.on .q2, .s-chat.on .m2, .s-chat.on .a { animation: rise 600ms var(--ease) both; }
+  .s-chat.on .q2 { animation-delay: 900ms; }
+  .s-chat.on .m2 { animation-delay: 1700ms; }
+  .s-chat.on .typing { animation: show 1ms linear 1700ms both, hide 1ms linear 2900ms forwards; }
+  .s-chat.on .a { animation-delay: 2900ms; }
+  .s-chat .typing { opacity: 0; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes show { to { opacity: 1; } }
+  @keyframes hide { to { opacity: 0; } }
+
+  /* 3. Summary */
+  .panel { width: min(760px, 100%); border-radius: 18px; border: 1px solid rgba(255, 255, 255, .09); background: linear-gradient(180deg, #151110, #0d0b0a); overflow: hidden; }
+  .ph { display: flex; align-items: baseline; gap: .7rem; padding: .9rem 1.2rem .4rem; flex-wrap: wrap; }
+  .ph b { font: 600 1.05rem var(--font-body); }
+  .ph span { color: rgba(236, 229, 221, .5); font-size: .85rem; }
+  .sd { margin-left: auto; font: 700 .68rem/1 var(--font-body) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--text) !important; padding: .35rem .55rem; border: 1px dashed rgba(255, 255, 255, .25); border-radius: 999px; }
+  :lang(te) .sd, :lang(hi) .sd { text-transform: none; }
+  .tabs { display: flex; gap: 1.1rem; padding: 0 1.2rem; border-bottom: 1px solid rgba(255, 255, 255, .07); font-size: .8rem; color: rgba(236, 229, 221, .5); }
+  .tabs span { padding: .5rem 0; } .tabs .on { color: var(--text); box-shadow: inset 0 -2px 0 var(--primary); }
+  .post { display: grid; grid-template-columns: 40px 1fr; gap: .8rem; padding: 1rem 1.2rem 1.3rem; }
+  .post .av { width: 40px; height: 40px; border-radius: 11px; } .post .av.bot img { width: 24px; }
+  .post .who b { font-size: 1rem; } .post .who time { font-size: .8rem; }
+  .line { margin: 0 0 .8rem; font-size: .98rem; color: rgba(236, 229, 221, .85); }
+  .card { border-radius: 12px; border: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .03); padding: .9rem 1rem 1rem; }
+  .ct { margin: 0; display: flex; align-items: center; gap: .5rem; } .ct b { font-size: .98rem; }
+  .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; }
+  .bars i { width: 4px; border-radius: 1px; background: var(--primary); } .bars i:nth-child(1) { height: 7px; } .bars i:nth-child(2) { height: 11px; } .bars i:nth-child(3) { height: 16px; }
+  .cs { margin: .2rem 0 .8rem; font-size: .8rem; color: rgba(236, 229, 221, .5); }
+  .card dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+  .card dt { font-size: .75rem; color: var(--primary); }
+  .card dd { margin: .15rem 0 0; font: 600 1.6rem/1.1 var(--font-display); }
+  .s-sum.on .card { animation: rise 700ms var(--ease) 700ms both; }
+  .s-sum.on .line { animation: rise 600ms var(--ease) 250ms both; }
+
+  /* 4. Call list */
+  .table { width: min(820px, 100%); border-radius: 18px; border: 1px solid rgba(255, 255, 255, .08); background: linear-gradient(180deg, #131010, #0b0908); overflow: hidden; }
+  .th { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+  .th b { display: block; font: 600 1.15rem var(--font-display); } .th span { font-size: .85rem; color: rgba(236, 229, 221, .5); }
+  .tr { display: grid; grid-template-columns: 1.1fr 1.2fr 1fr; gap: 1rem; align-items: center; padding: .85rem 1.2rem; border-bottom: 1px solid rgba(255, 255, 255, .06); font-size: 1rem; transition: background 400ms var(--ease), box-shadow 400ms var(--ease); }
+  .tr.head { font: 600 .7rem/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: rgba(236, 229, 221, .45); padding-block: .7rem; }
+  :lang(te) .tr.head, :lang(hi) .tr.head { font-family: var(--font-body); text-transform: none; font-size: .8rem; letter-spacing: 0; }
+  .tr .nm { font-weight: 600; }
+  .tr span:nth-child(2) { color: rgba(236, 229, 221, .7); }
+  .st { justify-self: start; font-size: .82rem; padding: .3rem .6rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .12); color: rgba(236, 229, 221, .75); }
+  .st.hot { border-color: rgba(var(--gold-rgb), .55); color: var(--primary); }
+  .tr.hl { background: rgba(var(--gold-rgb), .07); box-shadow: inset 2px 0 0 var(--primary), inset 0 0 0 1px rgba(var(--gold-rgb), .35); }
+  .tr:nth-last-child(-n+2) { opacity: .5; }
+
+  /* Caption and actions */
+  .cap { position: absolute; z-index: 2; left: clamp(1.4rem, 1rem + 2vw, 3.2rem); bottom: clamp(1.4rem, 1rem + 1.5vw, 2.6rem); max-width: 34rem; display: grid; gap: .7rem; }
+  .cap h2 { font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.6rem); line-height: 1.08; letter-spacing: -.025em; }
+  :lang(te) .cap h2, :lang(hi) .cap h2 { line-height: 1.3; letter-spacing: 0; }
+  .cap p { color: rgba(236, 229, 221, .72); font-size: 1rem; }
+  .acts { position: absolute; z-index: 2; right: clamp(1.4rem, 1rem + 2vw, 3.2rem); bottom: clamp(1.4rem, 1rem + 1.5vw, 2.6rem); display: flex; gap: .5rem; }
+  .acts a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 1rem; border-radius: 10px; font-size: .88rem; font-weight: 600; text-decoration: none; }
+  .b1 { background: var(--text); color: #0f0d0c; } .b1:hover { background: #fff; color: #0f0d0c; }
+  .b2 { background: rgba(255, 255, 255, .08); color: var(--text); border: 1px solid rgba(255, 255, 255, .1); } .b2:hover { background: rgba(255, 255, 255, .14); color: var(--text); }
+
+  @media (max-width: 860px) {
+    .stage { height: 760px; }
+    .scenes { inset: 72px 0 255px 0; }
+    .cap { right: 1.4rem; }
+    .acts { left: 1.4rem; right: auto; bottom: 1.4rem; }
+    .cap { bottom: calc(1.4rem + 56px); }
+    .dots button span { font-size: .72rem; }
+  }
+  @media (max-width: 600px) {
+    .stage { height: 780px; border-radius: 22px; }
+    .top { flex-direction: column; align-items: flex-start; gap: .6rem; }
+    .scenes { inset: 112px 0 262px 0; }
+    .scene { padding: 0 1rem; place-items: start center; }
+    .tabs, .cs, .ph > span:not(.sd) { display: none; }
+    .card dt { font-size: .68rem; }
+    .typing { top: 1.9rem; }
+    .dots button { padding: 0 .55rem; }
+    .rows { gap: 9px; }
+    .row { padding: .65rem .75rem; gap: .7rem; border-radius: 14px; }
+    .ri { width: 38px; height: 38px; } .ri svg { width: 18px; height: 18px; }
+    .rt b { font-size: 1rem; } .rt small { font-size: .82rem; }
+    .app { width: 32px; height: 32px; border-radius: 9px; } .app svg { width: 18px; height: 18px; }
+    .apps { gap: 5px; }
+    .msg { grid-template-columns: 40px 1fr; gap: .7rem; } .av { width: 40px; height: 40px; border-radius: 11px; font-size: .85rem; }
+    .who b { font-size: 1rem; } .q, .a { font-size: 1rem; } .chat { gap: 1rem; }
+    .card dd { font-size: 1.25rem; } .card dl { gap: .5rem; } .line { font-size: .88rem; }
+    .post { padding: .8rem .9rem 1rem; } .ph { padding: .8rem .9rem .3rem; } .tabs { padding: 0 .9rem; }
+    .tr { grid-template-columns: 1fr 1fr; font-size: .88rem; padding: .7rem .9rem; } .tr > span:nth-child(2) { display: none; } .tr.head span:nth-child(2) { display: none; }
+    .th { padding: .8rem .9rem; }
+    .cap h2 { font-size: 1.6rem; } .cap p { font-size: .93rem; }
+  }
+
+  /* No JavaScript: show every scene, still, in a grid; caption below. */
+  :global(html:not(.js)) .stage { height: auto; padding: 4.5rem 1.2rem 1.5rem; }
+  :global(html:not(.js)) .stage::after, :global(html:not(.js)) .ctrl { display: none; }
+  :global(html:not(.js)) .scenes { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 2rem; }
+  :global(html:not(.js)) .scene { position: static; opacity: 1; filter: none; transform: none; }
+  :global(html:not(.js)) .s-chat .typing { display: none; }
+  :global(html:not(.js)) .cap, :global(html:not(.js)) .acts { position: static; margin-top: 1.5rem; }
+  /* Reduced motion: no blur or zoom; scenes switch only when chosen. */
+  @media (prefers-reduced-motion: reduce) {
+    .scene { transition: opacity 1ms; filter: none !important; transform: none !important; }
+    .s-chat.on .m1, .s-chat.on .q2, .s-chat.on .m2, .s-chat.on .a, .s-sum.on .card, .s-sum.on .line { animation: none; }
+    .s-chat .typing { display: none; }
+    .row, .tr { transition: none; }
+  }
+</style>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  if (stage) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scenes = [...stage.querySelectorAll<HTMLElement>('[data-scene]')];
+    const dots = [...stage.querySelectorAll<HTMLButtonElement>('[data-go]')];
+    const rows = [...stage.querySelectorAll<HTMLElement>('[data-row]')];
+    const lrows = [...stage.querySelectorAll<HTMLElement>('[data-lr]')];
+    const pp = stage.querySelector<HTMLButtonElement>('[data-pp]')!;
+    const SCENE_MS = 6000;
+    let cur = 0, tScene = 0, tInner = 0, onScreen = false, paused = reduce;
+
+    const inner = (i: number) => {
+      clearInterval(tInner);
+      rows.forEach(r => r.classList.remove('hl')); lrows.forEach(r => r.classList.remove('hl'));
+      const list = i === 0 ? rows : i === 3 ? lrows.slice(0, 3) : [];
+      if (!list.length) return;
+      let k = 0; list[0].classList.add('hl');
+      if (reduce) return;
+      tInner = window.setInterval(() => { list[k].classList.remove('hl'); k = (k + 1) % list.length; list[k].classList.add('hl'); }, i === 0 ? 1400 : 1700);
+    };
+    const show = (i: number) => {
+      scenes.forEach((s, j) => {
+        if (j === i) { s.classList.remove('out'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); }
+        else if (s.classList.contains('on')) { s.classList.remove('on'); s.classList.add('out'); }
+        else s.classList.remove('out');
+        s.setAttribute('aria-hidden', String(j !== i));
+      });
+      dots.forEach((d, j) => d.setAttribute('aria-pressed', String(j === i)));
+      cur = i; inner(i);
+    };
+    const schedule = () => { clearTimeout(tScene); if (!paused && onScreen && !document.hidden) tScene = window.setTimeout(() => { show((cur + 1) % scenes.length); schedule(); }, SCENE_MS); };
+    const setPaused = (p: boolean) => { paused = p; stage.classList.toggle('paused', p); pp.setAttribute('aria-label', p ? pp.dataset.play! : pp.dataset.pause!); if (p) clearTimeout(tScene); else schedule(); };
+
+    dots.forEach(d => d.addEventListener('click', () => { show(Number(d.dataset.go)); schedule(); }));
+    pp.addEventListener('click', () => setPaused(!paused));
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) { show(cur); schedule(); } else { clearTimeout(tScene); clearInterval(tInner); } }).observe(stage);
+    document.addEventListener('visibilitychange', () => (document.hidden ? (clearTimeout(tScene), clearInterval(tInner)) : (inner(cur), schedule())));
+    setPaused(paused);
+    show(0);
+  }
+</script>
