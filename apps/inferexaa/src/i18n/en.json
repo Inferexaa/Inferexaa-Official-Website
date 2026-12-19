@@ -594,5 +594,135 @@
     "line": "Start with a free automation check. We'll show you what is worth automating first.",
     "button": "Book a 20-minute call",
     "titleC": ""
+  },
+  "showcase": {
+    "aria": "Example: Inferexaa assistants at work in an institute",
+    "example": "Example",
+    "sample": "Sample data",
+    "title": "Put Inferexaa's assistants to work on your institute's routine",
+    "lead": "They answer enquiries on WhatsApp, send reminders on time and tell you who to call first, in Telugu or English.",
+    "more": "Book a call",
+    "watch": "Watch one evening",
+    "scenesLabel": "Choose a scene",
+    "pause": "Pause",
+    "play": "Play",
+    "scenes": [
+      "Automations",
+      "Chat",
+      "Summary",
+      "Call list"
+    ],
+    "auto": [
+      {
+        "t": "New enquiry",
+        "s": "On every WhatsApp message",
+        "icon": "chat",
+        "apps": [
+          "wa",
+          "sheet"
+        ]
+      },
+      {
+        "t": "Fee reminders",
+        "s": "Every Monday at 9:00 AM",
+        "icon": "bell",
+        "apps": [
+          "wa",
+          "sheet"
+        ]
+      },
+      {
+        "t": "Demo-class follow-up",
+        "s": "After every booking",
+        "icon": "cal",
+        "apps": [
+          "wa",
+          "cal"
+        ]
+      },
+      {
+        "t": "Owner's summary",
+        "s": "Daily at 9:00 PM",
+        "icon": "chart",
+        "apps": [
+          "wa",
+          "sheet"
+        ]
+      }
+    ],
+    "chat": {
+      "who": "Ravi's father",
+      "time": "21:42",
+      "q": "Is the B.Tech CSE batch still open?",
+      "q2": "Can we visit the campus on Saturday?",
+      "bot": "Inferexaa assistant",
+      "tag": "ASSISTANT",
+      "a": "Yes! Seats are open for the 2026 batch. I have booked your campus visit for Saturday at 11 AM."
+    },
+    "summary": {
+      "channel": "owner-updates",
+      "desc": "Daily summary for the owner",
+      "tabs": [
+        "Messages",
+        "Files",
+        "Pins"
+      ],
+      "bot": "Inferexaa assistant",
+      "tag": "ASSISTANT",
+      "time": "21:00",
+      "line": "Today's summary is ready. Two parents want a call back.",
+      "card": "Daily summary",
+      "sub": "Thursday · prepared by the assistant",
+      "stats": [
+        [
+          "Enquiries",
+          "12"
+        ],
+        [
+          "Demos booked",
+          "3"
+        ],
+        [
+          "Need a call",
+          "2"
+        ]
+      ]
+    },
+    "list": {
+      "title": "Who to call first",
+      "sub": "Tonight's enquiries",
+      "cols": [
+        "Name",
+        "Course",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Anjali R.",
+          "B.Tech CSE",
+          "Visit booked"
+        ],
+        [
+          "Kiran M.",
+          "Full-stack course",
+          "Wants a call"
+        ],
+        [
+          "Sravani P.",
+          "Data analytics",
+          "Fee question"
+        ],
+        [
+          "Rahul T.",
+          "B.Tech ECE",
+          "New"
+        ],
+        [
+          "Meena S.",
+          "Spoken English",
+          "New"
+        ]
+      ]
+    }
   }
 }
