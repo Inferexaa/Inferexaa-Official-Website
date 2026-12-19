@@ -25,7 +25,7 @@ Everything works without any of these; features stay off or in demo mode.
 | Variable | Project | What it does | Default |
 |---|---|---|---|
 | `RESEND_API_KEY` | both | Sends contact-form enquiries by email (resend.com) | not set: form shows an error and points to WhatsApp |
-| `CONTACT_TO` | both | Where enquiries go | `hello@inferexaa.com` |
+| `CONTACT_TO` | both | Where enquiries go | `inferexaa@gmail.com` |
 | `CONTACT_FROM` | both | Sender, from a domain verified in Resend, e.g. `Inferexaa website <website@inferexaa.com>` | Resend test sender (only delivers to the Resend account's own email) |
 | `CONTACT_WEBHOOK_URL` | both | Optional: also save each enquiry to a Google Sheet / CRM (POSTs JSON) | not set |
 | `LIVE_MENTOR` | Qubirex | `true` turns on the real AI mentor (server side) | off |
@@ -48,7 +48,7 @@ salted hash in memory for an hour). The verify proxy passes back only
 ## TODO(founder)
 
 1. **Email delivery:** create a Resend account, verify the `inferexaa.com` domain (DNS records), add `RESEND_API_KEY`, `CONTACT_FROM` (and optionally `CONTACT_WEBHOOK_URL`) to both Vercel projects. Until then the contact form cannot deliver.
-2. **Phone and WhatsApp:** done. +91 99639 99836 confirmed for both.
+2. **Phone and WhatsApp:** done. +91 99639 99173 confirmed for both.
 3. **Founders:** done. Kakani Mouli Nuthana Sasivadan (Founder & CEO) and Osolla Ganapathi (Co-founder & CTO). Photos fall back to initials if they fail to load.
 4. **Address:** hidden (as decided). If the lawyer needs the registered office on the privacy page, set `showAddress: true`.
 5. **Legal:** privacy policy and terms are drafts marked "for legal review". Lawyer to approve, then remove the banner in `packages/brand/components/LegalPage.astro`.

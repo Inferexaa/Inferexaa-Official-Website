@@ -297,7 +297,7 @@
         },
         {
           "k": "Contact",
-          "v": "hello@inferexaa.com",
+          "v": "inferexaa@gmail.com",
           "mail": true
         }
       ],
@@ -333,13 +333,13 @@
       },
       {
         "k": "Email",
-        "v": "hello@inferexaa.com",
-        "href": "mailto:hello@inferexaa.com"
+        "v": "inferexaa@gmail.com",
+        "href": "mailto:inferexaa@gmail.com"
       },
       {
         "k": "Phone",
-        "v": "+91 99639 99836",
-        "href": "tel:+919963999836"
+        "v": "+91 99639 99173",
+        "href": "tel:+919963999173"
       }
     ]
   },
