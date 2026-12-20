@@ -1,7 +1,8 @@
 ---
-// The whole Qubirex home page for one language (en now; te/ and hi/ in stage 5).
+// The whole Qubirex home page for one language (/, /te/, /hi/).
 import Base from '@inferexaa/brand/layouts/Base.astro';
-import Header from '@inferexaa/brand/components/Header.astro';
+import QxHeader from './QxHeader.astro';
+import QxShowcase from './QxShowcase.astro';
 import Footer from '@inferexaa/brand/components/Footer.astro';
 import SectionHeading from '@inferexaa/brand/components/SectionHeading.astro';
 import WhatsAppButton from '@inferexaa/brand/components/WhatsAppButton.astro';
@@ -14,6 +15,7 @@ import Verify from './Verify.astro';
 interface Props { t: any; lang?: 'en' | 'te' | 'hi' }
 const { t, lang = 'en' } = Astro.props;
 const path = lang === 'en' ? '/' : `/${lang}/`;
+const appUrl = (import.meta.env.PUBLIC_APP_URL || 'https://mvp-v4.vercel.app').replace(/\/$/, '');
 const productSchema = { '@context': 'https://schema.org', '@type': 'Product', name: 'Qubirex', description: t.meta.description, brand: { '@type': 'Brand', name: 'Qubirex' }, url: COMPANY.qubirexUrl, image: `${COMPANY.qubirexUrl}/og-qubirex.png`, manufacturer: { '@type': 'Organization', name: COMPANY.legalName, url: COMPANY.inferexaaUrl } };
 const ICONS: Record<string, string> = {
   students: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
@@ -23,9 +25,10 @@ const ICONS: Record<string, string> = {
 ---
 <Base brand="qubirex" lang={lang} title={t.meta.title} description={t.meta.description} canonical={`${COMPANY.qubirexUrl}${path}`} alternates={{ en: `${COMPANY.qubirexUrl}/`, te: `${COMPANY.qubirexUrl}/te/`, hi: `${COMPANY.qubirexUrl}/hi/` }} ogImage={`${COMPANY.qubirexUrl}/og-qubirex.png`}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(productSchema)} />
-  <Header slot="header" brand="qubirex" lang={lang} home={path} links={[{ href: '#journey', label: t.nav.journey }, { href: '#colleges', label: t.nav.colleges }, { href: '#verify', label: t.nav.verify }, { href: '#contact', label: t.nav.contact }]} />
+  <QxHeader slot="header" t={t} lang={lang} home={path} appUrl={appUrl} />
 
   <PassportHero t={t.hero} />
+  <QxShowcase t={t.showcase} appUrl={appUrl} />
 
   <section class="section band" id="journey" aria-labelledby="journey-h">
     <div class="container">

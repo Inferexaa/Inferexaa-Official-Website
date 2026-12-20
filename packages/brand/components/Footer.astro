@@ -24,13 +24,16 @@ const year = new Date().getFullYear();
         <h2>{u.contact}</h2>
         <ul>
           <li><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
-          <li><a href={COMPANY.phoneHref} class="todo" title="TODO(founder): confirm phone">{COMPANY.phone}</a></li>
+          <li><a href={COMPANY.phoneHref}>{COMPANY.phone}</a></li>
         </ul>
       </div>
     </div>
     <div class="legal">
       <span>© {year} {COMPANY.legalName} · CIN {COMPANY.cin}{COMPANY.showAddress ? ` · ${COMPANY.address}` : ''}</span>
       <span><a href="/privacy/">{u.privacy}</a> · <a href="/terms/">{u.terms}</a></span>
+      <nav class="langs" aria-label={u.language}>
+        {[['te', 'తెలుగు', '/te/'], ['hi', 'हिंदी', '/hi/'], ['en', 'English', '/']].map(([code, label, href]) => <a href={href} lang={code} hreflang={code} aria-current={code === lang ? 'true' : undefined}>{label}</a>)}
+      </nav>
     </div>
   </div>
 </footer>

@@ -8,7 +8,10 @@
     "journey": "यह कैसे काम करता है",
     "colleges": "कॉलेजों के लिए",
     "verify": "Passport जाँचें",
-    "contact": "संपर्क"
+    "contact": "संपर्क",
+    "demo": "लाइव डेमो",
+    "book": "डेमो बुक करें",
+    "menu": "मेनू"
   },
   "hero": {
     "kicker": "Qubirex · उच्चारण “क्यू-ब्रिक्स”",
@@ -223,5 +226,59 @@
     "note": "Inferexaa Private Limited का प्रोडक्ट।",
     "product": "Qubirex",
     "company": "Inferexaa"
+  },
+  "showcase": {
+    "aria": "Qubirex ऐप की असली स्क्रीन, नमूना डेटा के साथ",
+    "badge": "असली ऐप · नमूना डेटा",
+    "title": "Qubirex को काम करते देखिए",
+    "lead": "ये Qubirex ऐप की असली स्क्रीन हैं, नमूना छात्रों के साथ। लाइव डेमो खोलिए और छात्र, कॉलेज या कंपनी बनकर क्लिक कीजिए।",
+    "live": "लाइव डेमो खोलें",
+    "book": "कॉलेज डेमो बुक करें",
+    "scenesLabel": "एक स्क्रीन चुनें",
+    "pause": "रोकें",
+    "play": "चलाएँ",
+    "newtab": "नए टैब में खुलता है",
+    "scenes": [
+      {
+        "key": "lesson",
+        "tab": "सीखें",
+        "title": "हिंदी में Java का पाठ",
+        "note": "रोज़ की हिंदी में समझाया गया। कोड अंग्रेज़ी में ही रहता है।",
+        "img": "/showcase/lesson-hi.webp",
+        "path": "/learn/lesson/jv-m1-l3"
+      },
+      {
+        "key": "session",
+        "tab": "अभ्यास",
+        "title": "Professor Qubirex के साथ वॉइस सेशन",
+        "note": "छात्र बोलकर समझते हैं, फिर एक नया चेक देते हैं।",
+        "img": "/showcase/session-hi.webp",
+        "path": "/learn/session"
+      },
+      {
+        "key": "readiness",
+        "tab": "तैयार?",
+        "title": "किसी रोल के लिए तैयारी",
+        "note": "हुनर के हिसाब से: छात्र कहाँ है, और कंपनियाँ क्या माँगती हैं।",
+        "img": "/showcase/readiness-hi.webp",
+        "path": "/learn/readiness"
+      },
+      {
+        "key": "college",
+        "tab": "कॉलेज",
+        "title": "प्लेसमेंट अधिकारी का होम",
+        "note": "कौन लगभग तैयार है, कौन रुक गया है, और आगे क्या करना है।",
+        "img": "/showcase/college-hi.webp",
+        "path": "/institution/home"
+      },
+      {
+        "key": "verify",
+        "tab": "जाँचें",
+        "title": "Capability Passport की जाँच",
+        "note": "कोई भी पुष्टि कर सकता है कि Passport असली है और बदला नहीं गया।",
+        "img": "/showcase/verify-hi.webp",
+        "path": "/verify/QBX-X9V6GYCHCJ0D"
+      }
+    ]
   }
 }
