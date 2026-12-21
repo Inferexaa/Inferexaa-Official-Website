@@ -7,7 +7,10 @@
     "journey": "How it works",
     "colleges": "For colleges",
     "verify": "Verify a Passport",
-    "contact": "Contact"
+    "contact": "Contact",
+    "demo": "Live demo",
+    "book": "Book a demo",
+    "menu": "Menu"
   },
   "hero": {
     "kicker": "Qubirex · said “KYOO-bricks”",
@@ -222,5 +225,59 @@
     "note": "A product of Inferexaa Private Limited.",
     "product": "Qubirex",
     "company": "Inferexaa"
+  },
+  "showcase": {
+    "aria": "Real screens from the Qubirex app, with sample data",
+    "badge": "Real app · sample data",
+    "title": "See Qubirex in action",
+    "lead": "These are real screens from the Qubirex app, filled with sample students. Open the live demo and click around as a student, a college or an employer.",
+    "live": "Open the live demo",
+    "book": "Book a college demo",
+    "scenesLabel": "Choose a screen",
+    "pause": "Pause",
+    "play": "Play",
+    "newtab": "opens in a new tab",
+    "scenes": [
+      {
+        "key": "lesson",
+        "tab": "Learn",
+        "title": "A Java lesson in Telugu",
+        "note": "Explained in everyday Telugu. The code stays in English.",
+        "img": "/showcase/lesson-te.webp",
+        "path": "/learn/lesson/jv-m1-l3"
+      },
+      {
+        "key": "session",
+        "tab": "Practise",
+        "title": "A voice session with Professor Qubirex",
+        "note": "Students talk it through out loud, then take a fresh check.",
+        "img": "/showcase/session-en.webp",
+        "path": "/learn/session"
+      },
+      {
+        "key": "readiness",
+        "tab": "Ready?",
+        "title": "Readiness for a role",
+        "note": "Skill by skill: where the student is, and what employers ask.",
+        "img": "/showcase/readiness-en.webp",
+        "path": "/learn/readiness"
+      },
+      {
+        "key": "college",
+        "tab": "Colleges",
+        "title": "The placement officer's home",
+        "note": "Who is nearly ready, who has gone quiet, and what to do next.",
+        "img": "/showcase/college-en.webp",
+        "path": "/institution/home"
+      },
+      {
+        "key": "verify",
+        "tab": "Verify",
+        "title": "Checking a Capability Passport",
+        "note": "Anyone can confirm a Passport is genuine and unchanged.",
+        "img": "/showcase/verify-en.webp",
+        "path": "/verify/QBX-1551V5F1G77X"
+      }
+    ]
   }
 }

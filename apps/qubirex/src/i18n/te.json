@@ -8,7 +8,10 @@
     "journey": "ఎలా పనిచేస్తుంది",
     "colleges": "కాలేజీల కోసం",
     "verify": "Passport ని ధృవీకరించండి",
-    "contact": "సంప్రదించండి"
+    "contact": "సంప్రదించండి",
+    "demo": "లైవ్ డెమో",
+    "book": "డెమో బుక్ చేయండి",
+    "menu": "మెనూ"
   },
   "hero": {
     "kicker": "Qubirex · ఉచ్చారణ “క్యూ-బ్రిక్స్”",
@@ -223,5 +226,59 @@
     "note": "Inferexaa Private Limited ప్రోడక్ట్.",
     "product": "Qubirex",
     "company": "Inferexaa"
+  },
+  "showcase": {
+    "aria": "Qubirex యాప్ నుంచి నిజమైన స్క్రీన్‌లు, నమూనా డేటాతో",
+    "badge": "నిజమైన యాప్ · నమూనా డేటా",
+    "title": "Qubirex పనిచేయడం చూడండి",
+    "lead": "ఇవి Qubirex యాప్ నుంచి నిజమైన స్క్రీన్‌లు, నమూనా విద్యార్థులతో. లైవ్ డెమో తెరిచి విద్యార్థిగా, కాలేజీగా లేదా కంపెనీగా క్లిక్ చేసి చూడండి.",
+    "live": "లైవ్ డెమో తెరవండి",
+    "book": "కాలేజ్ డెమో బుక్ చేయండి",
+    "scenesLabel": "ఒక స్క్రీన్ ఎంచుకోండి",
+    "pause": "ఆపండి",
+    "play": "ప్లే",
+    "newtab": "కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది",
+    "scenes": [
+      {
+        "key": "lesson",
+        "tab": "నేర్చుకోండి",
+        "title": "తెలుగులో Java పాఠం",
+        "note": "రోజువారీ తెలుగులో వివరణ. కోడ్ ఇంగ్లీష్‌లోనే ఉంటుంది.",
+        "img": "/showcase/lesson-te.webp",
+        "path": "/learn/lesson/jv-m1-l3"
+      },
+      {
+        "key": "session",
+        "tab": "సాధన",
+        "title": "Professor Qubirexతో వాయిస్ సెషన్",
+        "note": "విద్యార్థులు బయటకు మాట్లాడి అర్థం చేసుకుని, తర్వాత కొత్త చెక్ రాస్తారు.",
+        "img": "/showcase/session-te.webp",
+        "path": "/learn/session"
+      },
+      {
+        "key": "readiness",
+        "tab": "సిద్ధమా?",
+        "title": "ఒక రోల్‌కు సిద్ధత",
+        "note": "నైపుణ్యం వారీగా: విద్యార్థి ఎక్కడ ఉన్నారు, కంపెనీలు ఏం అడుగుతాయి.",
+        "img": "/showcase/readiness-te.webp",
+        "path": "/learn/readiness"
+      },
+      {
+        "key": "college",
+        "tab": "కాలేజీలు",
+        "title": "ప్లేస్‌మెంట్ ఆఫీసర్ హోమ్",
+        "note": "ఎవరు దాదాపు సిద్ధంగా ఉన్నారు, ఎవరు ఆగిపోయారు, తర్వాత ఏం చేయాలి.",
+        "img": "/showcase/college-te.webp",
+        "path": "/institution/home"
+      },
+      {
+        "key": "verify",
+        "tab": "ధృవీకరణ",
+        "title": "Capability Passport చెక్ చేయడం",
+        "note": "Passport నిజమైనదో, మారలేదో ఎవరైనా నిర్ధారించవచ్చు.",
+        "img": "/showcase/verify-te.webp",
+        "path": "/verify/QBX-G0YKZK6JGV2Z"
+      }
+    ]
   }
 }

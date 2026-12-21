@@ -45,7 +45,7 @@ const LANGS = [['en', 'English'], ['te', 'తెలుగు'], ['hi', 'हि�
   .box { display: flex; gap: .5rem; padding: .4rem; border-radius: var(--radius-pill); background: var(--s1); border: 1px solid var(--line-strong); }
   .box input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: 400 1rem var(--font-body); padding: 0 .9rem; min-height: 44px; }
   .box input:focus-visible { outline: none; }
-  .box:focus-within { border-color: var(--accent); }
+  .box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .3); }
   .row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
   .lbl { color: var(--muted); font-size: var(--fs-small); }
   .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); padding: 3px; }

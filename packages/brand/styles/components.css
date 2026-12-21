@@ -68,3 +68,8 @@
 .site-footer .legal { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--line); display: grid; gap: .35rem; font-size: var(--fs-xs); }
 .todo { outline: 1px dashed rgba(var(--accent-rgb), .7); outline-offset: 2px; border-radius: 4px; }
 
+
+/* Footer language links (the header no longer has a language switch on either home page). */
+.site-footer .langs { display: flex; gap: .3rem; flex-wrap: wrap; }
+.site-footer .langs a { padding: .3rem .65rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .12); font-family: 'Anek UI', var(--font-body); font-weight: 600; }
+.site-footer .langs a[aria-current="true"] { color: var(--text); border-color: rgba(var(--accent-rgb), .5); }

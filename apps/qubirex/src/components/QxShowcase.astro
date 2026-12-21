@@ -1,0 +1,187 @@
+---
+// "See Qubirex in action": the same cinematic stage as the Inferexaa showcase,
+// but every scene is a REAL screen from the Qubirex app (demo profiles, sample
+// data), captured in the page's language. Each sits in a browser frame showing
+// its real address, pans slowly, and gets a short note. The buttons open the
+// live demo of the real app (PUBLIC_APP_URL/demo) in a new tab.
+// Screenshots load only when the stage nears the screen (keeps first paint
+// fast); a <noscript> copy shows them without JS. Pauses off-screen and in hidden tabs; no auto-advance or pan with reduced
+// motion; without JS all five screens are shown in a grid.
+interface Props { t: any; appUrl: string }
+const { t, appUrl } = Astro.props;
+const host = appUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const demo = `${appUrl}/demo`;
+---
+<section class="section qx-show" id="see" aria-labelledby="see-h">
+  <div class="container">
+    <div class="stage" data-stage role="region" aria-label={t.aria}>
+      <div class="top">
+        <span class="badge">{t.badge}</span>
+        <div class="ctrl">
+          <div class="dots" role="group" aria-label={t.scenesLabel}>
+            {t.scenes.map((s: any, i: number) => <button type="button" data-go={i} aria-pressed={String(i === 0)}>{s.tab}</button>)}
+          </div>
+          <button type="button" class="pp" data-pp data-pause={t.pause} data-play={t.play} aria-label={t.pause}>
+            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="scenes">
+        {t.scenes.map((s: any, i: number) => (
+          <figure class:list={['scene', { on: i === 0 }]} data-scene={i}>
+            <div class="frame">
+              <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url"><b>{host}</b>{s.path}</span></div>
+              <div class="view"><img data-src={s.img} alt={s.title} width="1280" height="900" decoding="async" /><noscript><img src={s.img} alt={s.title} width="1280" height="900" loading="lazy" /></noscript></div>
+            </div>
+            <figcaption class="note"><b>{s.title}</b><span>{s.note}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="cap">
+        <h2 id="see-h">{t.title}</h2>
+        <p>{t.lead}</p>
+      </div>
+      <div class="acts">
+        <a class="b1" href={demo} target="_blank" rel="noopener">{t.live} <span aria-hidden="true">↗</span><span class="visually-hidden"> ({t.newtab})</span></a>
+        <a class="b2" href="#contact">{t.book}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .qx-show { padding-top: clamp(1rem, .5rem + 2vw, 2rem); }
+  .stage { position: relative; height: 780px; border-radius: 28px; overflow: hidden; isolation: isolate; color: var(--text);
+    background: radial-gradient(ellipse 70% 55% at 55% 30%, rgba(var(--accent-rgb), .12), transparent 70%), radial-gradient(circle at 10% 100%, rgba(var(--crimson-rgb), .18), transparent 45%), #0a1015;
+    border: 1px solid rgba(255, 255, 255, .07); box-shadow: 0 40px 90px rgba(0, 0, 0, .55); }
+  .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(10, 16, 21, .88) 45%, #0a1015 75%); }
+
+  .top { position: absolute; z-index: 3; top: 18px; left: 22px; right: 18px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .badge { display: inline-flex; align-items: center; gap: .45rem; font-size: .75rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .15); }
+  .ctrl { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+  .dots { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); overflow-x: auto; scrollbar-width: none; }
+  .dots::-webkit-scrollbar { display: none; }
+  .dots button { flex: none; min-height: 32px; padding: 0 .8rem; border: 0; border-radius: 999px; background: transparent; color: rgba(245, 241, 236, .62); font: 600 .8rem var(--font-body); cursor: pointer; white-space: nowrap; }
+  .dots button[aria-pressed="true"] { background: rgba(255, 255, 255, .1); color: var(--text); }
+  .pp { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); color: var(--text); display: grid; place-items: center; cursor: pointer; }
+  .pp svg { width: 14px; height: 14px; } .pp .i-play { display: none; }
+  .stage.paused .pp .i-play { display: block; } .stage.paused .pp .i-pause { display: none; }
+
+  .scenes { position: absolute; inset: 76px 0 205px 0; }
+  .scene { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; padding: 0 1.5rem; opacity: 0; filter: blur(14px); transform: scale(1.05); pointer-events: none;
+    transition: opacity 900ms var(--ease), filter 900ms var(--ease), transform 1400ms var(--ease); }
+  .scene.on { opacity: 1; filter: none; transform: none; pointer-events: auto; }
+  .scene.out { opacity: 0; filter: blur(10px); transform: scale(.96); }
+
+  .frame { position: relative; width: min(860px, 100%); border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .4); }
+  .bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: #1b252e; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
+  .bar i:nth-child(1) { background: #e0604f; } .bar i:nth-child(2) { background: #e9b04a; } .bar i:nth-child(3) { background: #5fb36b; }
+  .url { flex: 1; margin-left: 10px; height: 22px; display: flex; align-items: center; padding: 0 10px; border-radius: 6px; background: rgba(0, 0, 0, .3); color: rgba(245, 241, 236, .55); font: 500 .72rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .url b { color: rgba(245, 241, 236, .85); font-weight: 500; }
+  .view { position: relative; height: 430px; overflow: hidden; }
+  .view img { display: block; width: 100%; height: auto; transform: translateY(0); }
+  .scene.on .view img { animation: pan 7s ease-in-out 600ms both; }
+  @keyframes pan { from { transform: translateY(0); } to { transform: translateY(calc(-1 * var(--pan, 120px))); } }
+
+  .note { position: absolute; z-index: 2; right: max(1.5rem, calc(50% - 470px)); bottom: -14px; max-width: 300px; display: grid; gap: .25rem; padding: .85rem 1rem; border-radius: 14px;
+    background: rgba(18, 26, 33, .78); border: 1px solid rgba(255, 255, 255, .12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 16px 40px rgba(0, 0, 0, .5); }
+  .note b { font: 600 .98rem/1.3 var(--font-display); }
+  :lang(te) .note b, :lang(hi) .note b { font-family: var(--font-body); }
+  .note span { font-size: .86rem; line-height: 1.45; color: rgba(245, 241, 236, .72); }
+  .scene.on .note { animation: rise 700ms var(--ease) 900ms both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+  .cap { position: absolute; z-index: 2; left: clamp(1.4rem, 1rem + 2vw, 3.2rem); bottom: clamp(1.4rem, 1rem + 1.5vw, 2.6rem); max-width: 34rem; display: grid; gap: .7rem; }
+  .cap h2 { font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); line-height: 1.06; letter-spacing: -.025em; }
+  :lang(te) .cap h2, :lang(hi) .cap h2 { line-height: 1.3; letter-spacing: 0; }
+  .cap p { color: rgba(245, 241, 236, .74); font-size: 1rem; }
+  .acts { position: absolute; z-index: 2; right: clamp(1.4rem, 1rem + 2vw, 3.2rem); bottom: clamp(1.4rem, 1rem + 1.5vw, 2.6rem); display: flex; gap: .5rem; }
+  .acts a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: 0 1.05rem; border-radius: 10px; font-size: .9rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .b1 { background: var(--text); color: #121A21; } .b1:hover { background: #fff; color: #121A21; }
+  .b2 { background: rgba(255, 255, 255, .08); color: var(--text); border: 1px solid rgba(255, 255, 255, .1); } .b2:hover { background: rgba(255, 255, 255, .14); color: var(--text); }
+
+  @media (max-width: 900px) {
+    .stage { height: 800px; }
+    .scenes { inset: 76px 0 270px 0; }
+    .cap { right: 1.4rem; bottom: calc(1.4rem + 58px); }
+    .acts { left: 1.4rem; right: auto; bottom: 1.4rem; }
+    .note { right: 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .stage { height: 800px; border-radius: 22px; }
+    .top { flex-direction: column; align-items: stretch; gap: .6rem; }
+    .scenes { inset: 118px 0 330px 0; }
+    .scene { padding: 0 1rem; place-items: start center; }
+    .view { height: 210px; }
+    .bar { height: 28px; } .url { font-size: .64rem; height: 18px; }
+    .note { position: relative; right: auto; bottom: auto; margin-top: .7rem; max-width: none; width: 100%; padding: .7rem .85rem; }
+    .scene { align-content: start; }
+    .cap h2 { font-size: 1.7rem; } .cap p { font-size: .93rem; }
+    .acts { left: 1rem; right: 1rem; flex-wrap: wrap; }
+    .acts a { flex: 1 1 auto; justify-content: center; }
+    .cap { left: 1rem; right: 1rem; bottom: calc(1rem + 108px); }
+  }
+
+  :global(html:not(.js)) .stage { height: auto; padding: 4.5rem 1.2rem 1.5rem; }
+  :global(html:not(.js)) .stage::after, :global(html:not(.js)) .ctrl { display: none; }
+  :global(html:not(.js)) .scenes { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 3rem 2rem; }
+  :global(html:not(.js)) .scene { position: static; opacity: 1; filter: none; transform: none; }
+  :global(html:not(.js)) .view img[data-src] { display: none; }
+  :global(html:not(.js)) .note { position: relative; right: auto; bottom: auto; margin-top: .8rem; max-width: none; }
+  :global(html:not(.js)) .cap, :global(html:not(.js)) .acts { position: static; margin-top: 1.5rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .scene { transition: opacity 1ms; filter: none !important; transform: none !important; }
+    .scene.on .view img, .scene.on .note { animation: none; }
+  }
+</style>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  if (stage) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scenes = [...stage.querySelectorAll<HTMLElement>('[data-scene]')];
+    const dots = [...stage.querySelectorAll<HTMLButtonElement>('[data-go]')];
+    const pp = stage.querySelector<HTMLButtonElement>('[data-pp]')!;
+    const SCENE_MS = 7000;
+    let cur = 0, timer = 0, onScreen = false, paused = reduce;
+    // Pan each screenshot by how much taller it is than its window (set per size).
+    const setPan = () => scenes.forEach(s => { const v = s.querySelector<HTMLElement>('.view')!; const img = v.querySelector('img')!; const extra = Math.max(0, img.getBoundingClientRect().height - v.clientHeight); v.style.setProperty('--pan', `${Math.round(extra * .6)}px`); });
+    // Fetch the screenshots only once the stage is on screen and the page has loaded.
+    let loaded = false;
+    const loadShots = () => {
+      if (loaded) return;
+      const go = () => { loaded = true; scenes.forEach(s => { const img = s.querySelector<HTMLImageElement>('img[data-src]'); if (img && !img.src) { img.addEventListener('load', setPan, { once: true }); img.src = img.dataset.src!; } }); };
+      if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+    };
+    const show = (i: number) => {
+      scenes.forEach((s, j) => {
+        if (j === i) { s.classList.remove('out', 'on'); void s.offsetWidth; s.classList.add('on'); }
+        else if (s.classList.contains('on')) { s.classList.remove('on'); s.classList.add('out'); }
+        else s.classList.remove('out');
+        s.setAttribute('aria-hidden', String(j !== i));
+      });
+      dots.forEach((d, j) => d.setAttribute('aria-pressed', String(j === i)));
+      // Keep the active scene button visible inside the button row only (never scroll the page).
+      const row = dots[i].parentElement!; const b = dots[i];
+      if (b.offsetLeft < row.scrollLeft || b.offsetLeft + b.offsetWidth > row.scrollLeft + row.clientWidth) row.scrollLeft = b.offsetLeft - 8;
+      cur = i;
+    };
+    const schedule = () => { clearTimeout(timer); if (!paused && onScreen && !document.hidden) timer = window.setTimeout(() => { show((cur + 1) % scenes.length); schedule(); }, SCENE_MS); };
+    const setPaused = (p: boolean) => { paused = p; stage.classList.toggle('paused', p); pp.setAttribute('aria-label', p ? pp.dataset.play! : pp.dataset.pause!); if (p) clearTimeout(timer); else schedule(); };
+    dots.forEach(d => d.addEventListener('click', () => { show(Number(d.dataset.go)); schedule(); }));
+    pp.addEventListener('click', () => setPaused(!paused));
+    new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      if (onScreen) { loadShots(); setPan(); show(cur); schedule(); }
+      else clearTimeout(timer);
+    }).observe(stage);
+    addEventListener('resize', setPan);
+    document.addEventListener('visibilitychange', () => (document.hidden ? clearTimeout(timer) : schedule()));
+    setPaused(paused);
+  }
+</script>

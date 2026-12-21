@@ -13,12 +13,6 @@ const SKILLS: string[] = t.card.skills;
 const EVIDENCE_ID = 'QBX-7K2M9P4R8T1K'; // sample, valid format (Crockford base32 + check character)
 ---
 <section class="qhero" aria-labelledby="qhero-title" data-qhero>
-  <div class="letters" aria-hidden="true">
-    <span lang="te" class="l1" data-w="నేర్చుకో"></span>
-    <span lang="hi" class="l2" data-w="सीखो"></span>
-    <span lang="te" class="l3" data-w="నిరూపించు"></span>
-    <span lang="hi" class="l4" data-w="साबित करो"></span>
-  </div>
   <div class="container grid">
     <div class="copy">
       <p class="kicker">{t.kicker}</p>
@@ -58,7 +52,7 @@ const EVIDENCE_ID = 'QBX-7K2M9P4R8T1K'; // sample, valid format (Crockford base3
 </section>
 
 <style>
-  .qhero { position: relative; overflow: hidden; padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(3.5rem, 2rem + 6vw, 7rem); isolation: isolate; }
+  .qhero { position: relative; overflow: hidden; padding-block: calc(78px + clamp(2rem, 1.5rem + 3vw, 4.5rem)) clamp(3.5rem, 2rem + 6vw, 7rem); isolation: isolate; }
   .grid { display: grid; gap: clamp(2.5rem, 2rem + 3vw, 4rem); grid-template-columns: 1.05fr .95fr; align-items: center; }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
   .copy { display: grid; gap: var(--space-6); }
@@ -67,13 +61,6 @@ const EVIDENCE_ID = 'QBX-7K2M9P4R8T1K'; // sample, valid format (Crockford base3
   .copy .lead { max-width: 46ch; }
 
   /* Idea 3: script as design. Decoration only, very low opacity, cropped. */
-  .letters { position: absolute; inset: 0; z-index: -1; pointer-events: none; font-family: 'Anek UI', var(--font-body); font-weight: 600; color: var(--text); opacity: .05; user-select: none; }
-  .letters span::before { content: attr(data-w); }
-  .letters span { position: absolute; white-space: nowrap; line-height: 1; transform: translate3d(0, calc(var(--p, 1) * var(--drift, -40px)), 0); }
-  .l1 { font-size: clamp(7rem, 4rem + 14vw, 18rem); top: -4%; left: -6%; --drift: -30px; }
-  .l2 { font-size: clamp(6rem, 3rem + 11vw, 14rem); bottom: -8%; right: -4%; --drift: -55px; }
-  .l3 { font-size: clamp(4rem, 2rem + 7vw, 9rem); bottom: 12%; left: 30%; --drift: -20px; }
-  .l4 { font-size: clamp(3.5rem, 2rem + 5vw, 7rem); top: 10%; right: 2%; --drift: -45px; }
   @media (max-width: 900px) { .l3, .l4 { display: none; } }
 
   /* Idea 1: the Passport card. --p comes from the scroll script (1 = finished). */
@@ -109,7 +96,7 @@ const EVIDENCE_ID = 'QBX-7K2M9P4R8T1K'; // sample, valid format (Crockford base3
   :global(.js) .qhero[data-live] li.is-stamped { animation: press 260ms var(--ease); }
   @keyframes stamp { 0% { opacity: 0; transform: rotate(-12deg) scale(1.8); } 60% { opacity: 1; transform: rotate(-12deg) scale(.92); box-shadow: 0 0 0 10px rgba(var(--crimson-rgb), .22); } 100% { opacity: 1; transform: rotate(-12deg) scale(1); box-shadow: 0 0 0 3px rgba(var(--crimson-rgb), .18); } }
   @keyframes press { 50% { transform: translateY(1px); } }
-  @media (prefers-reduced-motion: reduce) { .card3d { transform: rotateY(14deg) rotateX(-2deg); } .letters span { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .card3d { transform: rotateY(14deg) rotateX(-2deg); } }
 </style>
 
 <script>
