@@ -4,8 +4,8 @@ Two static sites in one repository (Astro, npm workspaces):
 
 | Site | Folder | Domain | Vercel project |
 |---|---|---|---|
-| Inferexaa (company) | `apps/inferexaa` | inferexaa.com | `inferexaa-official-website` (root of repo, see `vercel.json`) |
-| Qubirex (product) | `apps/qubirex` | qubriex.com (note spelling) | `qubirex-website` (root directory `apps/qubirex`) |
+| Inferexaa (company) | `apps/inferexaa` | not confirmed; today inferexaa-official-website.vercel.app (`PUBLIC_INFEREXAA_SITE_URL`) | `inferexaa-official-website` (root of repo, see `vercel.json`) |
+| Qubirex (product) | `apps/qubirex` | not confirmed; today qubirex-website.vercel.app (`PUBLIC_QUBIREX_SITE_URL`) | `qubirex-website` (root directory `apps/qubirex`) |
 
 Shared design system, components, legal pages and server code live in `packages/brand`.
 Each site has English (`/`), Telugu (`/te/`) and Hindi (`/hi/`) home pages, plus
@@ -53,8 +53,8 @@ salted hash in memory for an hour). The verify proxy passes back only
 4. **Address:** hidden (as decided). If the lawyer needs the registered office on the privacy page, set `showAddress: true`.
 5. **Legal:** privacy policy and terms are drafts marked "for legal review". Lawyer to approve, then remove the banner in `packages/brand/components/LegalPage.astro`.
 6. **Translations:** Telugu and Hindi need a native speaker's approval (`docs/translation-review/`). Then set `needs_review` to false.
-7. **Qubirex domain:** the domain is spelled `qubriex.com`. Confirm that is intended (the brand is "Qubirex"), and add the DNS records shown in Vercel.
-8. **inferexaa.com:** the domain is **not attached** to the `inferexaa-official-website` Vercel project (its only domain is `inferexaa-official-website.vercel.app`). Add `inferexaa.com` (and `www`) under Project → Settings → Domains and update DNS at the registrar as Vercel shows. Nothing in the site blocks indexing. The old `index.html`, `privacy.html`, `terms.html` and `assets/` at the repo root can then be deleted.
+7. **Qubirex domain:** the brand is Qubirex (q-u-b-i-r-e-x). The earlier misspelt domain was removed from the code (fault 3 of Sasi's fix list, 26 Dec 2026). Once the company's own domain is confirmed and attached in Vercel, set `PUBLIC_QUBIREX_SITE_URL` on both website projects (the Inferexaa site links to Qubirex too) and redeploy. Every link, canonical tag, sitemap and robots.txt follows it (`packages/brand/sites.js`).
+8. **inferexaa.com:** the domain is **not attached** to the `inferexaa-official-website` Vercel project (its only domain is `inferexaa-official-website.vercel.app`). If the company owns `inferexaa.com`, add it (and `www`) under Project → Settings → Domains, update DNS at the registrar as Vercel shows, then set `PUBLIC_INFEREXAA_SITE_URL=https://inferexaa.com` on both website projects and redeploy. Nothing in the site blocks indexing. The old `index.html`, `privacy.html`, `terms.html` and `assets/` at the repo root can then be deleted.
 9. **AI mentor:** only after approving Gemini billing: set `GEMINI_API_KEY`, `LIVE_MENTOR=true`, `PUBLIC_LIVE_MENTOR=true` on the Qubirex project and redeploy. Update the privacy page sentence about the mentor at the same time (it already describes this case).
 10. **Verify:** when the app's Passport verification is live for real students, set `VERIFY_LIVE=true` and `PUBLIC_VERIFY_LIVE=true`.
 11. **Analytics:** none installed. If wanted, Vercel Web Analytics (cookie-free) can be turned on; update the privacy page first.

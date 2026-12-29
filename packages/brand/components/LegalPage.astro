@@ -7,9 +7,10 @@ import Footer from './Footer.astro';
 import { COMPANY, FOUNDERS } from '../company.js';
 interface Props { brand: 'inferexaa' | 'qubirex'; kind: 'privacy' | 'terms' }
 const { brand, kind } = Astro.props;
-const site = brand === 'qubirex' ? 'qubriex.com' : 'inferexaa.com';
 const name = brand === 'qubirex' ? 'Qubirex' : 'Inferexaa';
 const base = brand === 'qubirex' ? COMPANY.qubirexUrl : COMPANY.inferexaaUrl;
+// The site's own address, from the one setting (packages/brand/sites.js).
+const site = new URL(base).host;
 const title = kind === 'privacy' ? 'Privacy policy' : 'Terms of use';
 const UPDATED = '17 December 2026';
 const office = COMPANY.showAddress ? `, ${COMPANY.address}` : '';
