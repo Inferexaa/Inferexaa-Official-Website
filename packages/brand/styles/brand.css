@@ -76,25 +76,50 @@
   --gutter: clamp(16px, 4vw, 40px);
   --maxw: 1180px;
 }
-/* Qubirex: its own logo colours, exact values from the Qubirex app tokens. */
+/* Qubirex: cream theme, the same --qx-* palette as the Qubirex app
+   (frontend/src/styles/tokens.css in Qubriex/MVP_V4). Keep the two in step.
+   Rules: orange and gold are fills only, never text. Text, links and buttons
+   use --qx-primary #C4302A (5.24:1 on cream) or --qx-primary-hover #BC1F3D.
+   Gold only for the Passport card and Verified. The Inferexaa site above keeps
+   its own dark phoenix palette. */
 [data-brand="qubirex"] {
-  --accent: #F89833;        /* logo orange: links, kickers, key lines. 8.0:1 on --s0, 6.1:1 on --s3 */
-  --accent-strong: #FAAE73; /* hover (app token accent-300) */
-  --primary: #C4302A;       /* the app's button red (logo red, strong) */
-  --primary-hover: #A8203C; /* app hover / crimson ink */
-  --on-primary: #ffffff;    /* 5.5:1 on --primary */
-  --crimson: #BC1F3D;       /* logo crimson: stamps, fills; never text on dark */
-  --wine: #7D1A2E;          /* app accent-900, deepest crimson */
-  --on-crimson: #ffffff;    /* 6.2:1 on --crimson */
-  --gold: #c79a57;          /* special: the Passport card's edge and seal only */
-  --logo-gradient: linear-gradient(135deg, #F89833 0%, #F1592D 40%, #E73B2B 70%, #BC1F3D 100%);
-  --accent-rgb: 248, 152, 51;
+  --qx-flame-1: #F89833; --qx-flame-2: #F1592D; --qx-flame-3: #BC1F3D;
+  --qx-primary: #C4302A; --qx-primary-hover: #BC1F3D; --qx-primary-press: #9E1A33; --qx-primary-tint: #FBEAE6; --qx-on-primary: #FFFFFF;
+  --qx-accent: #F89833; --qx-accent-tint: #FDF0E2;
+  --qx-gold: #C79A57; --qx-gold-bg: #F5ECD9; --qx-gold-ink: #7A5A24;
+  --qx-bg: #FAF9F5; --qx-card: #FFFFFF; --qx-raised: #F0EEE6; --qx-raised-2: #E8E5DB;
+  --qx-border: #E5E2D9; --qx-border-strong: #8D897E;
+  --qx-text: #1F1E1D; --qx-muted: #5E5D59; --qx-faint: #6F6D67;
+  --qx-code-bg: #F4F2EC; --qx-code-ink: #2B2A27;
+  --qx-gradient: linear-gradient(135deg, #F89833 0%, #F1592D 45%, #BC1F3D 100%);
+  --qx-gradient-text: linear-gradient(90deg, #F1592D 0%, #BC1F3D 100%);
+  --qx-hover-wash: rgba(31, 30, 29, 0.05);
+  --qx-glass: rgba(250, 249, 245, 0.82);
+  --qx-shadow-sm: 0 1px 2px rgba(31, 30, 29, 0.05);
+  --qx-shadow-md: 0 4px 14px -4px rgba(31, 30, 29, 0.08);
+  --qx-shadow-lg: 0 12px 30px -10px rgba(31, 30, 29, 0.12);
+  --ok: #287045; --ok-bg: #E6F3EB; --info: #2F5F8A; --info-bg: #E6EEF6;
+
+  /* The shared component names, pointed at the palette. */
+  --accent: var(--qx-primary);         /* links, kickers, key lines: text, so red */
+  --accent-strong: var(--qx-primary-hover);
+  --primary: var(--qx-primary);
+  --primary-hover: var(--qx-primary-hover);
+  --on-primary: var(--qx-on-primary);
+  --crimson: var(--qx-flame-3);        /* stamps and fills */
+  --wine: var(--qx-primary-press);
+  --on-crimson: #FFFFFF;               /* 6.2:1 on --crimson */
+  --gold: var(--qx-gold);
+  --logo-gradient: var(--qx-gradient);
+  --accent-rgb: 248, 152, 51;          /* orange, for soft fills only */
   --crimson-rgb: 188, 31, 61;
   --gold-rgb: 199, 154, 87;
-  /* Surfaces: cool ink scale from the Qubirex app's dark tokens. */
-  --s0: #121A21; --s1: #17222B; --s2: #1B252E; --s3: #22303B; --ink: #0d1318;
-  --text: #F5F1EC;          /* 15.6:1 on --s0, 12.0:1 on --s3 */
-  --muted: #A9B4BD;         /* 8.3:1 on --s0, 6.4:1 on --s3 */
+  --s0: var(--qx-bg); --s1: var(--qx-card); --s2: var(--qx-raised); --s3: var(--qx-raised-2); --ink: var(--qx-raised);
+  --text: var(--qx-text);              /* 15.8:1 on cream */
+  --muted: var(--qx-muted);            /* 6.26:1 on cream, 5.67:1 on raised */
+  --line: var(--qx-border);
+  --line-strong: var(--qx-border-strong);
+  color-scheme: light;
 }
 
 /* ── Base ───────────────────────────────────────────────────────────────── */

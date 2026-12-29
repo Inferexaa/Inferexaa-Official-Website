@@ -15,7 +15,7 @@ const [pBg, pFg] = PRIMARY[brand];
 const [cBg, cFg] = CRIMSON[brand];
 ---
 <section class="section"><div class="container">
-  <SectionHeading kicker="Design system" title={`${brand === 'qubirex' ? 'Qubirex' : 'Inferexaa'} · tokens and components`} lead={brand === 'qubirex' ? 'Cool dark ink from the Qubirex app, with the Qubirex logo colours as accents. Gold only on the Passport card.' : 'Warm near-black from inferexaa.com, with the phoenix logo colours as accents. Gold only on the one primary button.'} />
+  <SectionHeading kicker="Design system" title={`${brand === 'qubirex' ? 'Qubirex' : 'Inferexaa'} · tokens and components`} lead={brand === 'qubirex' ? 'Cream theme shared with the Qubirex app (--qx-* tokens). Red for text and buttons, orange as fills only, gold only on the Passport card.' : 'Warm near-black from inferexaa.com, with the phoenix logo colours as accents. Gold only on the one primary button.'} />
 
   <h3 class="sheet-h">Accents (from the {brand === 'qubirex' ? 'Qubirex' : 'phoenix'} logo)</h3>
   <div class="swatches">
@@ -25,7 +25,7 @@ const [cBg, cFg] = CRIMSON[brand];
   <div class="logo-bar" aria-hidden="true" style="height:6px;border-radius:6px;background:var(--logo-gradient);margin-top:var(--space-4);max-width:360px"></div>
   <h3 class="sheet-h">Surfaces</h3>
   <div class="swatches">
-    {surfaces.map(([n, h]) => <div class="sw"><span class="chip" style={`background:${h};border:1px solid rgba(255,255,255,.12)`}></span><b>{n}</b><code>{h}</code></div>)}
+    {surfaces.map(([n, h]) => <div class="sw"><span class="chip" style={`background:${h};border:1px solid var(--line)`}></span><b>{n}</b><code>{h}</code></div>)}
   </div>
 
   <h3 class="sheet-h">Text on every surface (WCAG contrast, 4.5:1 needed)</h3>
