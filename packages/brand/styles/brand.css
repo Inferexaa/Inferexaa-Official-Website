@@ -77,7 +77,7 @@
   --maxw: 1180px;
 }
 /* Qubirex: cream theme, the same --qx-* palette as the Qubirex app
-   (frontend/src/styles/tokens.css in Qubriex/MVP_V4). Keep the two in step.
+   (frontend/src/styles/tokens.css in the MVP_V4 app repo). Keep the two in step.
    Rules: orange and gold are fills only, never text. Text, links and buttons
    use --qx-primary #C4302A (5.24:1 on cream) or --qx-primary-hover #BC1F3D.
    Gold only for the Passport card and Verified. The Inferexaa site above keeps
