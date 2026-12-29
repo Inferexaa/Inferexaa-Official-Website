@@ -120,3 +120,9 @@ cards, About with a facts panel, the CTA band, a two-column contact and a
 four-column footer. All Inferexaa-only components live in
 `apps/inferexaa/src/components/Ix*.astro`; the Qubirex site is unchanged.
 New Telugu/Hindi strings for review: `docs/translation-review/inferexaa-new-strings-redesign.csv`.
+
+## Private until publication (Fault 4, Sasi's fix list, 26 Dec 2026)
+
+- Every page is `noindex` (header, robots.txt, meta) until `PUBLIC_ALLOW_INDEXING=true` is set in the Vercel project and the `X-Robots-Tag` header is removed from `vercel.json` / `apps/qubirex/vercel.json`.
+- Access-code gate: `middleware.js` (Inferexaa project) and `apps/qubirex/middleware.js` (Qubirex project), logic in `packages/brand/server/accessGate.js`. OFF until `ACCESS_GATE_CODE` (16+ random characters, Sensitive, Production and Preview) is set in each project and it is redeployed. Full steps: `docs/qa/FAULT4_PRIVATE_ACCESS.md` in the app repo.
+- The privacy and terms pages still say "Draft for legal review" while the contact form is live: needs the lawyer's sign-off, or keep the gate on until then.
