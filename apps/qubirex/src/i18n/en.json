@@ -78,6 +78,7 @@
     "kicker": "Try it",
     "title": "Ask Professor Qubirex",
     "lead": "Type a doubt, or tap one of the samples, and pick a language. She answers the way she teaches in the app.",
+    "leadSamples": "Tap a sample doubt and pick a language. She answers the way she teaches in the app.",
     "placeholder": "Type your doubt…",
     "ask": "Ask",
     "samples": "Sample doubts",
@@ -88,7 +89,9 @@
     "name": "Professor Qubirex",
     "you": "You",
     "busy": "Thinking…",
-    "limit": "That is all for now. Please try again in an hour."
+    "limit": "That is all for now. Please try again in an hour.",
+    "ownQuestion": "Want to ask your own question? Ask it in the live demo, with sample data and no sign-up.",
+    "tryDemo": "Try the live demo"
   },
   "audiences": {
     "kicker": "Who it is for",

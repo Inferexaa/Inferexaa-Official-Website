@@ -39,8 +39,9 @@ const ICONS: Record<string, string> = {
 
   <section class="section" id="ask" aria-labelledby="ask-h" data-book={t.professor.bookDemo}>
     <div class="container">
-      <SectionHeading id="ask-h" kicker={t.professor.kicker} title={t.professor.title} lead={t.professor.lead} />
-      <Professor t={t.professor} lang={lang} />
+      {/* Fault 9: while the mentor is not live, no free-text box: only the samples and the live demo. */}
+      <SectionHeading id="ask-h" kicker={t.professor.kicker} title={t.professor.title} lead={import.meta.env.PUBLIC_LIVE_MENTOR === 'true' ? t.professor.lead : t.professor.leadSamples} />
+      <Professor t={t.professor} lang={lang} appUrl={appUrl} />
     </div>
   </section>
 

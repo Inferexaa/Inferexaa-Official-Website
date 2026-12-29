@@ -2,23 +2,28 @@
 // "Ask Professor Qubirex" (design idea 4). Demo mode (LIVE_MENTOR off, the
 // default): the five sample doubts are answered from prepared answers in
 // i18n/professor.json, in English, Telugu or Hindi; any other question gets a
-// polite "book a demo" reply. When the founder turns LIVE_MENTOR on, the page
+// polite "book a demo" reply. Fault 9 (Sasi's fix list, 26 Dec 2026): in demo
+// mode there is no free-text box (a visitor could type a question the page
+// cannot answer); the samples and a "Try the live demo" link stand instead.
+// When the founder turns LIVE_MENTOR on, the box comes back and the page
 // calls /api/mentor (a serverless function with the key in Vercel env, a rate
 // limit and no logging of personal data); the browser never calls an AI API.
 import P from '../i18n/professor.json';
-interface Props { t: any; lang?: 'en' | 'te' | 'hi' }
-const { t, lang = 'en' } = Astro.props;
+interface Props { t: any; lang?: 'en' | 'te' | 'hi'; appUrl?: string }
+const { t, lang = 'en', appUrl = 'https://mvp-v4.vercel.app' } = Astro.props;
 const LIVE = import.meta.env.PUBLIC_LIVE_MENTOR === 'true';
 const first = P.doubts[0];
 const LANGS = [['en', 'English'], ['te', 'తెలుగు'], ['hi', 'हिंदी']];
 ---
 <div class="prof" data-prof data-live={LIVE ? '1' : '0'} data-limit={t.limit} data-answers={JSON.stringify(P)}>
   <div class="ask">
-    <form class="box" data-ask>
-      <label class="visually-hidden" for="doubt">{t.placeholder}</label>
-      <input id="doubt" name="q" maxlength="300" placeholder={t.placeholder} autocomplete="off" />
-      <button class="btn btn-primary" type="submit">{t.ask}</button>
-    </form>
+    {LIVE && (
+      <form class="box" data-ask>
+        <label class="visually-hidden" for="doubt">{t.placeholder}</label>
+        <input id="doubt" name="q" maxlength="300" placeholder={t.placeholder} autocomplete="off" />
+        <button class="btn btn-primary" type="submit">{t.ask}</button>
+      </form>
+    )}
     <div class="row">
       <span class="lbl" id="prof-lang">{t.lang}</span>
       <div class="seg" role="group" aria-labelledby="prof-lang">
@@ -29,7 +34,13 @@ const LANGS = [['en', 'English'], ['te', 'తెలుగు'], ['hi', 'हि�
     <ul class="chips">
       {P.doubts.map(d => <li><button type="button" class="chip" data-doubt={d.id}>{(d.q as any)[lang]}</button></li>)}
     </ul>
-    {!LIVE && <p class="demo">{t.demo}</p>}
+    {!LIVE && (
+      <div class="own" data-own-question>
+        <p>{t.ownQuestion}</p>
+        <a class="btn btn-primary" href={`${appUrl}/demo`} data-try-demo>{t.tryDemo} →</a>
+        <p class="demo">{t.demo}</p>
+      </div>
+    )}
   </div>
 
   <div class="chat" aria-live="polite" data-chat>
@@ -55,6 +66,8 @@ const LANGS = [['en', 'English'], ['te', 'తెలుగు'], ['hi', 'हि�
   .chip { min-height: 40px; padding: .4rem .9rem; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: transparent; color: var(--text); font: 500 var(--fs-small) var(--font-body); cursor: pointer; text-align: left; }
   .chip:hover, .chip[aria-pressed="true"] { border-color: var(--accent); }
   .demo { font-size: var(--fs-xs); color: var(--muted); }
+  .own { display: grid; gap: .6rem; justify-items: start; padding-top: var(--space-2); }
+  .own p { margin: 0; }
   .chat { display: grid; gap: .9rem; padding: 1.3rem; border-radius: var(--radius-lg); background: var(--s1); border: 1px solid var(--line); min-height: 260px; align-content: start; }
   .m { display: grid; gap: .3rem; max-width: 92%; }
   .m small { color: var(--muted); font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; }
@@ -107,7 +120,7 @@ const LANGS = [['en', 'English'], ['te', 'తెలుగు'], ['hi', 'हि�
       root.querySelectorAll<HTMLElement>('[data-doubt]').forEach(c => { const d = P.doubts.find((x: any) => x.id === c.dataset.doubt); c.textContent = d.q[lang]; c.lang = lang; });
       if (lastDoubt) answerDoubt(lastDoubt);
     }));
-    root.querySelector<HTMLFormElement>('[data-ask]')!.addEventListener('submit', (e) => {
+    root.querySelector<HTMLFormElement>('[data-ask]')?.addEventListener('submit', (e) => {
       e.preventDefault(); const input = (e.target as HTMLFormElement).elements.namedItem('q') as HTMLInputElement;
       const q = input.value.trim(); if (q) { askFree(q); input.value = ''; }
     });
